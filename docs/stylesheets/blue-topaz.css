@@ -259,6 +259,42 @@ html { font-size: 125%; }
   background: var(--background-code-2);
 }
 .md-typeset pre { line-height: 1.5; }
+
+/* One Dark Pro for block code in both site palettes. */
+.md-typeset :is(div.highlight, pre:has(> code)) {
+  --md-code-bg-color: #282c34;
+  --md-code-fg-color: #abb2bf;
+  --md-code-hl-color: #67769660;
+  --md-code-hl-color--light: #2c313c;
+  --md-code-hl-number-color: #d19a66;
+  --md-code-hl-special-color: #56b6c2;
+  --md-code-hl-function-color: #61afef;
+  --md-code-hl-constant-color: #d19a66;
+  --md-code-hl-keyword-color: #c678dd;
+  --md-code-hl-string-color: #98c379;
+  --md-code-hl-name-color: #e06c75;
+  --md-code-hl-operator-color: #56b6c2;
+  --md-code-hl-punctuation-color: #abb2bf;
+  --md-code-hl-comment-color: #7f848e;
+  --md-code-hl-generic-color: #e5c07b;
+  --md-code-hl-variable-color: #e06c75;
+  --md-typeset-ins-color: #10986833;
+  --md-typeset-del-color: #9a353d33;
+}
+
+.md-typeset pre > code {
+  font-family: var(--md-code-font), monospace;
+}
+
+.md-typeset div.highlight span.filename,
+.md-typeset :is(div.highlight, pre:has(> code)) .md-clipboard {
+  color: var(--md-code-fg-color);
+}
+
+.md-typeset :is(div.highlight, pre:has(> code)) .md-clipboard:is(:hover, :focus-visible) {
+  color: var(--md-code-hl-function-color);
+}
+
 .md-typeset kbd { font-size: .8em; }
 .md-typeset :is(ul, ol) { margin-block: .5em; padding-inline-start: 1.25em; margin-inline-start: 0; }
 .md-typeset li { margin-inline-start: 0; margin-bottom: .15em; }
