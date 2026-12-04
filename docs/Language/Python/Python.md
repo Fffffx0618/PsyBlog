@@ -5,26 +5,25 @@
 ## 一. 变量
 
 - 给一个内容绑定一个标签即变量名（注意请不要认为变量类似一个“盒子”）
-- 通过 = 来定义变量，变量名 = 内容
+- 通过 “=” 来定义变量，变量名 = 内容
 - 动态类型，不需要规定类型（可以通过 ==变量名: 类型 = 内容== 来进行类型标注）
 - 变量名
-  - 只能包含**字母、数字、下划线**
-  - 只能以字母、下划线开头，不能以数字开头，而且**大小写敏感**
-  - 不能用关键字（例如 `if`、 `def` 等）作为变量名，不推荐使用内置函数名作为变量名
+    - 只能包含**字母、数字、下划线**
+    - 只能以字母、下划线开头，不能以数字开头，而且**大小写敏感**
+    - 不能用关键字（例如 `if`、 `def` 等）作为变量名，不推荐使用内置函数名作为变量名
 
 ## 二. 数据类型
 
-> 注释
-
-```python
->  a = 10
->  # 这是单行注释
->  print(a)
->  """
->  这是多行注释，
->  支持换行
->  """
-```
+!!! 注释
+    ```python
+    a = 10
+     # 这是单行注释
+     print(a)
+     """
+     这是多行注释，
+     支持换行
+     """
+    ```
 
 `int, float, str, bool, Nonetype`
 
@@ -42,7 +41,6 @@ type(a) #返回a的数据类型
 - `round( )`：向偶舍入（四舍六入**五凑偶**，``round(4.5) = 4`，`round(5.5) = 6`）
 - `math.floor( )`、`math.ceil( )`  ：下取整、上取整（需要 `import math`）
 - `str( )`：转换成字符串类型
-- 
 
 #### 2. 运算
 
@@ -52,7 +50,7 @@ type(a) #返回a的数据类型
 |       /       | 除法，结果是**浮点数**（即使可以整除）                               |
 |       //       | 结果是**整数**，<u>向下取整</u>                                      |
 |       %       | 取模                                                                       |
-|       **       | **可以是浮点数**，比如 a ** 0.5 表示开根号                           |
+|       **       | **可以是浮点数**，比如 a**0.5 表示开根号                           |
 | pow(a, b, mod) | 乘方，mod 可以省略，如果有 mod 则对结果取模，如果 mod 为 -1 则计算乘法逆元 |
 
 #### 3. 复数
@@ -60,14 +58,12 @@ type(a) #返回a的数据类型
 - python 中内置了复数类型，``1+2j`形式就表示一个复数，其中 j 即虚数单位 i
 - 也可以使用 **complex( 实部 , 虚部 )** 形式定义复数
 - 属性与方法
-  - `c.real`：实部
-  - `c.imag`：虚部
-  - `c.conjugate( )`：返回共轭复数
+    - `c.real`：实部
+    - `c.imag`：虚部
+    - `c.conjugate( )`：返回共轭复数
 
 ### 2.2 字符串
-
-> * **字符串无法修改**
-
+**字符串无法修改**
 #### 1. 定义方式
 
 1. 单引号定义：`name = 'ZhangSan'`
@@ -126,22 +122,22 @@ s.title( ) # 单词首字母大写
 
 * 输出格式
 
-  ```python
-  name = '小明'
-  hello = '你好'
-  a = “%s我的名字叫%-4s！“ %(hello, name)
-  print(a)# 左对应
-  character=56
-  print("%d在ASCII码中表示字母%c" %(character, character))
-  # 由于在python中只有字符串这种类型，使用在这里%c只能表示ASCII码，并不能表示字符
-  ```
+    ```python
+    name = '小明'
+    hello = '你好'
+    a = “%s我的名字叫%-4s！“ %(hello, name)
+    print(a)# 左对应
+    character=56
+    print("%d在ASCII码中表示字母%c" %(character, character))
+    # 由于在python中只有字符串这种类型，使用在这里%c只能表示ASCII码，并不能表示字符
+    ```
 * `format`方式
 
-  ```python
-  name = "{2}在{0}学了一天的{1}"
-  data = name.format("ZJU","Python","Jason",)
-  print(data)
-  ```
+    ```python
+    name = "{2}在{0}学了一天的{1}"
+    data = name.format("ZJU","Python","Jason",)
+    print(data)
+    ```
 
 #### 5. 快速格式化
 
@@ -161,25 +157,25 @@ message_content = f"I am {name}, I got {math_score} in the math test."
 * `input( )`语句，默认读取格式为字符串
 * 需要手动转换所需的数据类型
 
-  ```python
-  a = int(input("Please input your password."))
-  ```
+    ```python
+    a = int(input("Please input your password."))
+    ```
 
 ### 2.4 字节类型
 
 - 类似字符串，但存储的是字节的值，更像列表，显示为 `b"..."` 只是更加易读而已
 - `b"..."` 则表示字节类型，其中只能包含 ASCII 字符和 `\x..` 表示的十六进制数
 - 与字符串转换
-  - `"...".encode(encoding)` 根据 encoding 编码字符串，默认 UTF-8
-  - `bytes_obj.decode(encoding)` 根据 encoding 解码字节序列，解码失败会报错
-  - `bytes("...", encoding) ` 也是根据 encoding 编码字符串
-  - 不要使用 `str(b"...") ` 来将字节序列转为字符串
+    - `"...".encode(encoding)` 根据 encoding 编码字符串，默认 UTF-8
+    - `bytes_obj.decode(encoding)` 根据 encoding 解码字节序列，解码失败会报错
+    - `bytes("...", encoding) ` 也是根据 encoding 编码字符串
+    - 不要使用 `str(b"...") ` 来将字节序列转为字符串
 
 ### 2.5 布尔类型
 
 - `True` 和 `False`，记住**首字母大写**
 - 将变量转换为``bool`类型
-  * `bool(a)`，如果是a是数字，则非零都是 True，如果a是字符串,则非空都是 True
+    * `bool(a)`，如果是a是数字，则非零都是 True，如果a是字符串,则非空都是 True
 
 ## 三. 数据容器
 
@@ -218,59 +214,65 @@ list[1::1] # 省略终止位置
 
 * 获取索引
 
-  ```python
-  list = ["Hello", 24, "ZJU", 67656]
-  a = list.index("ZJU")
-  b = list.index(24) 
-  ```
+    ```python
+    list = ["Hello", 24, "ZJU", 67656]
+    a = list.index("ZJU")
+    b = list.index(24)
+    ```
 
 - 修改元素
 
-  * 直接通过索引查找元素，然后等号赋值
+    * 直接通过索引查找元素，然后等号赋值
+
 - 插入
 
-  ```python
-  list.insert(index, x) # 在索引 index 的位置插入 x，后面依次后移
-  ```
+    ```python
+    list.insert(index, x) # 在索引 index 的位置插入 x，后面依次后移
+    ```
+
 - 栈的功能
 
-  ```python
-  # 入栈
-  list.append(a) # 在列表末尾加入元素 a
-  list.extend(a) # 把一个列表 a 接到当前列表后面
+    ```python
+    # 入栈
+    list.append(a) # 在列表末尾加入元素 a
+    list.extend(a) # 把一个列表 a 接到当前列表后面
 
-  # 出栈
-  list.pop( ) # 弹出列表末尾元素并返回
-  list.pop(index) # 弹出索引 index 位置的元素，后面依次前移
-  ```
+    # 出栈
+    list.pop( ) # 弹出列表末尾元素并返回
+    list.pop(index) # 弹出索引 index 位置的元素，后面依次前移
+    ```
+
 - 删除元素
 
-  ```python
-  del list[index] # 删除list[index]
-  list.remove(value) # 删除第一个值为 value 的元素
-  list.clear( ) # 清空列表
-  ```
+    ```python
+    del list[index] # 删除list[index]
+    list.remove(value) # 删除第一个值为 value 的元素
+    list.clear( ) # 清空列表
+    ```
+
 - 统计元素
 
-  ```python
-  list.count(x) # 统计 list 中值为 x 的元素个数
-  len(list) # 统计 list 中的元素个数
-  max(list) # 得到列表中的最大值
-  min(list) # 得到列表中的最小值
-  ```
+    ```python
+    list.count(x) # 统计 list 中值为 x 的元素个数
+    len(list) # 统计 list 中的元素个数
+    max(list) # 得到列表中的最大值
+    min(list) # 得到列表中的最小值
+    ```
+
 - 排序
 
-  ```python
-  list.sort(reverse = False) # 永久排序（即排序后赋值给当前列表）
-  sorted(list, reverse = False) # 返回排序好的新列表，未实际改变链表
-  # 省略 reverse 则默认升序，如果传入 reverse = True 则按降序
-  ```
+    ```python
+    list.sort(reverse = False) # 永久排序（即排序后赋值给当前列表）
+    sorted(list, reverse = False) # 返回排序好的新列表，未实际改变链表
+    # 省略 reverse 则默认升序，如果传入 reverse = True 则按降序
+    ```
+
 - 反转列表
 
-  ```python
-  list.reverse() # 永久反转
-  list[\:\:-1] # 返回反转的列表（利用切片）
-  ```
+    ```python
+    list.reverse() # 永久反转
+    list[\:\:-1] # 返回反转的列表（利用切片）
+    ```
 
 ### 3.2 元组
 
@@ -298,27 +300,26 @@ set_name = set() # 定义空集合
 
 #### 修改
 
-* ```python
-  s = {123,"Hello",67656,"ZJU"}
-  s.add("ZJU") # 来加入一个元素，自动去重
-  a = s.pop() # 随机弹出一个元素
-  s.remove("ZJU") # 删除一个元素，如果没有会抛出异常
-  s.discard("ZJU") # 来删除一个元素，如果没有则忽略
-  s.clear() # 清空集合
 
-  ```
-
+```python
+s = {123,"Hello",67656,"ZJU"}
+s.add("ZJU") # 来加入一个元素，自动去重
+a = s.pop() # 随机弹出一个元素
+s.remove("ZJU") # 删除一个元素，如果没有会抛出异常
+s.discard("ZJU") # 来删除一个元素，如果没有则忽略
+s.clear() # 清空集合
 ```
 
 #### 运算
 
-* ```python
-  s1 = {1, 2, 3, 4, 5}
-  s2 = {1, 3, 6, 7, 8}
-  set3 = s1 - s2 # 取差集
-  set4 = s1 & s2 # 取交集
-  set5 = s1 | s2 # 取并集
-  set6 = s1 ^ s2 # 取对称差集
+
+```python
+s1 = {1, 2, 3, 4, 5}
+s2 = {1, 3, 6, 7, 8}
+set3 = s1 - s2 # 取差集
+set4 = s1 & s2 # 取交集
+set5 = s1 | s2 # 取并集
+set6 = s1 ^ s2 # 取对称差集
 ```
 
 ### 3.4 字典
@@ -333,16 +334,14 @@ dictionary = dict() # 定义空字典
 - 用 `d[key]` 来访问字典中 `key` 对应的值，可读取、修改
 - key 和 value 可以为任意数据类型（key 不能为字典）
 
-  * 字典是可以**嵌套**的
-- ```python
-  d[key] = value # key不存在则添加键值对，存在则修改key的值
-  get_value = d.pop(key) # 弹出key对应的value，并删去键值对
-  del d[key] # 删除指定的键值对（key不存在会报错）
-  d.clear() # 清空字典
-  keys = d.keys() # 获得所有的key
+    * 字典是可以**嵌套**的
 
-  ```
-
+```python
+d[key] = value # key不存在则添加键值对，存在则修改key的值
+get_value = d.pop(key) # 弹出key对应的value，并删去键值对
+del d[key] # 删除指定的键值对（key不存在会报错）
+d.clear() # 清空字典
+keys = d.keys() # 获得所有的key
 ```
 
 - 判断字典时候存在某键：`key in dictionary`（返回`bool`值）
@@ -355,33 +354,33 @@ dictionary = dict() # 定义空字典
 
 #### 1. 变量类型注释
 
-1. **方法1**：`变量:类型`
+**方法1**：`变量:类型`
 
-* 基础数据类型注释
+- 基础数据类型注释
 
-  ```python
-  var_1: int = 1 # 定义了int型变量var_1，值为1
-```
+    ```python
+    var_1: int = 1 # 定义了int型变量var_1，值为1
+    ```
 
-* 类对象类型注释
+    - 类对象类型注释
+    ```python
+    class Student:
+        pass
+    stu: Student = Student()
+    ```
 
-  ```python
-  class Student:
-      pass
-  stu: Student = Student()
-  ```
-* 数据容器类型注释
+- 数据容器类型注释
 
-  ```python
-  my_dir: dict = {name: "Bob", age: 18}
-  # 以下是详细注释
-  my_list: list[int] = [1, 2, 3] 
-  my_tuple: tuple[str, int, bool] = ("Hello", 24, True)
-  my_set: set[int] = {1, 2, 3}
-  my_dir: dict[str, int] = {"height": 170, "age": 18}
-  ```
+    ```python
+    my_dir: dict = {name: "Bob", age: 18}
+    # 以下是详细注释
+    my_list: list[int] = [1, 2, 3]
+    my_tuple: tuple[str, int, bool] = ("Hello", 24, True)
+    my_set: set[int] = {1, 2, 3}
+    my_dir: dict[str, int] = {"height": 170, "age": 18}
+    ```
 
-2. **方法2**：`# type:类型`
+**方法2**：`# type:类型`
 
    ```python
    var_1 = 1 # type: int为变量设置类型注释
@@ -398,15 +397,13 @@ def func(data: int, name: str) -> int:
 
 * `my_list: list[int]`表示列表中的元素属性均为`int`
 * 如果想要表示有多种类型的元素则需要使用`Union[类型,...,类型]`标记
-* ```python
-  my_list: list[Union[int,str]] = ["CS", "ZJU", 3] 
-  my_dir: dict[str, Union[str,int]] = {"name": "Bob", "height": 170, "age": 18}
 
-  def func(data: Union[int, str], name: str) -> Union[int, str]:
-      return data
+```python
+my_list: list[Union[int,str]] = ["CS", "ZJU", 3]
+my_dir: dict[str, Union[str,int]] = {"name": "Bob", "height": 170, "age": 18}
 
-  ```
-
+def func(data: Union[int, str], name: str) -> Union[int, str]:
+    return data
 ```
 
 
@@ -423,17 +420,17 @@ def func(data: int, name: str) -> int:
 
   > C语言中用的是`&&`和`||`，注意区分
 
-  - 用 `&`和` | `来表示**与**和**或**（不会短路）
-  - 用 `and` `or` `not` 进行**与**/**或**/**非**运算（会短路）
+    - 用 `&`和` | `来表示**与**和**或**（不会短路）
+    - 用 `and` `or` `not` 进行**与**/**或**/**非**运算（会短路）
 
 - 判断元素是否在列表中
 
-  - `value in lst`：如果在则值为 True
-  - `value not in lst`：如果在则为 False
+    - `value in lst`：如果在则值为 True
+    - `value not in lst`：如果在则为 False
 
 - 判断键是否在字典中
 
-  - `key in d`、``key not in d` 与列表同理
+    - `key in d`、``key not in d` 与列表同理
 
 ### 4.2 条件语句
 
@@ -450,9 +447,9 @@ else:
 - 注意**缩进**!!!
 - **三目运算符**写法 `a if condition else b`
 
-  ```python
-  a = 25 if b > c else 10
-  ```
+    ```python
+    a = 25 if b > c else 10
+    ```
 
 ### 4.3 缩进
 
@@ -460,8 +457,8 @@ else:
 - 缩进可以使用空格或制表符
 - 处于同一层缩进下的代码属于同一个代码块
 - 同一个代码块的缩进要统一
-  - 区好空格与制表符
-  - 4 个空格与一个显示宽度为 4 的制表符并**不是**同一缩进
+    - 区好空格与制表符
+    - 4 个空格与一个显示宽度为 4 的制表符并**不是**同一缩进
 - 一般使用 **4 空格**缩进，或者 **1 制表符**缩进
 - 缩进有误的报错为 `IndentationError`
 
@@ -486,8 +483,8 @@ for value in range(a, b, c):
 - python 中 for 循环是遍历一个可迭代对象
 - for 循环会产生一个用于循环的变量，这个变量在循环结束后并不会删除，而是保留最后一次的值
 - 可以使用 `range` 来生成一串数字用来循环
-  - `range(a, b, c)` 以 c 为步长生成从 a 到 b-1 的连续整数
-  - range 得到的并不是列表，如果要生成列表要用 `list(range(...))`
+    - `range(a, b, c)` 以 c 为步长生成从 a 到 b-1 的连续整数
+    - range 得到的并不是列表，如果要生成列表要用 `list(range(...))`
 
 #### 3. 控制循环
 
@@ -510,48 +507,51 @@ for item_key, item_value in dictionary.items( ): # 把key赋给item_key，value�
 - 赋值时等号左侧可以是<u>用逗号分隔的多个值</u>，这时会将右侧解包分别赋值给左侧的各个变量
 - 右侧也可以是多个值（只要出现逗号就会视为一个元组）
 
-  - 可以通过 a, b = b, a 实现元素交换
+    - 可以通过 a, b = b, a 实现元素交换
 
-  ```python
-  t = (1, 2, 3)
-  a, b, c = t # a = 1, b = 2, c = 3
-  t = (1, 2, (3, 4))
-  a, b, (c, d) = t # c = 3, d = 4
-  ```
+    ```python
+    t = (1, 2, 3)
+    a, b, c = t # a = 1, b = 2, c = 3
+    t = (1, 2, (3, 4))
+    a, b, (c, d) = t # c = 3, d = 4
+    ```
+
 - 星号表达式
 
-  - 用来在可迭代对象内部**解包**，也可用来**标记**一个变量包含多个值
+    - 用来在可迭代对象内部**解包**，也可用来**标记**一个变量包含多个值
 
-  ```python
-  l = [1, 2, *[3, 4]] # [3, 4] 被解包, l = [1, 2, 3, 4]
-  a, *b = [1, 2, 3, 4] # a = 1, b = [2, 3, 4]
-  ```
+    ```python
+    l = [1, 2, *[3, 4]] # [3, 4] 被解包, l = [1, 2, 3, 4]
+    a, *b = [1, 2, 3, 4] # a = 1, b = [2, 3, 4]
+    ```
+
 - for 循环可以解包
 
-  ```python
-  lst = [[1, 2], [3, 4]]
-  for a, b in lst:
-      # 第一次循环 a, b 为 1, 2
-      # 第二次循环 a, b 为 3, 4
-  ```
+    ```python
+    lst = [[1, 2], [3, 4]]
+    for a, b in lst:
+        # 第一次循环 a, b 为 1, 2
+        # 第二次循环 a, b 为 3, 4
+    ```
 
 ##### 3. for 循环技巧
 
 - **enumerate** 计数
 
-  - 可以指定初始值
+    - 可以指定初始值
 
-  ```python
-  for i, value in enumerate(lst): # i 依次为 0，1，2，……
-  for i, value in enumerate(lst, 1): # i 依次为 1，2，3，……
-  ```
+    ```python
+    for i, value in enumerate(lst): # i 依次为 0，1，2，……
+    for i, value in enumerate(lst, 1): # i 依次为 1，2，3，……
+    ```
+    
 - **zip** 同时循环多个可迭代对象
 
-  - 循环次数为**最短的对象的长度**
+    - 循环次数为**最短的对象的长度**
 
-  ```python
-  for a, b in zip(lst1, lst2): # a 在 lst1 中循环，b 在 lst2 中循环
-  ```
+    ```python
+    for a, b in zip(lst1, lst2): # a 在 lst1 中循环，b 在 lst2 中循环
+    ```
 
 ##### 4. 列表推导
 
@@ -563,29 +563,31 @@ for item_key, item_value in dictionary.items( ): # 把key赋给item_key，value�
 
 - 列表中包含循环，逐次记录循环前表达式的值
 
-  ```python
-  lst = []
-  for i in range(1, 10):
-      lst.append(i**2)
-  # 等价于
-  lst = [i**2 for i in range(1, 10)]
-  ```
+    ```python
+    lst = []
+    for i in range(1, 10):
+        lst.append(i**2)
+    # 等价于
+    lst = [i**2 for i in range(1, 10)]
+    ```
+
 - 多重循环，即生成笛卡尔积
 
-  ```python
-  l1 = [1, 2, 3]
-  l2 = [3, 4, 7]
-  for x in l1:
-      for y in l2:
-          lst1.append(x * y)
-  # 等价于
-  lst = [x*y for x in l1 for y in l2]
-  ```
+    ```python
+    l1 = [1, 2, 3]
+    l2 = [3, 4, 7]
+    for x in l1:
+        for y in l2:
+            lst1.append(x * y)
+    # 等价于
+    lst = [x*y for x in l1 for y in l2]
+    ```
+
 - 包含条件，即在条件成立时才记录值
 
-  ```python
-  lst2 = [i ** 2 for i in range(1, 10) if i % 2 == 0]
-  ```
+    ```python
+    lst2 = [i ** 2 for i in range(1, 10) if i % 2 == 0]
+    ```
 
 ##### 5/ 生成元组/字典
 
@@ -595,15 +597,15 @@ for item_key, item_value in dictionary.items( ): # 把key赋给item_key，value�
 
   - `( )` 只是生成器表达式
 
-  ```python
-  tuple(i**2 for i in range(1, 10))
-  (i**2 for i in range(1, 10))
-  ```
+    ```python
+    tuple(i**2 for i in range(1, 10))
+    (i**2 for i in range(1, 10))
+    ```
 - 生成字典时循环前用 `:`将键值隔开
 
-  ```python
-  {a: b for a in ... for b in ... }
-  ```
+    ```python
+    {a: b for a in ... for b in ... }
+    ```
 
 ## 五. 函数
 
@@ -641,33 +643,33 @@ def func(arg, *args, **kwargs):
 - 通过**关键字传参**可以打乱顺序
 - 带有默认值的参数如果不传则使用**默认值**
 
-  ```python
-  def func(a, b, c, d):
-      ...
+    ```python
+    def func(a, b, c, d):
+        ...
 
-  func(1, 2, 3, 4) # 位置参数-默认使用形式
-  func(b = 2, c = 3, a = 1, d = 4) # 关键字参数
-  func(3, 4, b = 1, a = 2) # 混合使用
-  ```
+    func(1, 2, 3, 4) # 位置参数-默认使用形式
+    func(b = 2, c = 3, a = 1, d = 4) # 关键字参数
+    func(3, 4, b = 1, a = 2) # 混合使用
+    ```
 - 如果读任意多关键字参数，则多余的读到字典中
 
-  ```python
-  def func2(a, **b):
-      ...
+    ```python
+    def func2(a, **b):
+        ...
 
-  func2(a=1, b=2, c=3)
-  # a = 1, b = {"b": 2, "c": 3}
-  ```
+    func2(a=1, b=2, c=3)
+    # a = 1, b = {"b": 2, "c": 3}
+    ```
 
 ### 5.5 引用变量
 
 - python 中的变量都是==**引用**==的（变量是**标签**而不是盒子，可理解为“**指针**“）
 - 用 = 实际上是定义了一个别名
 
-  ```python
-  a = [1, 2, 3]
-  b = a
-  ```
+    ```python
+    a = [1, 2, 3]
+    b = a
+    ```
 
 * 此处`a` 是贴在列表上的一个标签， `b = a` 就是给该列表贴了另一个标签 `b`
 * 修改`a`后，`b`的值也会变化
@@ -676,32 +678,32 @@ def func(arg, *args, **kwargs):
 
   * 使用`[:]`或`copy()`
 
-  ```python
-  a = [1, 2, 3]
-  b = a[:]  # 创建了一个新的副本
-  c = a.copy() # 创建了一个新的副本
-  ```
+    ```python
+    a = [1, 2, 3]
+    b = a[:]  # 创建了一个新的副本
+    c = a.copy() # 创建了一个新的副本
+    ```
 
 * 对于数字、字符串、布尔值这些“不可变”的类型
 
-  ```python
-  x = 5
-  y = x
-  x = 10
-  print(y)  # 输出：5，y 没有跟着变
-  ```
+    ```python
+    x = 5
+    y = x
+    x = 10
+    print(y)  # 输出：5，y 没有跟着变
+    ```
 
   这是因为数字是“不可变”的，无法改变 5 的值，只能让 `x` 指向另一个数
 * `==` 和 `is` 的区别
 
   * `==`比较值的大小，`is`比较内存地址是否相同
 
-  ```python
-  a = [1, 2, 3]
-  b = [1, 2, 3]
-  print(a == b)  # True，值是一样的
-  print(a is b)  # False，是两个不同的列表对象
-  ```
+    ```python
+    a = [1, 2, 3]
+    b = [1, 2, 3]
+    print(a == b)  # True，值是一样的
+    print(a is b)  # False，是两个不同的列表对象
+    ```
 
 ---
 
@@ -711,14 +713,14 @@ def func(arg, *args, **kwargs):
 
 * For example：
 
-  ```python
-  def change_list(lst):
-      lst.append(4)
+    ```python
+    def change_list(lst):
+        lst.append(4)
 
-  my_list = [1, 2, 3]
-  change_list(my_list)
-  print(my_list)  # 输出：[1, 2, 3, 4]
-  ```
+    my_list = [1, 2, 3]
+    change_list(my_list)
+    print(my_list)  # 输出：[1, 2, 3, 4]
+    ```
 * 因为 `lst` 和 `my_list` 指向同一个列表
 
 如果不希望函数修改原始数据，可以**传入一个副本**
@@ -766,12 +768,11 @@ open(name, mode ,encoding)
 * `f = open("./data.tex", "r", encoding = "utf-8")`
 * 打开成功后返回一个**文件对象**
 
-- | 打开模式 | 作用                                                        |
-
-  | :------: | :---------------------------------------------------------- |
-  |    r     | 读取（默认）                                                |
-  |    w     | 写入（文件已存在则**清空内容** / 文件不存在则**创建**）     |
-  |    a     | 添加（文件已存在则**末尾追加内容** / 文件不存在则**创建**） |
+| 打开模式 | 作用                                                        |
+| :------: | :---------------------------------------------------------- |
+|    r     | 读取（默认）                                                |
+|    w     | 写入（文件已存在则**清空内容** / 文件不存在则**创建**）     |
+|    a     | 添加（文件已存在则**末尾追加内容** / 文件不存在则**创建**） |
 
 #### 2. 读取文件
 
@@ -823,12 +824,12 @@ f.close()
 
 - try-except 块
 
-  ```python
-  try:
-  可成出现错误的代码
-  except:
-      上述代码出错后执行的代码
-  ```
+    ```python
+    try:
+    可成出现错误的代码
+    except:
+        上述代码出错后执行的代码
+    ```
 - finally 语句
 
   - 不管是否有异常**都会**运行
@@ -860,44 +861,41 @@ finally:
   * 调用方式
 
     1. `package.module4.func3()`（调用`package`文件夹中`module4.py`中的函数`func3`）
-    2. ```python
+    2. 在 `__init__.py` 中声明包的导出模块，再从包中导入：
 
-       ```
+        ```python
+        # __init__.py
+        __all__ = ["my_module2"]
+        ```
 
-    ## __init__.py
+        ```python
+        from my_package import *
+        my_module2.func1()
+        ```
 
-    __all__ = ["my_module2"]
+- 导入方式
 
+    ```python
+    [from 模块名] import [模块|类|变量|函数|*] [as 别名]
+    ```
+- 导入时相当于运行了一遍导入的代码
 
+    ```python
+    ## code.py
+    def f():
+        print("call func in code.py")
     ```
 
     ```python
-    from my_package import *
-    my_module2.func1()
+    import code
+    code.f() # 模块名.功能名()
+    import code as cd
+    cd.f() # 别名.功能名()
+    from code import f
+    f() # 单独导入具体功能
+    from code import *
+    f() # 导入所有功能
     ```
-- 导入方式
-
-  ```python
-  [from 模块名] import [模块|类|变量|函数|*] [as 别名]
-  ```
-- 导入时相当于运行了一遍导入的代码
-
-  ```python
-  ## code.py
-  def f():
-      print("call func in code.py")
-  ```
-
-  ```python
-  import code 
-  code.f() # 模块名.功能名()
-  import code as cd 
-  cd.f() # 别名.功能名()
-  from code import f 
-  f() # 单独导入具体功能
-  from code import * 
-  f() # 导入所有功能
-  ```
 
 ### 8.1 `__main__`
 
@@ -910,32 +908,30 @@ finally:
 
 - 防止导入模块时运行模块内的测试代码
 
-  ```python
-  ## code.py
-  def calculate(a, b):
-      return a + b
-  if __name__ == "__main__":
-      print(calculate(1, 2))
-  ```
+    ```python
+    ## code.py
+    def calculate(a, b):
+        return a + b
+    if __name__ == "__main__":
+        print(calculate(1, 2))
+    ```
 
 ### 8.2 `__all__`
 
-* ```python
 
-  ## code.py
+```python
+## code.py
 
-  __all__ = ['func1']
-  def func1(a, b):
-      return a + b
-  def func2(a, b):
-      return a - b
-
-  ```
-
+__all__ = ['func1']
+def func1(a, b):
+    return a + b
+def func2(a, b):
+    return a - b
 ```
 
-* ```python
-  from code import * # 导入所有功能
+
+```python
+from code import * # 导入所有功能
 ```
 
 * 此时仅能导入`func1`函数，`__all__`**仅作用在`*`上**
@@ -963,21 +959,18 @@ Bob.school = "ZJU"
 
   * 创建类对象的时候自动执行
   * 创建类对象时，将传入参数自动传递给`__init__`方法使用（self**不可省略**）
-- ```python
 
-  # 创建一个类
+```python
+# 创建一个类
 
-  class Student:
-      def __init__(self, name, school):
-          self.name = name
-          self.school = school
+class Student:
+    def __init__(self, name, school):
+        self.name = name
+        self.school = school
 
-  # 创建对象并赋值      
+# 创建对象并赋值
 
-  Bob = Student("Bob", "ZJU") 
-
-  ```
-
+Bob = Student("Bob", "ZJU")
 ```
 
 ### 9.2 方法
@@ -993,82 +986,82 @@ def 方法名(self,形参1 ,形参2 ,..., 形参n):
 
 * 不使用
 
-  ```python
-  class Student():
-      def __init__(self, name, id):
-          self.name = name
-          self.id = id   
-  Bob = Student("Bob", 3240100000)
-  print(Boy) # 返回Boy的内存地址
-  print(str(Boy)) # 返回Boy的内存地址
-  ```
+    ```python
+    class Student():
+        def __init__(self, name, id):
+            self.name = name
+            self.id = id
+    Bob = Student("Bob", 3240100000)
+    print(Boy) # 返回Boy的内存地址
+    print(str(Boy)) # 返回Boy的内存地址
+    ```
 * 使用后
 
-  ```python
-  class Student():
-      def __init__(self, name, id):
-          self.name = name
-          self.id = id   
-      def __str__(self):
-          return f"Student类对象，姓名为{self.name}，学号为{self.id}"
+    ```python
+    class Student():
+        def __init__(self, name, id):
+            self.name = name
+            self.id = id
+        def __str__(self):
+            return f"Student类对象，姓名为{self.name}，学号为{self.id}"
 
-  Bob = Student("Bob", 3240100000)
+    Bob = Student("Bob", 3240100000)
 
-  print(Boy) # 返回：Student类对象，姓名为Bob，学号为3240100000
-  print(str(Boy)) # 返回：Student类对象，姓名为Bob，学号为3240100000
-  ```
+    print(Boy) # 返回：Student类对象，姓名为Bob，学号为3240100000
+    print(str(Boy)) # 返回：Student类对象，姓名为Bob，学号为3240100000
+    ```
 
 #### 2. 比较方法
 
 * `__lt__`用于小于/大于的比较
 
-  ```python
-  class Student():
-      def __init__(self, name, age):
-          self.name = name
-          self.age = age 
-      def __lt__(self, other):
-          return self.age < other.age
+    ```python
+    class Student():
+        def __init__(self, name, age):
+            self.name = name
+            self.age = age
+        def __lt__(self, other):
+            return self.age < other.age
 
-  Bob = Student("Bob", 15)
-  Alice = Student("Alice", 16)
+    Bob = Student("Bob", 15)
+    Alice = Student("Alice", 16)
 
-  print(Boy < Alice) # 结果为True
-  print(Boy > Alice) # 结果为False
-  ```
+    print(Boy < Alice) # 结果为True
+    print(Boy > Alice) # 结果为False
+    ```
 * `__le__`用于小于等于/大于等于的比较
 
-  ```python
-  class Student():
-      def __init__(self, name, age):
-          self.name = name
-          self.age = age 
-      def __le__(self, other):
-          return self.age <= other.age
+    ```python
+    class Student():
+        def __init__(self, name, age):
+            self.name = name
+            self.age = age
+        def __le__(self, other):
+            return self.age <= other.age
 
-  Bob = Student("Bob", 15)
-  Alice = Student("Alice", 16)
+    Bob = Student("Bob", 15)
+    Alice = Student("Alice", 16)
 
-  print(Boy <= Alice) # 结果为True
-  print(Boy >= Alice) # 结果为False
-  ```
+    print(Boy <= Alice) # 结果为True
+    print(Boy >= Alice) # 结果为False
+    ```
 * `__eq__`用于等于的比较
 
   * 未定义默认比较**内存地址**
 
-  ```python
-  class Student():
-      def __init__(self, name, age):
-          self.name = name
-          self.age = age 
-      def __eq__(self, other):
-          return self.age += other.age
+    ```python
+    class Student():
+        def __init__(self, name, age):
+            self.name = name
+            self.age = age
+        def __eq__(self, other):
+            return self.age += other.age
 
-  Bob = Student("Bob", 15)
-  Alice = Student("Alice", 16)
+    Bob = Student("Bob", 15)
+    Alice = Student("Alice", 16)
 
-  print(Boy == Alice) # 结果为False
-  ```
+    print(Boy == Alice) # 结果为False
+    ```
 
 ### 9.4 封装
 
@@ -1157,16 +1150,16 @@ class Boy(Student):
 * 父类用来确定有哪些方法
 * 具体的方法实现由子类来实现
 
-  ```python
-  class Animal():
-      def speak(self):
-          pass
+    ```python
+    class Animal():
+        def speak(self):
+            pass
 
-  class Dog(Animal):
-      def speak(self):
-          print("汪汪汪") 
+    class Dog(Animal):
+        def speak(self):
+            print("汪汪汪")
 
-  class Cat(Animal):
-      def speak(self):
-          print("喵喵瞄")
-  ```
+    class Cat(Animal):
+        def speak(self):
+            print("喵喵瞄")
+    ```

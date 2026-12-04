@@ -7,9 +7,9 @@
     Initial-Value Problems for the $1^{\text{st}}$ order Ordinary Differential Equations
 
 
-$$
-\begin{cases} \dfrac{dy}{dt} = f(t, y), & t \in [a, b] \\ y(a) = \alpha \end{cases}
-$$
+    $$
+    \begin{cases} \dfrac{dy}{dt} = f(t, y), & t \in [a, b] \\ y(a) = \alpha \end{cases}
+    $$
 
     在一组网格点 (mesh points) $a=t_0<t_1<⋯<t_n=b$ 上（通常是等间距的）计算 $y(t)$ 的近似值。也就是说，计算 $w_i \approx y(t_i)=y_i(i=1,\dots,n)$
 
@@ -47,9 +47,9 @@ $$
 1. 问题存在**唯一解** $y(t)$
 2. $\forall \varepsilon > 0$，存在正常数 $k(\varepsilon)$，使得当 $|\varepsilon_0| < \varepsilon$，并且 $\delta(t)$ 在 $[a, b]$ 上连续且 $|\delta(t)| < \varepsilon$ 时，对于
 
-$$
-z'(t) = f(t, z) + \delta(t), a \le t \le b, z(a) = \alpha + \varepsilon_0
-$$
+    $$
+    z'(t) = f(t, z) + \delta(t), a \le t \le b, z(a) = \alpha + \varepsilon_0
+    $$
 
 上述式子称为**扰动问题** perturbed problem，存在唯一解 $z(t)$，满足 $|z(t) - y(t)| < k(\varepsilon) \cdot  \varepsilon\ (a \le t \le b)$
 
@@ -82,18 +82,18 @@ $y'(t_0) \approx \dfrac{y(t_0 + h) - y(t_0)}{h}\ \Rightarrow\ y(t_1) \approx y(t
     令 $y(t)$ 为初值问题 $y'(t) = f(t, y), a \le t \le b, y(a) = \alpha$ 的唯一解，且 $w_0, w_1, \dots, w_n$ 为通过欧拉法（对于某些正整数 $n$）得到的近似值，那么：
 
 
-$$
-|y_i - w_i| \le \dfrac{hM}{2L}[e^{L(t_i - a)} - 1] \quad (i = 0, 1, \dots, n)
-$$
+    $$
+    |y_i - w_i| \le \dfrac{hM}{2L}[e^{L(t_i - a)} - 1] \quad (i = 0, 1, \dots, n)
+    $$
 
 !!! note
 
     $y''(t)$ 可在不知道 $y(t)$ 的情况下被计算出来：
 
 
-$$
-y''(t) = \dfrac{d}{dt}y'(t) = \dfrac{d}{dt}f(t, y(t)) = \dfrac{\partial}{\partial t}f(t, y(t)) + \dfrac{\partial}{\partial y}f(t, y(t)) \cdot f(t, y(t))
-$$
+    $$
+    y''(t) = \dfrac{d}{dt}y'(t) = \dfrac{d}{dt}f(t, y(t)) = \dfrac{\partial}{\partial t}f(t, y(t)) + \dfrac{\partial}{\partial y}f(t, y(t)) \cdot f(t, y(t))
+    $$
 
 代入舍入误差后，差分方程为：$\begin{cases}w_0 = \alpha \textcolor{red}{+ \delta_0} \\ w_{i+1} = w_i + hf(t_i, w_i) \textcolor{red}{+ \delta_{i+1}}\end{cases}(i = 0, \dots, n - 1)$
 
@@ -139,9 +139,9 @@ $$
     具有以下**局部截断误差**(local truncation error)：
 
 
-$$
-\tau_{i+1}(h) = \dfrac{y_{i+1} - (y_i + h\varphi(t_i, y_i))}{h} = \dfrac{y_{i+1} - y_i}{h} - \varphi(t_i, y_i) \quad (i = 0, \dots, n - 1)
-$$
+    $$
+    \tau_{i+1}(h) = \dfrac{y_{i+1} - (y_i + h\varphi(t_i, y_i))}{h} = \dfrac{y_{i+1} - y_i}{h} - \varphi(t_i, y_i) \quad (i = 0, \dots, n - 1)
+    $$
 
     > Note: 局部截断误差就是 $\dfrac{y_{i+1} - w_{i+1}}{h}$（基于假设 $w_i = y_i$）
 
@@ -188,12 +188,12 @@ $$
     得到：
 
 
-$$
-\begin{align}
+    $$
+    \begin{align}
     T^{(3)}(t_i, w_i) & = f(t_i, w_i) + \dfrac{h}{2} f'(t_i, w_i) + \dfrac{h^2}{6}f''(t_i, w_i) \notag \\
     & = \Big(1 + \dfrac{h}{2} + \dfrac{h^2}{6} \Big)(w_i - t_i^2 + 1) - \Big(1 + \dfrac{h}{3}\Big)ht_i - \dfrac{h^2}{3} \notag
     \end{align}
-$$
+    $$
 
     通过3阶泰勒法，得到差分方程：$\begin{cases}w_0 = 0.5 \\ w_{i+1} = w_i + h\Big[\Big(1 + \dfrac{h}{2} + \dfrac{h^2}{6}\Big)(w_i - t_i^2 + 1) - \Big(1 + \dfrac{h}{3}ht_i + \dfrac{h^2}{3}\Big)\Big]\end{cases}$
 
@@ -234,29 +234,31 @@ $$
 
 1. 写出 $K_2$ 在 $(t_i, y_i)$ 上的泰勒展开式：
 
-   $$
-   \begin{align}
-   K_2 & = f(t_i + ph, y_i + phK_1) \notag \\
-   & = f(t_i, y_i) + phf_t(t_i, y_i) + phK_1f_y(t_i, y_i) + O(h^2) \notag \\
-   & = y'(t_i) + phy''(t_i) + O(h^2) \notag 
-   \end{align}
-   $$
+    $$
+    \begin{align}
+    K_2 & = f(t_i + ph, y_i + phK_1) \notag \\
+    & = f(t_i, y_i) + phf_t(t_i, y_i) + phK_1f_y(t_i, y_i) + O(h^2) \notag \\
+    & = y'(t_i) + phy''(t_i) + O(h^2) \notag
+    \end{align}
+    $$
 
-   其中
+    其中
 
-   $$
-   y''(t)  = \dfrac{d}{dt}f(t, y) 
-   = f_t(t, y) + f_y(t, y) \dfrac{dy}{dt} 
-   = f_t(t, y) + f_y(t, y)f(t, y)
-   $$
+    $$
+    y''(t)  = \dfrac{d}{dt}f(t, y)
+    = f_t(t, y) + f_y(t, y) \dfrac{dy}{dt}
+    = f_t(t, y) + f_y(t, y)f(t, y)
+    $$
+
 2. 将 $K_2$ 代入到第一个式子中：
 
-   $$
-   \begin{align}
-   w_{i+1} & = y_i + h\{\lambda_1 y'(t_i) + \lambda_2[y'(t_i) + phy''(t_i) + O(h^2)]\} \notag \\
-   & = y_i + (\lambda_1 + \lambda_2) hy'(t_i) + \lambda_2 ph^2 y''(t_i) + O(h^3) \notag
-   \end{align}
-   $$
+    $$
+    \begin{align}
+    w_{i+1} & = y_i + h\{\lambda_1 y'(t_i) + \lambda_2[y'(t_i) + phy''(t_i) + O(h^2)]\} \notag \\
+    & = y_i + (\lambda_1 + \lambda_2) hy'(t_i) + \lambda_2 ph^2 y''(t_i) + O(h^3) \notag
+    \end{align}
+    $$
+
 3. 找到 $\lambda_1, \lambda_2, p$，使得 $\tau_{i+1} = (y_{i+1} - w_{i+1}) / h = O(h^2)$
 
 $$
@@ -279,35 +281,35 @@ $$
     - **中点法**(midpoint method)：将从二阶泰勒法中的 $T^{(2)}(t, y)$ 用 $f(t + h / 2, y + (h / 2)f(t, y))$ 替换得到的差分方程法。
 
 
-$$
-\begin{cases}
-      w_0 = \alpha \\
-      w_{i+1} = w_i + hf(t_i + \dfrac{h}{2}, w_i + \dfrac{h}{2}f(t_i, w_i))
-      \end{cases}
-      \quad (i = 0, \dots, N - 1)
-$$
+        $$
+        \begin{cases}
+        w_0 = \alpha \\
+        w_{i+1} = w_i + hf(t_i + \dfrac{h}{2}, w_i + \dfrac{h}{2}f(t_i, w_i))
+        \end{cases}
+        \quad (i = 0, \dots, N - 1)
+        $$
 
     - **改进欧拉法**(modified Euler method)：
 
 
-$$
-\begin{cases}
-    w_0 = \alpha \\
-    w_{i+1} = w_i + \dfrac{h}{2}[f(t_i, w_i) + f(t_{i+1}, w_i + hf(t_i, w_i))]
-    \end{cases}
-    \quad (i = 0, \dots, N - 1)
-$$
+        $$
+        \begin{cases}
+        w_0 = \alpha \\
+        w_{i+1} = w_i + \dfrac{h}{2}[f(t_i, w_i) + f(t_{i+1}, w_i + hf(t_i, w_i))]
+        \end{cases}
+        \quad (i = 0, \dots, N - 1)
+        $$
 
     - **Heun 法**：
 
 
-$$
-\begin{cases}
-       w_0 = \alpha \\
-       w_{i+1} = w_i + \dfrac{h}{4}[f(t_i, w_i) + 3f(t_i + \dfrac{2}{3}h, w_i + \dfrac{2}{3}hf(t_i, w_i))]
-       \end{cases}
-       \quad (i = 0, \dots, N - 1)
-$$
+        $$
+        \begin{cases}
+        w_0 = \alpha \\
+        w_{i+1} = w_i + \dfrac{h}{4}[f(t_i, w_i) + 3f(t_i + \dfrac{2}{3}h, w_i + \dfrac{2}{3}hf(t_i, w_i))]
+        \end{cases}
+        \quad (i = 0, \dots, N - 1)
+        $$
 
 ---
 
@@ -415,9 +417,9 @@ $$
     A: 使用牛顿后向差分公式，在 $(t_i, f_i), (t_{i-1}, f_{i-1})$ 上对 $f$ 插值：
 
 
-$$
-P_1(t_i + sh) = f_i + s \nabla f_i = f_i + s(f_i - f_{i-1})
-$$
+    $$
+    P_1(t_i + sh) = f_i + s \nabla f_i = f_i + s(f_i - f_{i-1})
+    $$
 
 
     得到 $w_{i+1} = w_i + h \int_0^1 [f_i + s(f_i - f_{i-1})] ds = w_i + \dfrac{h}{2} (3f_i - f_{i-1})$
@@ -425,12 +427,12 @@ $$
     局部截断误差为：
 
 
-$$
-\begin{align}
+    $$
+    \begin{align}
     \tau_{i+1} & = \dfrac{y(t_{i+1}) - w_{i+1}}{h} = \int_0^1 R_1 (t_i + sh) ds \notag \\
     & = \int_0^1 \dfrac{d^2 f(\xi_i, t(\xi_i))}{dt^2} \dfrac{1}{2!} sh(s+1)h ds = \dfrac{5}{12} h^2 y'''(\widetilde{\xi_i}) \notag
     \end{align}
-$$
+    $$
 
 
 一般来说，对于 $\tau = A_mh^my^{(m+1)}(\xi_i)$，$A_m$ 和系数 $f_i, f_{i-1}, f_{i+1-m}$ 能从表格中找到。
@@ -467,9 +469,9 @@ Adams-Moulton 3 步隐式法：$w_{i+1} = w_i + \dfrac{h}{24} (9 f_{i+1} + 19 f_
     请求出形如以下形式的 4 阶公式：
 
 
-$$
-w_{i+1} = \textcolor{red}{a_2}w_i + \textcolor{red}{a_1}w_{i-1} + \textcolor{red}{a_0}w_{i-2} + h[\textcolor{red}{b_3}f_i + \textcolor{red}{b_2}f_{i-1} + \textcolor{red}{b_1}f_{i-2} + \textcolor{red}{b_0}f_{i-3}]
-$$
+    $$
+    w_{i+1} = \textcolor{red}{a_2}w_i + \textcolor{red}{a_1}w_{i-1} + \textcolor{red}{a_0}w_{i-2} + h[\textcolor{red}{b_3}f_i + \textcolor{red}{b_2}f_{i-1} + \textcolor{red}{b_1}f_{i-2} + \textcolor{red}{b_0}f_{i-3}]
+    $$
 
 
     Solution:
@@ -478,21 +480,21 @@ $$
     假设 $w_i = y_i$ 的情况下，$\tau_{i+1} = \dfrac{y_{i+1} - w_{i+1}}{h} = O(h^4)$
 
 
-$$
-\begin{align}
+    $$
+    \begin{align}
     y_{i-1} = & y_i - hy_i' + \dfrac{1}{2} h^2 y_i'' - \dfrac{1}{6}h^3 y_i''' + \dfrac{1}{24}h^4 y_i^{(4)} + O(h^5) \notag \\
     y_{i-2} = & y_i - 2hy_i' + 2 h^2 y_i'' - \dfrac{4}{3}h^3 y_i''' + \dfrac{2}{3}h^4 y_i^{(4)} + O(h^5) \notag \\
     f_{i-1} = & y_i' - hy_i'' + \dfrac{1}{2}h^2 y_i''' - \dfrac{1}{6}h^3y_i^{(4)} + O(h^4) \notag \\
     f_{i-2} = & y_i' - 2hy_i'' + 2h^2 y_i''' - \dfrac{4}{3}h^3y_i^{(4)} + O(h^4) \notag \\
     f_{i-3} = & y_i' - 3hy_i'' + \dfrac{9}{2}h^2 y_i''' - \dfrac{9}{2}h^3y_i^{(4)} + O(h^4) \notag \\
     \end{align}
-$$
+    $$
 
 
 
-$$
-y(t_{i+1}) = y_i + hy_i' + \dfrac{1}{2}h^2y_i'' + \dfrac{1}{6}h^3 y_i''' + \dfrac{1}{24}h^4 y_i^{(4)} + O(h^5)
-$$
+    $$
+    y(t_{i+1}) = y_i + hy_i' + \dfrac{1}{2}h^2y_i'' + \dfrac{1}{6}h^3 y_i''' + \dfrac{1}{24}h^4 y_i^{(4)} + O(h^5)
+    $$
 
 
     有 5 个方程，7 个未知量。
@@ -502,9 +504,9 @@ $$
     - 用 $w_{i-3}$ 替换 $f_{i-3}$，我们能得到另一组阶数为 4 的方法，包括了显式 **Milne 法**：
 
 
-$$
-w_{i+1} = w_{i-3} + \dfrac{4h}{3}(2f_i - f_{i-1} + 2f_{i-2})
-$$
+        $$
+        w_{i+1} = w_{i-3} + \dfrac{4h}{3}(2f_i - f_{i-1} + 2f_{i-2})
+        $$
 
 
         其截断误差为 $\dfrac{14}{45}h^4y^{(5)}(\xi_i), \xi_i \in (t_{i-3}, t_{i+1})$
@@ -512,9 +514,9 @@ $$
     - 令 $a_0 = 0, a_1 = 1$ -> **Simpson 隐式法**
 
 
-$$
-w_{i+1} = w_{i-1} + \dfrac{h}{3}(f_{i+1} + 4f_i + f_{i-1})
-$$
+        $$
+        w_{i+1} = w_{i-1} + \dfrac{h}{3}(f_{i+1} + 4f_i + f_{i-1})
+        $$
 
 
     其截断误差为 $-\dfrac{h^4}{90}y^{(5)}(\xi_i), \xi_i \in (t_{i-1}, t_{i+1})$
@@ -565,12 +567,12 @@ $$
     使用欧拉法求解以下 IVP（$h = 0.1$）
 
 
-$$
-\begin{align}
+    $$
+    \begin{align}
     & y'' - 2y' + y = te^t - 1.5t + 1 \quad \text{for } 0 \le t \le 0.2 \notag \\
     & y(0) = 0, y'(0) = -0.5 \notag
     \end{align}
-$$
+    $$
 
 
     **解答**
@@ -578,12 +580,12 @@ $$
     - 令 $u_1(t) = y(t), u_2(t) = y'(t)$，得到：
 
 
-$$
-\begin{cases}
-      u_1'(t) = u_2(t) \\
-      u_2'(t) = te^t - 1.5t + 1 - u_1(t) + 2u_2(t)
-      \end{cases}
-$$
+        $$
+        \begin{cases}
+        u_1'(t) = u_2(t) \\
+        u_2'(t) = te^t - 1.5t + 1 - u_1(t) + 2u_2(t)
+        \end{cases}
+        $$
 
 
     初始条件为 $u_1(0) = 0, u_2(0) = -0.5$
@@ -591,13 +593,13 @@ $$
     根据
 
 
-$$
-\begin{align}
+    $$
+    \begin{align}
     w_{i+1} & = w_1 + h\Big[\dfrac{1}{2}K_1 + \dfrac{1}{2}K_2\Big] \notag \\
     K_1 & = f(t_i, w_i) \notag \\
     K_2 & = f(t_i + h, w_i + hK_1) \notag
     \end{align}
-$$
+    $$
 
 
     计算：
@@ -614,9 +616,9 @@ $$
     - 当局部截断误差为 $\tau_i(h)$ 的单微分方程法满足下面的条件时，我们认为它和近似得到的微分方程是**一致的**(consistent)：
 
 
-$$
-\lim\limits_{h \rightarrow 0} \max\limits_{1 \le i \le n} |\tau_i(h)| = 0
-$$
+        $$
+        \lim\limits_{h \rightarrow 0} \max\limits_{1 \le i \le n} |\tau_i(h)| = 0
+        $$
 
 
     对于多步法，还要求对于 $i = 1, 2, \dots, m-1$，有 $\lim\limits_{h \rightarrow 0}|w_i - y_i| = 0$
@@ -624,9 +626,9 @@ $$
     - 当满足下面的条件时，我们认为一步微分方程法关于近似得到的微分方程**收敛**(convergent)：
 
 
-$$
-\lim\limits_{h \rightarrow 0} \max\limits_{1 \le i \le n} |w_i - y_i| = 0
-$$
+        $$
+        \lim\limits_{h \rightarrow 0} \max\limits_{1 \le i \le n} |w_i - y_i| = 0
+        $$
 
 
     多步法和上面的一样。
@@ -637,18 +639,18 @@ $$
 
 - 已知方程
 
-$$
-\begin{align}
-w_0&=\alpha,w_1=\alpha_1,\dots,w_{m-1}=\alpha_{m-1}\\
-w_{i+1}&=a_{m-1}w_i+a_{m-2}w_{i-1}+\dots+a_0w_{i+1-m}+hF(t_i,h,w_{i+1},w_i,\dots,w_{i+1-m})
-\end{align}
-$$
+    $$
+    \begin{align}
+    w_0&=\alpha,w_1=\alpha_1,\dots,w_{m-1}=\alpha_{m-1}\\
+    w_{i+1}&=a_{m-1}w_i+a_{m-2}w_{i-1}+\dots+a_0w_{i+1-m}+hF(t_i,h,w_{i+1},w_i,\dots,w_{i+1-m})
+    \end{align}
+    $$
 
 - 有**特征多项式（characteristic polynomial）**
 
-$$
-P(\lambda)=\lambda^m-a_{m-1}\lambda^{m-1}-a_{m-2}\lambda^{m-2}-\dots-a_0
-$$
+    $$
+    P(\lambda)=\lambda^m-a_{m-1}\lambda^{m-1}-a_{m-2}\lambda^{m-2}-\dots-a_0
+    $$
 
     - 如果 $P(\lambda)$ 的所有根的模都小于等于 1，且取等时为单根，则称该方法满足**根条件**（root condition）
     - 如果有且仅有一个根的模等于 1，则该方法是**强稳定**（strongly stable）的
@@ -659,11 +661,11 @@ $$
 
 - 将某个方法用在一个简单的**测试方程**(test equation)上：
 
-  $$
-  ' = \lambda y, y(0) = \alpha,\text{where }\text{Re}(\lambda) < 0
-  $$
+    $$
+    y' = \lambda y, y(0) = \alpha,\text{where }\text{Re}(\lambda) < 0
+    $$
 
-  假设舍入误差仅在初始点被引入。如果这个初始误差在特定步幅 $h$ 上被缩小的话，那么该方法关于 $H = \lambda h$ 是**绝对稳定的**(absolutely stable)。所有 $H$ 构成的集合称为**绝对稳定性区域**(the region of absolute stability)。
+    假设舍入误差仅在初始点被引入。如果这个初始误差在特定步幅 $h$ 上被缩小的话，那么该方法关于 $H = \lambda h$ 是**绝对稳定的**(absolutely stable)。所有 $H$ 构成的集合称为**绝对稳定性区域**(the region of absolute stability)。
 - 注：$\lambda$ 为复数
 
 当 $A$ 的绝对稳定性区域大于 $B$ 时，称法 $A$ 比法 $B$ **更稳定**。
@@ -677,25 +679,25 @@ $$
     考虑显式欧拉法
 
 
-$$
-w_{i+1} = w_i + hf(t_i,w_i)
-$$
+    $$
+    w_{i+1} = w_i + hf(t_i,w_i)
+    $$
 
 
     在测试方程中，令 $H = h \lambda$， 有
 
 
-$$
-w_{i+1} = w_i + h\lambda w_i = (1+H)w_i= \alpha(1 + H)^{i+1}
-$$
+    $$
+    w_{i+1} = w_i + h\lambda w_i = (1+H)w_i= \alpha(1 + H)^{i+1}
+    $$
 
 
     给初值加上扰动项 $\varepsilon$，即 $\alpha^{*}=\alpha+\varepsilon$，则
 
 
-$$
-\alpha^* = \alpha + \varepsilon \Rightarrow w_{i+1}^* = \alpha^* (1 + H)^{i+1} \Rightarrow \varepsilon_{i+1} = w_{i+1}^* - w_{i+1} = (1 + H)^{i + 1}\varepsilon
-$$
+    $$
+    \alpha^* = \alpha + \varepsilon \Rightarrow w_{i+1}^* = \alpha^* (1 + H)^{i+1} \Rightarrow \varepsilon_{i+1} = w_{i+1}^* - w_{i+1} = (1 + H)^{i + 1}\varepsilon
+    $$
 
 
     因此要想保证误差减小，必须满足 $|1 + H| < 1$，对应的稳定性区域（绿色部分）如右图所示。
@@ -708,33 +710,33 @@ $$
     考虑隐式欧拉法
 
 
-$$
-w_{i+1} = w_i + hf(t_{i+1},w_{i+1})
-$$
+    $$
+    w_{i+1} = w_i + hf(t_{i+1},w_{i+1})
+    $$
 
 
     在测试方程中，令 $H = h \lambda$， 有
 
 
-$$
-w_{i+1} = w_i + h\lambda w_{i+1}
-$$
+    $$
+    w_{i+1} = w_i + h\lambda w_{i+1}
+    $$
 
 
     所以有
 
 
-$$
-w_{i+1} = \Big(\dfrac{1}{1 - H}\Big)w_i=(\frac{1}{1-H})^{i+1}\alpha
-$$
+    $$
+    w_{i+1} = \Big(\dfrac{1}{1 - H}\Big)w_i=(\frac{1}{1-H})^{i+1}\alpha
+    $$
 
 
     加入扰动项，即 $\alpha^{*}=\alpha+\varepsilon$，则
 
 
-$$
-w_{i+1}^{*}=(\frac{1}{1-H})^{i+1}(\alpha+\varepsilon)\Rightarrow \varepsilon_{i+1}=(\frac{1}{1-H})^{i+1}\varepsilon
-$$
+    $$
+    w_{i+1}^{*}=(\frac{1}{1-H})^{i+1}(\alpha+\varepsilon)\Rightarrow \varepsilon_{i+1}=(\frac{1}{1-H})^{i+1}\varepsilon
+    $$
 
 
     因此要想保证稳定性，必须满足 $|1 - H| > 1$，对应的稳定性区域（绿色部分）如图所示。

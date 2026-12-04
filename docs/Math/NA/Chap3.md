@@ -12,12 +12,12 @@
 
 - 此时 $P_1(x)$ 是一个经过给定两点 $(x_0, y_0), (x_1, y_1)$ 的**线函数**(line function)，即：
 
-$$
-\begin{align}
-P_1(x) & = y_0 + \dfrac{y_1 - y_0}{x_1 - x_0}(x - x_0) \notag \\
-& = \underbrace{\Big(\dfrac{x - x_1}{x_0 - x_1}\Big)}_{\textcolor{red}{L_{1, 0}}(x)} y_0 + \underbrace{\Big(\dfrac{x - x_0}{x_1 - x_0}\Big)}_{\textcolor{red}{L_{1, 1}}(x)} y_1 = \sum\limits_{i=0}^1 \textcolor{red}{L_{1, i}}(x)y_i \notag
-\end{align}
-$$
+    $$
+    \begin{align}
+    P_1(x) & = y_0 + \dfrac{y_1 - y_0}{x_1 - x_0}(x - x_0) \notag \\
+    & = \underbrace{\Big(\dfrac{x - x_1}{x_0 - x_1}\Big)}_{\textcolor{red}{L_{1, 0}}(x)} y_0 + \underbrace{\Big(\dfrac{x - x_0}{x_1 - x_0}\Big)}_{\textcolor{red}{L_{1, 1}}(x)} y_1 = \sum\limits_{i=0}^1 \textcolor{red}{L_{1, i}}(x)y_i \notag
+    \end{align}
+    $$
 
 标红的项被称为**拉格朗日基**(Lagrange Basis)，满足：$L_{1, i}(x_j) = \delta_{ij} = \begin{cases}1 & \text{if } i = j \\ 0 & \text{if } i \ne j\end{cases}$（称为 **Kronecker 符号**）
 
@@ -101,9 +101,9 @@ $$
     令 $f$ 是关于 $x_0, x_1, \dots, x_k$ 的函数，并令 $x_i, x_j$ 为其中两个不相等的数，那么：
 
 
-$$
-P(x) = \dfrac{(x - x_j)P_{0, 1, \dots, j-1, j+1, \dots, k}(x) - (x - x_i)P_{0, 1, \dots, i-1, i+1, \dots, k}(x)}{x_i - x_j}
-$$
+    $$
+    P(x) = \dfrac{(x - x_j)P_{0, 1, \dots, j-1, j+1, \dots, k}(x) - (x - x_i)P_{0, 1, \dots, i-1, i+1, \dots, k}(x)}{x_i - x_j}
+    $$
 
     描述了在 $k+1$ 个点 $x_0, x_1, \dots, x_k$ 上向 $f$ 插值的 $k$ 次拉格朗日多项式。
 
@@ -129,15 +129,15 @@ $$
 
 - 用新的记号 $Q_{i, j}(x)\ (0 \le j \le i)$ 来表示阶数为 $j$ 的，在 $(j+1)$ 个数 $x_{i-j}, x_{i-j+1}, \dots, x_{i-1}, x_i$ 上的插值多项式，即：$Q_{i, j} = P_{i-j, i-j+1, \dots, i-1, i}$。那么上面的表格就可以转化为：
 
-$$
-\begin{matrix}
-x_0 & Q_{0, 0} & & & & \\
-x_1 & Q_{1, 0} & Q_{1, 1} & & & \\
-x_2 & Q_{2, 0} & Q_{2, 1} & Q_{2, 2} & & \\
-x_3 & Q_{3, 0} & Q_{3, 1} & Q_{3, 2} & Q_{3, 3} \\
-x_4 & Q_{4, 0} & Q_{4, 1} & Q_{4, 2} & Q_{4, 3} & Q_{4, 4}
-\end{matrix}
-$$
+    $$
+    \begin{matrix}
+    x_0 & Q_{0, 0} & & & & \\
+    x_1 & Q_{1, 0} & Q_{1, 1} & & & \\
+    x_2 & Q_{2, 0} & Q_{2, 1} & Q_{2, 2} & & \\
+    x_3 & Q_{3, 0} & Q_{3, 1} & Q_{3, 2} & Q_{3, 3} \\
+    x_4 & Q_{4, 0} & Q_{4, 1} & Q_{4, 2} & Q_{4, 3} & Q_{4, 4}
+    \end{matrix}
+    $$
 
 则递推公式可以转化为：
 
@@ -165,12 +165,12 @@ $$
 - **$2$ 阶差商**：$f[x_i, x_j, x_k] = \dfrac{f[x_i, x_j] - f[x_j, x_k]}{x_i - x_k} (i \ne k, x_i \ne x_k)$
 - **$k+1$阶差商**：
 
-$$
-\begin{align}
-f[x_0, \dots, x_{k+1}] & = \dfrac{f[\textcolor{cornflowerblue}{x_0}, x_1, \dots, x_k] - f[x_1, \dots, x_k, \textcolor{cornflowerblue}{x_{k+1}}]}{\textcolor{cornflowerblue}{x_0 - x_{k+1}}} \notag \\
-& = \dfrac{f[x_0, \dots, x_{k-1}, \textcolor{cornflowerblue}{x_k}] - f[x_0, \dots, x_{k-1}, \textcolor{cornflowerblue}{x_{k+1}}]}{\textcolor{cornflowerblue}{x_k - x_{k+1}}} \notag
-\end{align}
-$$
+    $$
+    \begin{align}
+    f[x_0, \dots, x_{k+1}] & = \dfrac{f[\textcolor{cornflowerblue}{x_0}, x_1, \dots, x_k] - f[x_1, \dots, x_k, \textcolor{cornflowerblue}{x_{k+1}}]}{\textcolor{cornflowerblue}{x_0 - x_{k+1}}} \notag \\
+    & = \dfrac{f[x_0, \dots, x_{k-1}, \textcolor{cornflowerblue}{x_k}] - f[x_0, \dots, x_{k-1}, \textcolor{cornflowerblue}{x_{k+1}}]}{\textcolor{cornflowerblue}{x_k - x_{k+1}}} \notag
+    \end{align}
+    $$
 
 差商的**对称性**：无论怎么排列节点 $x_0,x_1,\dots,x_k$ ，结果不变
 
@@ -225,27 +225,27 @@ $$
     - 它们必须有相同的截断误差，即：
 
 
-$$
-\begin{align}
+        $$
+        \begin{align}
         & f[x, x_0, \dots, x_n] \omega_{k+1} (x) = \dfrac{f^{(n+1)}(\xi_x)}{(n+1)!} \omega_{k+1}(x) \notag \\
         & \Rightarrow f[x_0, \dots, x_k] = \dfrac{f^{(k)}(\xi)}{k!}, \xi \in (x_{\text{min}}, x_{\text{max}}) \notag
         \end{align}
-$$
+        $$
 
     - 牛顿插值法的求解过程和 Neville 法类似：
 
 
-$$
-\begin{matrix}
+        $$
+        \begin{matrix}
         f(x_0) & & & & & \notag \\
         f(x_1) & f[x_0, x_1] & & & & \notag \\
         f(x_2) & f[x_1, x_2] & f[x_0, x_1, x_2] & & & \notag \\
         \dots & \dots & \dots & & & \notag \\
         f(x_{n-1}) & \dots & \dots & & & \notag \\
         f(x_n) & f[x_{n-1}, x_n] & f[x_{n-2}, x_{n-1}, x_n] & & f[x_0, \dots, x_n] \notag \\
-        f(x_{n+1}) & f[x_n, x_{n+1}] & f[x_{n-1}, x_n ,x_{n+1}] & \dots & f[x_1, \dots, x_{n+1}] & f[x_0, \dots, x_{n+1}] \notag 
+        f(x_{n+1}) & f[x_n, x_{n+1}] & f[x_{n-1}, x_n ,x_{n+1}] & \dots & f[x_1, \dots, x_{n+1}] & f[x_0, \dots, x_{n+1}] \notag
         \end{matrix}
-$$
+        $$
 
 ### 2. Formulae with Equal Spacing
 
@@ -253,26 +253,27 @@ $$
 
 - **前向差分**(forward difference)：
 
-  $$
-  begin{align}\Delta f_i &= f_{i+1} - f_i\\  \Delta^2f_i&=\Delta f_{i+1}-\Delta f_i \\ &\dots \\ \Delta^k f_i  &= \Delta^{k-1} f_{i+1} - \Delta^{k-1} f_i\end{align}
-  $$
+    $$
+    \begin{align}\Delta f_i &= f_{i+1} - f_i\\  \Delta^2f_i&=\Delta f_{i+1}-\Delta f_i \\ &\dots \\ \Delta^k f_i  &= \Delta^{k-1} f_{i+1} - \Delta^{k-1} f_i\end{align}
+    $$
 
-  **后向差分**(backward difference):
+    **后向差分**(backward difference):
 
-  $$
-  begin{align}\nabla f_i &= f_{i} - f_{i-1}\\  \nabla^2f_i&=\nabla f_{i}-\nabla f_{i-1} \\ &\dots \\ \nabla^k f_i  &= \nabla^{k-1} f_{i} - \nabla^{k-1} f_{i-1}\end{align}
-  $$
+    $$
+    \begin{align}\nabla f_i &= f_{i} - f_{i-1}\\  \nabla^2f_i&=\nabla f_{i}-\nabla f_{i-1} \\ &\dots \\ \nabla^k f_i  &= \nabla^{k-1} f_{i} - \nabla^{k-1} f_{i-1}\end{align}
+    $$
+
 - **中心差分**(centered difference)：
 
-  $$
-  delta^k f_i = \delta^{k-1} f_{i+\frac{1}{2}} - \delta^{k-1} f_{i - \frac{1}{2}}
-  $$
+    $$
+    \delta^k f_i = \delta^{k-1} f_{i+\frac{1}{2}} - \delta^{k-1} f_{i - \frac{1}{2}}
+    $$
 
-  其中
+    其中
 
-  $$
-  _{i \pm \frac{1}{2}} = f(x_i \pm \dfrac{h}{2})
-  $$
+    $$
+    f_{i \pm \frac{1}{2}} = f(x_i \pm \dfrac{h}{2})
+    $$
 
 ### 3. Some Important Properties
 
@@ -303,14 +304,14 @@ $$
 - 令 $x_t = x_n + th$，易得 $f[x_n, x_{n-1}, \dots, x_{n-k}] = \dfrac{\nabla^k f_n}{k!h^k}$，
 - 因此可以计算 $P_n$：
 
-  $$
-  begin{align}
-  P_n(x_t) & = P_n(x_n + th) 
-  \\&=f[x_n]+thf[x_n,x_{n-1}]+t(t+1)h^2f[x_n,x_{n-1},x_{n-2}]+\dots+t(t+1)\dots(t+n-1)h^n f[x_n,\dots,x_0]
-  \\&=\sum\limits_{k=0}^n (-1)^k \left( \begin{array}{cccc}-t \\ k\end{array}\right) k!h^k f[x_n,\dots,x_0] \notag 
-  \\&= \sum\limits_{k=0}^n \underbrace{(-1)^k \left( \begin{array}{cccc}-t \\ k\end{array}\right)}_{C_{t+k-1}^k} \nabla^k f(x_n) \notag \\
-  \end{align}
-  $$
+    $$
+    \begin{align}
+    P_n(x_t) & = P_n(x_n + th)
+    \\&=f[x_n]+thf[x_n,x_{n-1}]+t(t+1)h^2f[x_n,x_{n-1},x_{n-2}]+\dots+t(t+1)\dots(t+n-1)h^n f[x_n,\dots,x_0]
+    \\&=\sum\limits_{k=0}^n (-1)^k \left( \begin{array}{cccc}-t \\ k\end{array}\right) k!h^k f[x_n,\dots,x_0] \notag
+    \\&= \sum\limits_{k=0}^n \underbrace{(-1)^k \left( \begin{array}{cccc}-t \\ k\end{array}\right)}_{C_{t+k-1}^k} \nabla^k f(x_n) \notag \\
+    \end{align}
+    $$
 
 ---
 
@@ -321,9 +322,9 @@ $$
     令 $x_0, x_1, \dots, x_n$ 为在 $[a, b]$ 上的 $n+1$ 个不同的数，$m_0,m_1,\dots,m_n$ 是 $n+1$ 个非负整数，假设 $f \in C^m[a, b]$，其中 $m = \max\limits_{0 \le i \le n}m_i$，那么逼近 $f$ 的**密切多项式**(osculating polynomial) $P_n(x)$ 为满足以下条件的阶数最小的多项式 ：
 
 
-$$
-\dfrac{d^k }{dx^k} P_n(x_i)= \dfrac{d^k }{dx^k}f(x_i),\ \text{for each } i = 0, \dots, n \text{ and } k = 0, \dots, m
-$$
+    $$
+    \dfrac{d^k }{dx^k} P_n(x_i)= \dfrac{d^k }{dx^k}f(x_i),\ \text{for each } i = 0, \dots, n \text{ and } k = 0, \dots, m
+    $$
 
     - 相比前面的插值多项式，密切多项式还要求**k阶导数相等**，因而得到了更准确、更光滑的插值曲线
 
@@ -335,9 +336,9 @@ $$
     - 与 $f$ 以及所有在**一个点** $x_0$ 上的 $\le m_0$ 阶的导数吻合的密切多项式是**泰勒多项式**：
 
 
-$$
-P(x) = f(x_0) + f'(x_0)(x - x_0) + \dots + \dfrac{f^{(m_0)}(x_0)}{m_0!}(x - x_0)^{m_0}
-$$
+        $$
+        P(x) = f(x_0) + f'(x_0)(x - x_0) + \dots + \dfrac{f^{(m_0)}(x_0)}{m_0!}(x - x_0)^{m_0}
+        $$
 
     且余项 $R(x) = f(x) - \varphi(x) = \dfrac{f^{(m_0 + 1)}(\xi)}{(m_0 + 1)!}(x - x_0)^{(m_0 + 1)}$
 
@@ -366,9 +367,9 @@ $$
     - 首先，其次数为3次，猜想其形式为
 
 
-$$
-P(x)=\sum\limits_{i=0}^2f(x_i)h_i(x)+f'(x_1)\hat{h}_1(x)
-$$
+        $$
+        P(x)=\sum\limits_{i=0}^2f(x_i)h_i(x)+f'(x_1)\hat{h}_1(x)
+        $$
 
     其中$h_i(x_j)=\delta_i(x_j),h'_i(x_1)=0,\hat{h}_1(x_i)=0,\hat{h}'_1(x_1)=1$。
 
@@ -379,39 +380,39 @@ $$
       对于 $h_0(x)$，有根 $x_1,x_2$，且因为 $h'_0(x_1)=0$ 所以 $x_1$ 是 $h_0(x)$ 的二重根，所以其形式为
 
 
-$$
-h_0(x)=C_0(x-x_1)^2(x-x_2)
-$$
+    $$
+    h_0(x)=C_0(x-x_1)^2(x-x_2)
+    $$
 
       又因为 $h'_0(x_0)=1$，所以
 
 
-$$
-h_0(x)=\frac{(x-x_1)^2(x-x_2)}{(x_0-x_1)^2(x_0-x_2)}
-$$
+    $$
+    h_0(x)=\frac{(x-x_1)^2(x-x_2)}{(x_0-x_1)^2(x_0-x_2)}
+    $$
 
     - 类似地，可以得到
 
 
-$$
-h_2(x)=\frac{(x-x_0)(x-x_1)^2}{(x_2-x_0)(x_2-x_1)^2}
-$$
+        $$
+        h_2(x)=\frac{(x-x_0)(x-x_1)^2}{(x_2-x_0)(x_2-x_1)^2}
+        $$
 
     对于$h_1(x)$，有根$x_0,x_2$，都是单根。所以其形式为
 
 
-$$
-h_1(x)=(Ax+B)(x-x_0)(x-x_2)
-$$
+    $$
+    h_1(x)=(Ax+B)(x-x_0)(x-x_2)
+    $$
 
     通过计算 $h_1(x_1)=1$，$h'_1(x_1)=0$，可以得到 $A$ 和 $B$ 的值。此处略。
 
     - 然后构造 $\hat{h}_1(x)$，使得 $\hat{h}_1(x_i)=0$，$\hat{h}'_1(x_1)=1$。对于 $\hat{h}_1(x)$，有根 $x_0,x_1,x_2$，所以
 
 
-$$
-\hat{h}_1(x)=C(x-x_0)(x-x_1)(x-x_2)
-$$
+        $$
+        \hat{h}_1(x)=C(x-x_0)(x-x_1)(x-x_2)
+        $$
 
     - 又因为 $\hat{h}'_1(x_1)=1$，所以可以通过计算得到 $C$ 的值。此处略。
 
@@ -434,9 +435,9 @@ $$
     思路：在每个子区间 $[x_i, x_{i+1}]$ 上，通过线性多项式近似表示 $f(x)$，即：
 
 
-$$
-f(x) \approx P_1(x) = \dfrac{x - x_{i+1}}{x_i - x_{i+1}}y_i + \dfrac{x - x_i}{x_{i+1} - x_i} y_{i+1} \text{ for } x \in [x_i, x_{i+1}]
-$$
+    $$
+    f(x) \approx P_1(x) = \dfrac{x - x_{i+1}}{x_i - x_{i+1}}y_i + \dfrac{x - x_i}{x_{i+1} - x_i} y_{i+1} \text{ for } x \in [x_i, x_{i+1}]
+    $$
 
 
     令 $h = \max |x_{i+1} - x_i|$，那么 $P_1^h(x) \xrightarrow{\text{uniform}} f(x), h \rightarrow 0$

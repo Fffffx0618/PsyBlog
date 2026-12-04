@@ -83,17 +83,17 @@ Let $(u, v)$ be an edge in $G$. Then $u$ is an **initial vertex起点** and is a
 
 * ***n-Cubes*** - ==$Q_n (n>0)$==
 
-  $$
-  Q_n = \langle V, E \rangle
-  $$
+    $$
+    Q_n = \langle V, E \rangle
+    $$
 
-  is a graph with
+    is a graph with
 
-  $$
-  2^n
-  $$
+    $$
+    2^n
+    $$
 
-  vertices representing bit strings of length n, where $V = \{ v | v = a_1a_2...a_n, a_i = 0, 1, i = 1, 2, ..., n \}$ and $E = \{ (u, v) | u, v \in V \land u \text{ and } v \text{ differ in exactly one bit position }\}.$
+    vertices representing bit strings of length n, where $V = \{ v | v = a_1a_2...a_n, a_i = 0, 1, i = 1, 2, ..., n \}$ and $E = \{ (u, v) | u, v \in V \land u \text{ and } v \text{ differ in exactly one bit position }\}.$
 
   ![image-20250514103428074](images/image-20250514103428074.png)
 

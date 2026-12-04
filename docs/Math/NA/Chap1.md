@@ -12,7 +12,7 @@ $$
 \end{align}
 $$
 
-    $|R_4| = |\dfrac{1}{4!} \times \dfrac{1}{9} - \dfrac{1}{5!} \times \dfrac{1}{11} + \dots| < \dfrac{1}{4!} \times \dfrac{1}{9} < 0.005$，所以误差 < 0.005.
+其中   $|R_4| = |\dfrac{1}{4!} \times \dfrac{1}{9} - \dfrac{1}{5!} \times \dfrac{1}{11} + \dots| < \dfrac{1}{4!} \times \dfrac{1}{9} < 0.005$，所以误差 < 0.005.
 综上：
 
 - 舍入误差 < 0.0005 * 2 = 0.001
@@ -24,11 +24,11 @@ $$
 ### 1.2.1 Truncation Error and Roundoff Error
 
 - **Truncation Error 截断误差**: 使用截断的(或者说有限的)求和来近似无穷级数的和产生的误差
-  - 理论：$e = \sum_{n=0}^\infty \dfrac{1}{n!}$
-  - 计算机: $e = \sum_{n=0}^N \dfrac{1}{n!}$
+      - 理论：$e = \sum_{n=0}^\infty \dfrac{1}{n!}$
+      - 计算机: $e = \sum_{n=0}^N \dfrac{1}{n!}$
 - **Roundoff Error 舍入误差**: 计算机执行实数计算时产生的误差。这是因为计算机中的算术运算涉及到的数字只有==有限位数==
-  - 理论：$0.33333\dots$
-  - 计算机: $0.33333$
+      - 理论：$0.33333\dots$
+      - 计算机: $0.33333$
 
 ---
 
@@ -66,21 +66,21 @@ $$
 $$
 
 - **截断**(chopping)
-  - $k-1$ 位有效数字
+      - $k-1$ 位有效数字
 
-$$
-\begin{align}
-\Big|\dfrac{p - p^*}{p}\Big| & = \Big| \dfrac{0.d_1 d_2 \dots d_k d_{k+1} \dots \times 10^n - 0.d_1 d_2 \dots d_k \times 10^n}{0.d_1 d_2 \dots d_k d_{k+1} \dots \times 10^n} \Big| \notag \\
-& = \Big|\dfrac{0.d_{k+1} d_{k+2} \dots}{0.d_1 d_2 \dots}\Big| \times 10^{-k} \le \dfrac{1}{0.1} \times 10^{-k} = 10^{-k+1} \notag
-\end{align}
-$$
+        $$
+        \begin{align}
+        \Big|\dfrac{p - p^*}{p}\Big| & = \Big| \dfrac{0.d_1 d_2 \dots d_k d_{k+1} \dots \times 10^n - 0.d_1 d_2 \dots d_k \times 10^n}{0.d_1 d_2 \dots d_k d_{k+1} \dots \times 10^n} \Big| \notag \\
+        & = \Big|\dfrac{0.d_{k+1} d_{k+2} \dots}{0.d_1 d_2 \dots}\Big| \times 10^{-k} \le \dfrac{1}{0.1} \times 10^{-k} = 10^{-k+1} \notag
+        \end{align}
+        $$
 
 - **舍入**(rounding)
-  - $k$ 位有效数字
+    - $k$ 位有效数字
 
-$$
-\Big|\dfrac{p - p^*}{p}\Big| \le \dfrac{0.5}{0.1} \times 10^{-k} = 0.5 \times 10^{-k+1}
-$$
+        $$
+        \Big|\dfrac{p - p^*}{p}\Big| \le \dfrac{0.5}{0.1} \times 10^{-k} = 0.5 \times 10^{-k+1}
+        $$
 
 ---
 
@@ -93,13 +93,13 @@ $$
 **用一个很小的数去除（或用很大的数去乘）另一个数，会导致误差的扩大**
 
 - 取 $p$ 和 $q$，令 $a = \dfrac{p}{q}$，其近似结果为 $a^* = \dfrac{p + \varepsilon_p}{q + \varepsilon_q}$。那么：
-  - 绝对误差 $e_{\text{abs}} = |a^* - a|$
-  - 相对误差 $e_{\text{rel}} = \dfrac{e_{\text{abs}}}{a}$
+    - 绝对误差 $e_{\text{abs}} = |a^* - a|$
+    - 相对误差 $e_{\text{rel}} = \dfrac{e_{\text{abs}}}{a}$
     把 $e_{\text{abs}}$ 看作是 $q$ 关于 $\dfrac{p}{q}$ 的函数，对它求导，我们就能观察绝对误差的变化率。所以：
 
-$$
-e_{\text{abs}}'(q)  = \dfrac{d\frac{p}{q}}{dq} \notag = -\dfrac{p}{q^2} \notag
-$$
+    $$
+    e_{\text{abs}}'(q)  = \dfrac{d\frac{p}{q}}{dq} \notag = -\dfrac{p}{q^2} \notag
+    $$
 
 如果 $q$ 足够小，它的微小变化会使绝对误差产生很大的变化
 
@@ -112,48 +112,49 @@ $$
     Evaluate $f(x) = x^3 - 6.1x^2 + 3.2x + 1.5$ at $x = 4.71$ using 3-digit arithmetic(3位有效数字)
     
 
-    - Exact value: $f(4.71) = 104.487111 - 135.32301 + 15.072 + 1.5 = -14.263899$
-    - Chopping: $f(4.71) = 104 - 134 + 15.0 + 1.5 = -13.5$
-        - Relative error: $\dfrac{|-14.263899 + 13.5|}{|-14.263899|} \approx 5.35\%$
-    - Rounding: $f(4.71) = 105 - 135 + 15.1 + 1.5 = -13.4$
-        - Relative error: $\dfrac{|-14.263899 + 13.4|}{|-14.263899|} \approx 6.06\%$
+      - Exact value: $f(4.71) = 104.487111 - 135.32301 + 15.072 + 1.5 = -14.263899$
+      - Chopping: $f(4.71) = 104 - 134 + 15.0 + 1.5 = -13.5$
+          - Relative error: $\dfrac{|-14.263899 + 13.5|}{|-14.263899|} \approx 5.35\%$
+      - Rounding: $f(4.71) = 105 - 135 + 15.1 + 1.5 = -13.4$
+          - Relative error: $\dfrac{|-14.263899 + 13.4|}{|-14.263899|} \approx 6.06\%$
     可见，有时候舍入误差比截断误差更大。
 
     下面介绍一种使近似结果更为精确的方法——[秦九韶算法]（又称 Horner's Method），它可以将多项式转化为：
 
 
-$$
-\begin{align}
+    $$
+    \begin{align}
     & a_0 + a_1 x + a_2 x^2 + a_3 x^3 + \dots + a_n x^n \notag \\
     = & a_0 + x(a_1 + x(a_2 + x(a_3 + \dots + x(a_{n-1} + xa_n) \dots ))) \notag
     \end{align}
-$$
+    $$
 
-    利用这一公式，我们可以将原函数转换为：
+利用这一公式，我们可以将原函数转换为：
 
 
 $$
 f(x) = x^3 - 6.1x^2 + 3.2x + 1.5 = ((x - 6.1)x + 3.2)x + 1.5
 $$
 
-    **Chopping**:
+**Chopping**:
 
 
 $$
 \begin{aligned} &((4.71 - 6.1)4.71 + 3.2)4.71 + 1.5 \\ = &(-1.39 * 4.71 + 3.2)4.71 + 1.5 \\ = &(-6.54 + 3.2)4.71 + 1.5 \\ = &-3.34 * 4.71 + 1.5 \\ = &-15.7 + 1.5 \\ = &-14.2 \end{aligned}
 $$
 
-    - Relative error: $\dfrac{|-14.263899 + 14.2|}{|-14.263899|} \approx 0.44\%$
+- Relative error: $\dfrac{|-14.263899 + 14.2|}{|-14.263899|} \approx 0.44\%$
 
-    **Rounding**:
+**Rounding**:
 
 
 $$
 \begin{aligned} &((4.71 - 6.1)4.71 + 3.2)4.71 + 1.5 \\ = &(-1.39 * 4.71 + 3.2)4.71 + 1.5 \\ =& (-6.55 + 3.2)4.71 + 1.5 \\ =& -3.35 * 4.71 + 1.5 \\ =& -15.8 + 1.5 \\ =& -14.3 \end{aligned}
 $$
 
-    - Relative error: $\dfrac{|-14.263899 + 14.3|}{|-14.263899|} \approx 0.25\%$
-    可见，此时误差明显减小了。
+- Relative error: $\dfrac{|-14.263899 + 14.3|}{|-14.263899|} \approx 0.25\%$
+
+可见，此时误差明显减小了。
 
 ---
 
@@ -180,40 +181,40 @@ $$
 
     通过分部积分，可得：$I_n = 1 - nI_{n-1}$
 
-    - $I_0 = \dfrac{1}{e} \int_0^1 e^x dx = 1 - \dfrac{1}{e} \approx 0.63212056 = I_0^*$，对应的绝对误差 $|E_0| = |I_0 - I_0^*| < 0.5 \times 10^{-8}$
-    - 由 $\dfrac{1}{e} \int_0^1 x^n e^0 dx < I_n < \dfrac{1}{e} \int_0^1 x^n e^1 dx$ 可得 $\dfrac{1}{e(n+1)} \le I_n \le \dfrac{1}{n+1}$
+      - $I_0 = \dfrac{1}{e} \int_0^1 e^x dx = 1 - \dfrac{1}{e} \approx 0.63212056 = I_0^*$，对应的绝对误差 $|E_0| = |I_0 - I_0^*| < 0.5 \times 10^{-8}$
+      - 由 $\dfrac{1}{e} \int_0^1 x^n e^0 dx < I_n < \dfrac{1}{e} \int_0^1 x^n e^1 dx$ 可得 $\dfrac{1}{e(n+1)} \le I_n \le \dfrac{1}{n+1}$
 
     然而，借助第 1 步的等式和第 2 步的近似结果，继续计算后面的结果，发现：
 
 
-$$
-\begin{align} I_{1}^{*} &= 1 - 1 \cdot I_{0}^{*} = 0.36787944 \\ \ldots &\ldots \ldots \\ I_{10}^{*} &= 1 - 10 \cdot I_{9}^{*} = 0.08812800 \\ I_{11}^{*} &= 1 - 11 \cdot I_{10}^{*} = 0.03059200 \\ I_{12}^{*} &= 1 - 12 \cdot I_{11}^{*} = 0.63289600 \quad ? \\ I_{13}^{*} &= 1 - 13 \cdot I_{12}^{*} = -7.2276480 \quad ?? \\ I_{14}^{*} &= 1 - 14 \cdot I_{13}^{*} = 94.959424 \quad ?! \\ I_{15}^{*} &= 1 - 15 \cdot I_{14}^{*} = -1423.3914 \quad !! \end{align}
-$$
+    $$
+    \begin{align} I_{1}^{*} &= 1 - 1 \cdot I_{0}^{*} = 0.36787944 \\ \ldots &\ldots \ldots \\ I_{10}^{*} &= 1 - 10 \cdot I_{9}^{*} = 0.08812800 \\ I_{11}^{*} &= 1 - 11 \cdot I_{10}^{*} = 0.03059200 \\ I_{12}^{*} &= 1 - 12 \cdot I_{11}^{*} = 0.63289600 \quad ? \\ I_{13}^{*} &= 1 - 13 \cdot I_{12}^{*} = -7.2276480 \quad ?? \\ I_{14}^{*} &= 1 - 14 \cdot I_{13}^{*} = 94.959424 \quad ?! \\ I_{15}^{*} &= 1 - 15 \cdot I_{14}^{*} = -1423.3914 \quad !! \end{align}
+    $$
 
 
-    误差越来越大，明显超出第 3 步得到的不等式范围
+误差越来越大，明显超出第 3 步得到的不等式范围
 
-    > 出现上述情况的原因？
-    > 绝对误差 $|E_n| = |I_n - I_n^*| = |(1 - nI_{n-1}) - (1 - nI_{n-1}^*)| = n|E_{n-1}| = \dots = n!|E_0|$
-    > 误差以**阶乘速度**增长的，比指数级别的增长还要快得多
+> 出现上述情况的原因？
+> 绝对误差 $|E_n| = |I_n - I_n^*| = |(1 - nI_{n-1}) - (1 - nI_{n-1}^*)| = n|E_{n-1}| = \dots = n!|E_0|$
+> 误差以**阶乘速度**增长的，比指数级别的增长还要快得多
 
-    #### Method 2
+#### Method 2
 
-    在法1基础上，将等式 $I_n = 1 - nI_{n-1}$ 转换为等价形式 $I_{n-1} = \dfrac{1}{n} (1 - I_n)$
+在法1基础上，将等式 $I_n = 1 - nI_{n-1}$ 转换为等价形式 $I_{n-1} = \dfrac{1}{n} (1 - I_n)$
 
-    - 根据法1得到的不等式，取中间值作为 $I_n$ 的近似值，即令 $I_n^* = \dfrac{1}{2} \Big[\dfrac{1}{e(N+1)} + \dfrac{1}{N+1}\Big] \approx I_n$
-        - 此时的绝对误差：$|E_n| = |I_n - I_n^*| \rightarrow 0\text{ as } n \rightarrow +\infty$
-        - 现在得到的计算结果如下所示：
-
-
-$$
-\begin{align*} \text{Take } I_{15}^{*} &= \frac{1}{2}\left[\frac{1}{e \cdot 16} + \frac{1}{16}\right] \approx 0.042746233 \\ &\Rightarrow I_{14}^{*} = \frac{1}{15}(1 - I_{15}^{*}) \approx 0.063816918 \\ I_{13}^{*} &= \frac{1}{14}(1 - I_{14}^{*}) \approx 0.066870220 \\ I_{12}^{*} &= \frac{1}{13}(1 - I_{13}^{*}) \approx 0.071779214 \\ I_{11}^{*} &= \frac{1}{12}(1 - I_{12}^{*}) \approx 0.077351732 \\ I_{10}^{*} &= \frac{1}{11}(1 - I_{11}^{*}) \approx 0.083877115 \\ &\ldots \ldots \ldots \ldots \\ I_{1}^{*} &= \frac{1}{2}(1 - I_{2}^{*}) \approx 0.36787944 \\ I_{0}^{*} &= \frac{1}{1}(1 - I_{1}^{*}) \approx 0.63212056 \end{align*}
-$$
+  - 根据法1得到的不等式，取中间值作为 $I_n$ 的近似值，即令 $I_n^* = \dfrac{1}{2} \Big[\dfrac{1}{e(N+1)} + \dfrac{1}{N+1}\Big] \approx I_n$
+       - 此时的绝对误差：$|E_n| = |I_n - I_n^*| \rightarrow 0\text{ as } n \rightarrow +\infty$
+      - 现在得到的计算结果如下所示：
 
 
-        可以看到，计算结果的误差变得很小了，到达可以被接受的程度
+        $$
+        \begin{align*} \text{Take } I_{15}^{*} &= \frac{1}{2}\left[\frac{1}{e \cdot 16} + \frac{1}{16}\right] \approx 0.042746233 \\ &\Rightarrow I_{14}^{*} = \frac{1}{15}(1 - I_{15}^{*}) \approx 0.063816918 \\ I_{13}^{*} &= \frac{1}{14}(1 - I_{14}^{*}) \approx 0.066870220 \\ I_{12}^{*} &= \frac{1}{13}(1 - I_{13}^{*}) \approx 0.071779214 \\ I_{11}^{*} &= \frac{1}{12}(1 - I_{12}^{*}) \approx 0.077351732 \\ I_{10}^{*} &= \frac{1}{11}(1 - I_{11}^{*}) \approx 0.083877115 \\ &\ldots \ldots \ldots \ldots \\ I_{1}^{*} &= \frac{1}{2}(1 - I_{2}^{*}) \approx 0.36787944 \\ I_{0}^{*} &= \frac{1}{1}(1 - I_{1}^{*}) \approx 0.63212056 \end{align*}
+        $$
 
-    这种转换之所以可行，是因为 $|E_{n-1}| = \Big| \dfrac{1}{n} (1 - I_n) - \dfrac{1}{n} (1 - I_n^*) \Big| = \dfrac{1}{n}|E_n|$，从而 $|E_n| = \dfrac{1}{N(N-1)\dots(n+1)} |E_N|$，也就是说即使当 $n$ 变得很大，误差还是很小，是稳定的误差
+
+可以看到，计算结果的误差变得很小了，到达可以被接受的程度
+
+这种转换之所以可行，是因为 $|E_{n-1}| = \Big| \dfrac{1}{n} (1 - I_n) - \dfrac{1}{n} (1 - I_n^*) \Big| = \dfrac{1}{n}|E_n|$，从而 $|E_n| = \dfrac{1}{N(N-1)\dots(n+1)} |E_N|$，也就是说即使当 $n$ 变得很大，误差还是很小，是稳定的误差
 
 ---
 
@@ -249,18 +250,18 @@ $$
 - $S$ (1 bit)代表==符号位(sign bit)==, $0$ 为表示非负数, $1$ 为表示负数
 - 有效位数($\text{Significand}=1+\text{Fraction}$)中 $1$ 是默认的，只存储小数点后面的位数(即Fraction)
 -  **Fraction** 代表==尾数==部分(也称作**mantissa**)
-  - Single: 23 bits
-  - Double: 52 bits
+    - Single: 23 bits
+    - Double: 52 bits
 -  **Exponent** 表示==指数==部分(也称作**characteristic**)
-  - Single: 8 bits
-  - Double: 11 bits
-  - **excess representation**(偏移表示法)$= \text{actual exponent} -\text{bias}$，其中：
-    - Single:  bias = 127 bits
-    - Double:  bias = 1023 bits
-    - $\text{Exponent}=\text{实际的指数}+\text{bias}$
-  - 指数为全 $0$ 和全 $1$ 时用作**特殊值**处理
-    - 全 $0$：零或非规约数（Subnormal/Denormalized）
-    - 全 $1$：无穷大或 $\text{NaN}$（Not a Number）
+    - Single: 8 bits
+    - Double: 11 bits
+    - **excess representation**(偏移表示法)$= \text{actual exponent} -\text{bias}$，其中：
+        - Single:  bias = 127 bits
+        - Double:  bias = 1023 bits
+        - $\text{Exponent}=\text{实际的指数}+\text{bias}$
+    - 指数为全 $0$ 和全 $1$ 时用作**特殊值**处理
+        - 全 $0$：零或非规约数（Subnormal/Denormalized）
+        - 全 $1$：无穷大或 $\text{NaN}$（Not a Number）
 
 **Example**
 

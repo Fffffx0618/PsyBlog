@@ -286,6 +286,19 @@ html { font-size: 125%; }
   font-family: var(--md-code-font), monospace;
 }
 
+.md-typeset pre > code,
+.md-typeset .highlight > pre > code {
+  border-radius: 5px; /* Blue Topaz's --radius-s in Obsidian */
+}
+
+.md-typeset .highlight > span.filename {
+  border-radius: 5px 5px 0 0;
+}
+
+.md-typeset .highlight > span.filename + pre > code {
+  border-radius: 0 0 5px 5px;
+}
+
 .md-typeset div.highlight span.filename,
 .md-typeset :is(div.highlight, pre:has(> code)) .md-clipboard {
   color: var(--md-code-fg-color);
@@ -320,6 +333,9 @@ html { font-size: 125%; }
   border-collapse: collapse;
 }
 .md-typeset table:not([class]) :is(th, td) { padding: .5em .75em; }
+.md-typeset table:not([class]) tr > :is(th, td) + :is(th, td) {
+  border-inline-start: .05rem solid color-mix(in srgb, var(--table-border-color) 85%, transparent);
+}
 .md-typeset table:not([class]) th {
   color: var(--table-header-color);
   background: var(--table-thead-background-color);

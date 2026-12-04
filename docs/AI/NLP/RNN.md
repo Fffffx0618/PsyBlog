@@ -86,9 +86,9 @@ LSTM 的核心在于通过**四个关键变量**来控制信息流：
     - 值接近 1 → 完全保留；接近 0 → 完全遗忘
 4. **输出门（Output Gate）**
 
-     $$
-     z^o = \sigma\left( W^o \begin{bmatrix} x^t \\ h^{t-1} \end{bmatrix} \right)
-     $$
+    $$
+    z^o = \sigma\left( W^o \begin{bmatrix} x^t \\ h^{t-1} \end{bmatrix} \right)
+    $$
 
     - 控制“从细胞状态中提取多少信息作为新的隐藏状态 $h^t$”
 

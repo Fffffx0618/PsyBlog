@@ -292,11 +292,11 @@ $$
 
     - 根据条件，对于 $u \in A$，我们可以得到不等式：
 
-      $$
-      \sum\limits_{v \in A} w_{uv} \le \sum\limits_{v \in B} w_{uv} + \dfrac{\varepsilon}{n}w(A, B)
-      $$
+        $$
+        \sum\limits_{v \in A} w_{uv} \le \sum\limits_{v \in B} w_{uv} + \dfrac{\varepsilon}{n}w(A, B)
+        $$
 
-      后续证明过程与前一个证明类似，故不再展开叙述。
+        后续证明过程与前一个证明类似，故不再展开叙述。
 
     最终得到
 

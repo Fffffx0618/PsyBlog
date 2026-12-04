@@ -6,7 +6,7 @@
 
 * **Binary relation**
 
-  **[Definition] ** A **binary relation二元关系** $R$ from a set $A$ to a set $B$ is a subset of $A×B$.
+  **[Definition]** A **binary relation二元关系** $R$ from a set $A$ to a set $B$ is a subset of $A×B$.
 
   **Note** :
 
@@ -99,7 +99,7 @@ Suppose that $R, S$ are the relations from $A$ to $B$, $T$ is the relation from 
 
 ## 9.2 **n-ary Relations**
 
-**[ Definition ] ** Let $A_1,A_2,\dots,A_n$ be sets, An ***n-ary relation*** on these sets is a subset of $A_1×A_2×\dots ×A_n$.
+**[ Definition ]** Let $A_1,A_2,\dots,A_n$ be sets, An ***n-ary relation*** on these sets is a subset of $A_1×A_2×\dots ×A_n$.
 
 ## 9.3 Representing Relations 
 

@@ -58,15 +58,16 @@ Definition：
 
 1. **弗罗贝尼乌斯范数**(Frobenius norm)：$\| A \|_F = \sqrt{\sum\limits_{i=1}^n \sum\limits_{j=1}^n |a_{ij}|^2}$
 2. **自然范数**(natural norm)
-   - **算子范数**(operator norm)（和向量范数 $\| \cdot \|$ 关联，所以也可称为 **$p$ 范数**）
+    - **算子范数**(operator norm)（和向量范数 $\| \cdot \|$ 关联，所以也可称为 **$p$ 范数**）
 
-     $$
-     | A \|_p = \max\limits_{\vec{x} \ne \vec{0}} \dfrac{\| A \vec{x} \|_p}{\| \vec{x} \|_p} = \max\limits_{\| \vec{x} \|_p = 1} \| A\vec{x} \|_p
-     $$
-   - **无穷范数**：$\| A \|_{\infty} = \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}|$（最大行）
+        $$
+        \| A \|_p = \max\limits_{\vec{x} \ne \vec{0}} \dfrac{\| A \vec{x} \|_p}{\| \vec{x} \|_p} = \max\limits_{\| \vec{x} \|_p = 1} \| A\vec{x} \|_p
+        $$
 
-     - **1-范数**：$\| A \|_1 = \max\limits_{1 \le j \le n} \sum\limits_{i=1}^n |a_{ij}|$ （最大列）
-     - **2-范数**（又称**谱范数**(spectral norm)）：$\| A \|_2 = \sqrt{\lambda_{\max} (A^T A)}$
+    - **无穷范数**：$\| A \|_{\infty} = \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}|$（最大行）
+
+    - **1-范数**：$\| A \|_1 = \max\limits_{1 \le j \le n} \sum\limits_{i=1}^n |a_{ij}|$ （最大列）
+    - **2-范数**（又称**谱范数**(spectral norm)）：$\| A \|_2 = \sqrt{\lambda_{\max} (A^T A)}$
 
 !!! note "Proof"
 
@@ -75,27 +76,27 @@ Definition：
     1. 证明 $\| A \|_{\infty} = \max\limits_{\| \vec{x} \|_{\infty} = 1} \| A \vec{x} \|_{\infty} \le \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}|$
 
 
-$$
-\| A \vec{x} \|_{\infty} = \max\limits_{1 \le i \le n} |(A \vec{x})_i| = \max\limits_{1 \le i \le n} |\sum\limits_{j=1}^n a_{ij} x_j| \le \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}| \cdot \max\limits_{1 \le i \le n} |x_j|
-$$
+        $$
+        \| A \vec{x} \|_{\infty} = \max\limits_{1 \le i \le n} |(A \vec{x})_i| = \max\limits_{1 \le i \le n} |\sum\limits_{j=1}^n a_{ij} x_j| \le \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}| \cdot \max\limits_{1 \le i \le n} |x_j|
+        $$
 
     2. 证明 $\| A \|_{\infty} = \max\limits_{\| \vec{x} \|_{\infty} = 1} \| A\vec{x} \|_{\infty} \ge \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}|$
     - 令第 $p$ 行为最大行，即满足 $\sum\limits_{j=1}^n |a_{pj}| = \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}|$
     - 取一个特殊的单位向量 $\vec{x}$ 使得 $x_j = \begin{cases} 1, & \text{if } a_{pj} \ge 0 \\ -1, & \text{if } a_{pj} < 0 \end{cases}$
 
 
-$$
-\| A \vec{x} \|_{\infty} = \max\limits_{1 \le i \le n} \Big| \sum\limits_{j=1}^n a_{ij} x_j\Big| \ge \Big| \sum\limits_{j=1}^n a_{pj} x_j \Big| = \Big| \sum\limits_{j=1}^n |a_{pj}| \Big| = \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}|
-$$
+        $$
+        \| A \vec{x} \|_{\infty} = \max\limits_{1 \le i \le n} \Big| \sum\limits_{j=1}^n a_{ij} x_j\Big| \ge \Big| \sum\limits_{j=1}^n a_{pj} x_j \Big| = \Big| \sum\limits_{j=1}^n |a_{pj}| \Big| = \max\limits_{1 \le i \le n} \sum\limits_{j=1}^n |a_{ij}|
+        $$
 
 !!! note "推论"
 
     对于任意向量 $\vec{z} \ne 0$，矩阵 $A$ 以及任意自然范数 $\| \cdot \|$，我们有：
 
 
-$$
-\| A \vec{z} \| \le \| A \| \cdot \| \vec{z} \|
-$$
+    $$
+    \| A \vec{z} \| \le \| A \| \cdot \| \vec{z} \|
+    $$
 
     成立。
 
@@ -120,9 +121,9 @@ $$
         对于 $A$ 的任何特征值 $\lambda$ 以及特征向量 $\| \vec{x} \|$，且 $\| \vec{x} \| = 1$，有：
 
 
-$$
-|\lambda| \cdot \| \vec{x} \| = \| \lambda \vec{x} \| = \| A\vec{x} \| \le \| A \| \cdot \| \vec{x} \|
-$$
+        $$
+        |\lambda| \cdot \| \vec{x} \| = \| \lambda \vec{x} \| = \| A\vec{x} \| \le \| A \| \cdot \| \vec{x} \|
+        $$
 
 若 $\forall i, j = 1, 2, \dots, n$，有 $\lim\limits_{k \rightarrow \infty} (A^k)_{ij} = 0$，那么称规模为 $n \times n$ 的矩阵 $A$ 是**收敛**的
 
@@ -219,19 +220,19 @@ $$
         - 假如 $\rho(T) < 1$，那么
 
 
-$$
-\begin{align}
-           \vec{x}^{(k)} & = T\vec{x}^{(k-1)} + \vec{c} = T(T\vec{x}^{(k-2)} + \vec{c}) + \vec{c} = T^2 \vec{x^{(k-2)}} + (T + I)\vec{c} \notag \\
-           & = \dots = \cancel{T^k\vec{x^{(0)}}} + (\textcolor{red}{T^{k-1} + \dots + T + I})\vec{c} \notag
-           \end{align}
-$$
+            $$
+            \begin{align}
+            \vec{x}^{(k)} & = T\vec{x}^{(k-1)} + \vec{c} = T(T\vec{x}^{(k-2)} + \vec{c}) + \vec{c} = T^2 \vec{x^{(k-2)}} + (T + I)\vec{c} \notag \\
+            & = \dots = \cancel{T^k\vec{x^{(0)}}} + (\textcolor{red}{T^{k-1} + \dots + T + I})\vec{c} \notag
+            \end{align}
+            $$
 
            又因为 $\rho(T) < 1 \Rightarrow (I - T)^{-1} = \sum\limits_{j=0}^{\infty} T^j$，所以：
 
 
-$$
-\lim\limits_{k \rightarrow \infty} \vec{x}^{(k)} = \lim\limits_{k \rightarrow \infty} T^k\vec{x^{(0)}} + \lim\limits_{k \rightarrow \infty} (T^{k-1} + \dots + T + I)\vec{c} = (I - T)^{-1} \vec{c}
-$$
+        $$
+        \lim\limits_{k \rightarrow \infty} \vec{x}^{(k)} = \lim\limits_{k \rightarrow \infty} T^k\vec{x^{(0)}} + \lim\limits_{k \rightarrow \infty} (T^{k-1} + \dots + T + I)\vec{c} = (I - T)^{-1} \vec{c}
+        $$
 
         - $\lim\limits_{k \rightarrow \infty} \vec{e}^{(k)} \rightarrow \vec{0}\ \Rightarrow\ \lim\limits_{k \rightarrow \infty} T^k \vec{e^{(0)}} = \vec{0} \text{ for any } \vec{e^{0}}$，所以 $\rho(T) < 1$
 
@@ -340,9 +341,9 @@ $$
     假设 $A$ 是非奇异的，且 $\| \delta A \| < \dfrac{1}{\| A^{-1} \|}$。那么 $(A + \delta A) (\vec{x} + \delta \vec{x}) = \vec{b} + \delta \vec{b}$ 的解 $\vec{x} + \delta \vec{x}$ 近似于 $A \vec{x} = \vec{b}$ 的解 $\vec{x}$，（相对）误差为：
 
 
-$$
-\dfrac{\| \delta \vec{x} \|}{\| \vec{x} \|} \le \dfrac{K(A)}{1 - K(A) \frac{\| \delta A\|}{\| A \|}} \Big(\dfrac{\| \delta A \|}{\| A \|} + \dfrac{\| \delta \vec{b} \|}{\| \vec{b} \|} \Big)
-$$
+    $$
+    \dfrac{\| \delta \vec{x} \|}{\| \vec{x} \|} \le \dfrac{K(A)}{1 - K(A) \frac{\| \delta A\|}{\| A \|}} \Big(\dfrac{\| \delta A \|}{\| A \|} + \dfrac{\| \delta \vec{b} \|}{\| \vec{b} \|} \Big)
+    $$
 
 !!! note "注"
 
@@ -360,9 +361,9 @@ $$
 
 - 假设 $\vec{x}^*$ 是 $A \vec{x} = \vec{b}$ 的近似解，$A$ 是一个非奇异矩阵，$\vec{r} = \vec{b} - A\vec{x}$ 是 $\vec{x}^*$ 的残差向量。那么对于任意自然范数，$\| \vec{x} - \vec{x}^* \| \le \| \vec{r} \| \cdot \| A^{-1} \|$。且如果 $\vec{x} \ne \vec{0}, \vec{b} \ne \vec{0}$，那么：
 
-$$
-\dfrac{\| \vec{x} - \vec{x}^* \|}{\| \vec{x} \|} \le K(A) \dfrac{\| \vec{r} \|}{\| \vec{b} \|}
-$$
+    $$
+    \dfrac{\| \vec{x} - \vec{x}^* \|}{\| \vec{x} \|} \le K(A) \dfrac{\| \vec{r} \|}{\| \vec{b} \|}
+    $$
 
 **迭代优化**(iterative refinement)的步骤为：
 

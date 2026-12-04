@@ -184,12 +184,12 @@ $$
 2. $S(n, j)j!$ is the number of ways to distribute $n$ distinguishable objects into $j$ distinguishable boxes so that no boxes is emptyset 
 3. the number of onto functions from a set with $n$ elements to a set with $j$ elements
 
-  $$
-  S(n, j)j! = \left(\sum_{i = 0}^{j - 1} (-1)^i C_j^i (j - i)^n\right)
-  $$
+    $$
+    S(n, j)j! = \left(\sum_{i = 0}^{j - 1} (-1)^i C_j^i (j - i)^n\right)
+    $$
 
 4. the number of ways to place $n$ distinguishable objects into $k$ indistinguishable boxes
 
-  $$
-  \sum_{j = 1}^{k} S(n, j)=\sum_{j = 1}^{k} \left(\left(\sum_{i = 0}^{j - 1} (-1)^i C_j^i (j - i)^n\right)/j!\right)
-  $$
+    $$
+    \sum_{j = 1}^{k} S(n, j)=\sum_{j = 1}^{k} \left(\left(\sum_{i = 0}^{j - 1} (-1)^i C_j^i (j - i)^n\right)/j!\right)
+    $$

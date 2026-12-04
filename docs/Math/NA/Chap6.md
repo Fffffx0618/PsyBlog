@@ -23,7 +23,7 @@
   - 那么增广矩阵 (augmented matrix) 的第 $i$ 行 $\text{row}_i$ 为：$m_{i1} \times \text{row}_1$，得到
 
     $$
-    left[
+    \left[
     \begin{array}{cccc|c}
     a_{11}^{(1)} & a_{12}^{(1)} & \cdots & a_{1n}^{(1)} & b_1^{(1)} \\
     0 & & A^{(2)} & & b^{(2)} \\
@@ -39,9 +39,9 @@
   - 如果 $a_{kk}^{(k)} = 0$，找到最小的整数 $i \ge k$ 且 $a_{ik}^{(k)} \ne 0$，然后交换第 $k$ 行和第 $i$ 行
 - 最终可得到 $A$ 的**增广矩阵**：
 
-  $$
-  begin{bmatrix} a_{11}^{(1)} & a_{12}^{(1)} & \cdots & a_{1n}^{(1)} \\ &a_{22}^{(2)} & \cdots  & a_{2n}^{(2)} \\ && \cdots  & \vdots \\ && & a_{nn}^{(n)} \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix} = \begin{bmatrix} b_1^{(1)} \\ b_2^{(2)} \\ \vdots \\ b_n^{(n)} \end{bmatrix}
-  $$
+    $$
+    \begin{bmatrix} a_{11}^{(1)} & a_{12}^{(1)} & \cdots & a_{1n}^{(1)} \\ &a_{22}^{(2)} & \cdots  & a_{2n}^{(2)} \\ && \cdots  & \vdots \\ && & a_{nn}^{(n)} \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix} = \begin{bmatrix} b_1^{(1)} \\ b_2^{(2)} \\ \vdots \\ b_n^{(n)} \end{bmatrix}
+    $$
 
 **回代**的实现（从 $n$ 到 $1$）：
 
@@ -130,16 +130,16 @@ Matrix Factorization (矩阵分解) 是高斯消元法的改进方法
     即：
 
 
-$$
-A=LU
-$$
+    $$
+    A=LU
+    $$
 
     其中：
 
 
-$$
-U = \begin{bmatrix} a_{11}^{(1)} & a_{12}^{(1)} & \cdots & a_{1n}^{(1)} \\ 0 & a_{22}^{(2)} & \cdots & a_{2n}^{(2)} \\ \vdots & \vdots & \ddots & \vdots \\ 0 & \cdots & \cdots & a_{nn}^{(n)} \end{bmatrix}, L = \begin{bmatrix} 1 & 0 & \cdots & 0 \\  m_{21} & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ m_{n1} & \cdots & m_{n,n-1} & 1 \end{bmatrix},m_{ji}=\frac{a_{ji}^{(i)}}{a_{ii}^{(i)}}
-$$
+    $$
+    U = \begin{bmatrix} a_{11}^{(1)} & a_{12}^{(1)} & \cdots & a_{1n}^{(1)} \\ 0 & a_{22}^{(2)} & \cdots & a_{2n}^{(2)} \\ \vdots & \vdots & \ddots & \vdots \\ 0 & \cdots & \cdots & a_{nn}^{(n)} \end{bmatrix}, L = \begin{bmatrix} 1 & 0 & \cdots & 0 \\  m_{21} & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ m_{n1} & \cdots & m_{n,n-1} & 1 \end{bmatrix},m_{ji}=\frac{a_{ji}^{(i)}}{a_{ii}^{(i)}}
+    $$
 
     如果矩阵 $L$ 是**单位的**(unitary)（即主对角线元素都是 $1$），那么得到的矩阵分解是**唯一的**
     注：$L=(M_{n-1} M_{n-2} \cdots M_1)^{-1}=L_1 L_2 \dots L_{n-1}$
@@ -150,16 +150,16 @@ $$
     如果 $\mathbf{A} = \mathbf{L}_1\mathbf{U}_1 = \mathbf{L}_2\mathbf{U}_2$，其中 $\mathbf{L}_1$ 和 $\mathbf{L}_2$ 是单位下三角矩阵，$\mathbf{U}_1$ 和 $\mathbf{U}_2$ 是上三角矩阵。则有
 
 
-$$
-\mathbf{U}_1\mathbf{U}_2^{-1} = \mathbf{L}_1^{-1}\mathbf{L}_2
-$$
+    $$
+    \mathbf{U}_1\mathbf{U}_2^{-1} = \mathbf{L}_1^{-1}\mathbf{L}_2
+    $$
 
     因为**上三角阵的逆依然是上三角阵，下三角阵同理**。所以等式左右分别为上三角阵和下三角阵。又因为 $\mathbf{L}_1^{-1}\mathbf{L}_2$ 的对角线上的元素均为 1，所以两式相等当且仅当
 
 
-$$
-\mathbf{U}_1\mathbf{U}_2^{-1} = \mathbf{L}_1^{-1}\mathbf{L}_2 = \mathbf{I}
-$$
+    $$
+    \mathbf{U}_1\mathbf{U}_2^{-1} = \mathbf{L}_1^{-1}\mathbf{L}_2 = \mathbf{I}
+    $$
 
     即 $\mathbf{U}_1 = \mathbf{U}_2$，$\mathbf{L}_1 = \mathbf{L}_2$。所以这个分解是==唯一的==
 
@@ -241,21 +241,22 @@ Steps：
 
 1. 寻找矩阵 $A$ 的 Crout 分解：
 
-   $$
-   A = 
-   \begin{bmatrix}
-   \alpha_1 &        &        &        \\
-   \gamma_2 & \ddots &        &        \\
-   & \ddots & \ddots &        \\
-   &        & \gamma_n & \alpha_n
-   \end{bmatrix}
-   \begin{bmatrix}
-   1 & \beta_1 &        &        \\
-   & \ddots & \ddots &        \\
-   &        & \ddots & \beta_{n-1} \\
-   &        &        & 1
-   \end{bmatrix}
-   $$
+    $$
+    A =
+    \begin{bmatrix}
+    \alpha_1 &        &        &        \\
+    \gamma_2 & \ddots &        &        \\
+    & \ddots & \ddots &        \\
+    &        & \gamma_n & \alpha_n
+    \end{bmatrix}
+    \begin{bmatrix}
+    1 & \beta_1 &        &        \\
+    & \ddots & \ddots &        \\
+    &        & \ddots & \beta_{n-1} \\
+    &        &        & 1
+    \end{bmatrix}
+    $$
+
 2. 求解 $L\vec{y} = \vec{f} \Rightarrow y_1 = \dfrac{f_1}{\alpha_1}, \quad y_i = \dfrac{f_i - \gamma_i y_{i-1}}{\alpha_i} \quad (i = 2, \ldots, n)$
 3. 求解 $Ux = y \Rightarrow x_n = y_n, \quad x_i = y_i - \beta_i x_{i+1} \quad (i = n-1, \ldots, 1)$
 

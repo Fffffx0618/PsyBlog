@@ -6,25 +6,25 @@
 
 1. Minimax problem：
 
-$$
-max_{1\leq i \leq m } |P(x_i)-y_i|
-$$
+    $$
+    \max_{1\leq i \leq m } |P(x_i)-y_i|
+    $$
 
     - 这用初等技术无法解决
 2. Absolute problem：
 
 
-$$
-\sum_{i=1}^{m}|P(x_i)-y_i|
-$$
+    $$
+    \sum_{i=1}^{m}|P(x_i)-y_i|
+    $$
 
     - 绝对值函数在零点不可微，可能无法求解多元函数的最小值
 3. Least-Squares method
 
 
-$$
-\sum_{i=1}^{m}|P(x_i)-y_i|^2
-$$
+    $$
+    \sum_{i=1}^{m}|P(x_i)-y_i|^2
+    $$
 
     - 此即为**最小二乘**的误差表达，也是最常用的逼近方法
 
@@ -37,12 +37,12 @@ $$
 - $E_2$ 实际上是一个关于 $a_0, a_1, \dots, a_n$ 的函数，即 $E_2(a_0, a_1, \dots, a_n) = \sum\limits_{i=1}^m [a_0 + a_1 x_i + \dots + a_n x_i^n - y_i]^2$。要想让 $E_2$ 最小化，必要条件是 $\dfrac{\partial E_2}{\partial a_k} = 0, k = 0, \dots, n$
 - 因此可以得到如下的方程：
 
-$$
-\begin{align}
-\dfrac{\partial E_2}{\partial a_k} &= 2\sum\limits_{i=1}^m (P_N(x_i) - y_i) \dfrac{\partial P_n(x_i)}{\partial a_k} \\&= 2 \sum\limits_{i=1}^m \Big(\sum\limits_{j=0}^n a_j x_i^j - y_i \Big)x_i^k \notag \\
-& = 2\Big(\sum\limits_{j=0}^n a_j \Big(\sum\limits_{i=1}^m x_i^{j+k}\Big) - \sum\limits_{j=1}^m y_i x_i^k\Big) \notag = 0
-\end{align}
-$$
+    $$
+    \begin{align}
+    \dfrac{\partial E_2}{\partial a_k} &= 2\sum\limits_{i=1}^m (P_N(x_i) - y_i) \dfrac{\partial P_n(x_i)}{\partial a_k} \\&= 2 \sum\limits_{i=1}^m \Big(\sum\limits_{j=0}^n a_j x_i^j - y_i \Big)x_i^k \notag \\
+    & = 2\Big(\sum\limits_{j=0}^n a_j \Big(\sum\limits_{i=1}^m x_i^{j+k}\Big) - \sum\limits_{j=1}^m y_i x_i^k\Big) \notag = 0
+    \end{align}
+    $$
 
 即
 
@@ -145,15 +145,9 @@ $$
 
 - **离散**的情况下，为了在某些点上分配不同程度的重要性，我们在计算离散最小二乘逼近的误差表达式时附上权重：
 
-$$
-$
-$$
-
- E = \sum w_i (P(x_i) - y_i)^2
-
-$$
-$
-$$
+    $$
+    E = \sum w_i (P(x_i) - y_i)^2
+    $$
 
 - **连续**版本：一个在区间 $I$ 上的可积分的函数 $w$ 被称为==权重函数==，它满足 $\forall x \in I, w(x) \ge 0$，但 $w(x)$ 不会在 $I$ 的任意子区间上消失。
 
@@ -187,9 +181,9 @@ $$
 
 - 矩阵形式如下：
 
-$$
-\begin{bmatrix}(\varphi_0, \varphi_0) & (\varphi_0, \varphi_1) & \dots &(\varphi_0, \varphi_n)\\(\varphi_1, \varphi_0) & (\varphi_1, \varphi_1) & \dots &(\varphi_1, \varphi_n) \\ \vdots& \vdots &  \ddots &  \vdots \\ (\varphi_n, \varphi_0) & (\varphi_n, \varphi_1) & \dots& (\varphi_n, \varphi_n)\end{bmatrix} \begin{bmatrix}a_0 \\ \vdots \\ a_n\end{bmatrix} = \begin{bmatrix}(\varphi_0, f) \\  \vdots \\ (\varphi_n, f)\end{bmatrix} = \varepsilon
-$$
+    $$
+    \begin{bmatrix}(\varphi_0, \varphi_0) & (\varphi_0, \varphi_1) & \dots &(\varphi_0, \varphi_n)\\(\varphi_1, \varphi_0) & (\varphi_1, \varphi_1) & \dots &(\varphi_1, \varphi_n) \\ \vdots& \vdots &  \ddots &  \vdots \\ (\varphi_n, \varphi_0) & (\varphi_n, \varphi_1) & \dots& (\varphi_n, \varphi_n)\end{bmatrix} \begin{bmatrix}a_0 \\ \vdots \\ a_n\end{bmatrix} = \begin{bmatrix}(\varphi_0, f) \\  \vdots \\ (\varphi_n, f)\end{bmatrix} = \varepsilon
+    $$
 
 !!! example
 
@@ -211,11 +205,11 @@ $$
     对于一组在 $[a, b]$ 的多项式函数 $\{\varphi_0(x), \varphi_1(x), \dots, \varphi_n(x)\}$ 以及一个权重函数 $w$，当满足以下条件时，我们认为这些函数是正交的：
 
 
-$$
-\varphi_0 (x) = 1, \varphi_1(x) = x - B_1, \varphi_k(x) = (x - B_k)\varphi_{k-1}(x) - C_k \varphi_{k-2}(x)
-$$
+    $$
+    \varphi_0 (x) = 1, \varphi_1(x) = x - B_1, \varphi_k(x) = (x - B_k)\varphi_{k-1}(x) - C_k \varphi_{k-2}(x)
+    $$
 
-     其中 $B_k = \dfrac{(x \varphi_{k-1}, \varphi_{k-1})}{(\varphi_{k-1}, \varphi_{k-1})}, C_k = \dfrac{(x \varphi_{k-1}, \varphi_{k-2})}{( \varphi_{k-2}, \varphi_{k-2})}$
+    其中 $B_k = \dfrac{(x \varphi_{k-1}, \varphi_{k-1})}{(\varphi_{k-1}, \varphi_{k-1})}, C_k = \dfrac{(x \varphi_{k-1}, \varphi_{k-2})}{( \varphi_{k-2}, \varphi_{k-2})}$
 
 !!! example
 
@@ -275,15 +269,15 @@ $$
 - 如果 $f \in C[a, b]$ 且 $f$ **不是**一个 $n$ 阶多项式，那么存在一个唯一的多项式 $P_n(x)$，使得 $\|P_n - f\|_{\infty}$ 最小化
 - $P_n(x)$ 存在，且必须同时有正负偏差点（否则有更小的误差）
 - **切比雪夫定理**(Chebyshev Theorem)
-  - $P_n(x)$ 最小化  $\|P_n - f\|_{\infty}\ \Leftrightarrow P_n(x)$ 至少有 $n+2$ 个关于 $f$ 的正负偏差点。也就是说，存在一组点 $a \le t_1 < \dots < t_{n+2} \le b$ ，使得
+- $P_n(x)$ 最小化  $\|P_n - f\|_{\infty}\ \Leftrightarrow P_n(x)$ 至少有 $n+2$ 个关于 $f$ 的正负偏差点。也就是说，存在一组点 $a \le t_1 < \dots < t_{n+2} \le b$ ，使得
 
-$$
-P_n(t_k) - f(t_k) = \pm(-1)^k \|P_n - f\|_{\infty}
-$$
+    $$
+    P_n(t_k) - f(t_k) = \pm(-1)^k \|P_n - f\|_{\infty}
+    $$
 
-    - 集合 $\{t_k\}$ 被称为**切比雪夫交替序列**(Chebyshev alternating sequence)。
+- 集合 $\{t_k\}$ 被称为**切比雪夫交替序列**(Chebyshev alternating sequence)。
 
-    > $P_n(x) - f(x)$ 至少有 $n+1$ 个根。
+> $P_n(x) - f(x)$ 至少有 $n+1$ 个根。
 
 <div style="text-align: center"><img src="images/image-20.png" width=60%/></div>
 
@@ -320,17 +314,17 @@ $$
 - $T_n(x)$ 有 $n$ 个根 $x_k = \cos \Big(\dfrac{2k - 1}{2n} \pi \Big)(k = 1, \dots, n)$
 - $T_n(x)$ 有递推关系式：
 
-$$
-\begin{align}T_0(x) &= 1,\\ T_1(x) &= x, \\T_{n+1}(x) &= 2xT_n(x) - T_{n-1}(x),\quad n=2,3,\dots\end{align}
-$$
+    $$
+    \begin{align}T_0(x) &= 1,\\ T_1(x) &= x, \\T_{n+1}(x) &= 2xT_n(x) - T_{n-1}(x),\quad n=2,3,\dots\end{align}
+    $$
 
     - $T_n(x)$ 是一个最高阶系数为 $2^{n-1}$ 的 $n$ 阶多项式
 
 - $\{T_0(x), T_1(x), \dots\}$ 在 $[-1, 1]$ 上关于权重函数 $w(x) = \dfrac{1}{\sqrt{1 - x^2}}$ 上正交，也就是说
 
-  $$
-  T_n, T_m) = \int_{-1}^1 \dfrac{T_n(x) T_m(x)}{\sqrt{1-x^2}} dx = \begin{cases}0 & n \ne m \\ \pi & n = m = 0 \\ \dfrac{\pi}{2} & n = m \ne 0\end{cases}
-  $$
+    $$
+    (T_n, T_m) = \int_{-1}^1 \dfrac{T_n(x) T_m(x)}{\sqrt{1-x^2}} dx = \begin{cases}0 & n \ne m \\ \pi & n = m = 0 \\ \dfrac{\pi}{2} & n = m \ne 0\end{cases}
+    $$
 
 回到之前提到的目标：
 

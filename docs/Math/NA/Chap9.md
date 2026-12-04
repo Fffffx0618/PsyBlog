@@ -51,12 +51,12 @@ $$
     - 该方法在有**多重特征值**（即存在 $\lambda_1 = \lambda_2 = \dots = \lambda_r$）的情况下也能生效，因为：
 
 
-$$
-x^{(k)} = \lambda_1^k \Big[ \sum\limits_{j=1}^r \beta_j v_j + \sum\limits_{j=r+1}^n \beta_j \Big(\dfrac{\lambda_j}{\lambda_1}\Big)^k v_j \Big] \approx \lambda_1^k \Big( \sum\limits_{j=1}^r \beta_j v_j \Big)
-$$
+        $$
+        x^{(k)} = \lambda_1^k \Big[ \sum\limits_{j=1}^r \beta_j v_j + \sum\limits_{j=r+1}^n \beta_j \Big(\dfrac{\lambda_j}{\lambda_1}\Big)^k v_j \Big] \approx \lambda_1^k \Big( \sum\limits_{j=1}^r \beta_j v_j \Big)
+        $$
 
     - 若存在类似 $\lambda_1 = -\lambda_2$ 的情况，那么该方法就会失效。
-    - 因为我们无法确保对于任意初始近似向量 $\bm{x^{(0)}}$，$\beta_1 \ne 0$，所以在这种情况下的迭代结果可能就不是 $\bm{v_1}$，而时第一个满足 $(\bm{x^{(0)}}, \bm{v_m}) \ne 0$，关联的特征值为 $\lambda_m$。
+    - 因为我们无法确保对于任意初始近似向量 $\boldsymbol{x^{(0)}}$，$\beta_1 \ne 0$，所以在这种情况下的迭代结果可能就不是 $\boldsymbol{v_1}$，而时第一个满足 $(\boldsymbol{x^{(0)}}, \boldsymbol{v_m}) \ne 0$，关联的特征值为 $\lambda_m$。
 
 ### 1.3 Rate of Convergence
 
