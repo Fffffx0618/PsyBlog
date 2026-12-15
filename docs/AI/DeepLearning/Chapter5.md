@@ -104,9 +104,9 @@ $$
 - **维度对应**：这些向量的每一个维度，分别对应到这一排 LSTM 中的某一个具体单元
 - **公式表达**（记忆元状态更新）：
 
-$$
-c_t = \sigma(z_f) \odot c_{t-1} + \sigma(z_i) \odot \tanh(z)
-$$
+    $$
+    c_t = \sigma(z_f) \odot c_{t-1} + \sigma(z_i) \odot \tanh(z)
+    $$
 
     这里所有的运算都是**按元素相乘**，这意味着同一层内的记忆元是同时更新的
 
@@ -133,9 +133,9 @@ Peephole Connection：允许门直接查看记忆元内部的值 $c$
 
 - 假设槽（Slot）的总数量为 $N$，公式如下：
 
-$$
-l^t = -\sum_{i=1}^{N} \hat{y}_i^t \log(y_i^t)
-$$
+    $$
+    l^t = -\sum_{i=1}^{N} \hat{y}_i^t \log(y_i^t)
+    $$
 
     - $\hat{y}_i^t$：真实标签在第 $i$ 个维度上的值（如果是“目的地”槽，则该维度为 1，其余为 0）
     - $y_i^t$：模型预测该单词属于第 $i$ 个槽的概率
@@ -175,16 +175,16 @@ LSTM 解决梯度消失的关键在于：**从“乘法”变为了“加法”*
 
 - RNN：
 
-$$
-h_t = \sigma(W \cdot h_{t-1} + \dots)
-$$
+    $$
+    h_t = \sigma(W \cdot h_{t-1} + \dots)
+    $$
 
     - 旧记忆 $h_{t-1}$ 每次都要乘以权重 $W$，梯度在反向传播时也会连乘 $W$，极易消失。
 - LSTM 的：引入Cell State：
 
-$$
-c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t
-$$
+    $$
+    c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t
+    $$
 
     关键是**加号（+）**，梯度的传递是通过加法路径流动的。只要**遗忘门（Forget Gate）** $f_t$ 保持开启（接近 1），旧的记忆就能几乎无损地传递下去。
 

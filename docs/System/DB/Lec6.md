@@ -3,30 +3,33 @@
 ## 6.1 First Normal Form
 
 - Domain is **atomic** if its elements are considered to be *indivisible units*.
-  - Atomicity is actually a property of how the elements of the domain are used.
+    - Atomicity is actually a property of how the elements of the domain are used.
 - A relational schema $R$ is in ==first normal form (1NF)== if the domains of **all attributes** of $R$ are <u>atomic</u>.
 - For the relational database, it’s required that **all relations are in 1NF**.
 
 **如何处理非原子性的值？How to deal with non-atomic values**
 
 1. **Composite attributes**
-   - 使用多个属性（use a number of attributes）
+    - 使用多个属性（use a number of attributes）
+
 2. **Multi-value attributes**
-   - 使用多个字段(Use multi fields)
+    - 使用多个字段(Use multi fields)
      person(pname, ..., phon1, phon2, phon3, ...)
-   - 使用独立的表(Use a separate table)
+
+    - 使用独立的表(Use a separate table)
      phone(pname, phone)
-   - 使用单个字段(Use a single field)
+
+    - 使用单个字段(Use a single field)
      person(pname, ..., phones, ...)
 
 **Drawbacks of non-atomic strategy**
 
 - Complicate storage
-  - 数据库还要设计复杂的解析逻辑来识别分隔符，这增加了底层的复杂性
+    - 数据库还要设计复杂的解析逻辑来识别分隔符，这增加了底层的复杂性
 - Encourage redundant storage of data
-  - 如果使用“多字段”方法，为了容纳可能的最大值，必须预留很多列，导致大量空位浪费；或者为了省事，在不同行里重复存储相同的一组数据。
+    - 如果使用“多字段”方法，为了容纳可能的最大值，必须预留很多列，导致大量空位浪费；或者为了省事，在不同行里重复存储相同的一组数据。
 - Complicated to query
-  - 在非原子表里，必须使用模糊查询（Like）或者复杂的字符串解析函数，效率极低且容易出错。
+    - 在非原子表里，必须使用模糊查询（Like）或者复杂的字符串解析函数，效率极低且容易出错。
 
 ---
 
@@ -51,6 +54,7 @@ Relational database design requires that we find **a "good" collection of relati
         - **wastes space**, may result in inconsistency.
     - **Updating anomaly**:
       Complicates updating, introducing possibility of inconsistency,e.g., modify assets value, many tuples need be changed.
+
     - **Insert / delete anomalies**. (if have a key: (branch-name, customer-name, loan-number))
         - Or use **Null values**: (If have no key)
             - To store information about a branch if no loans exist, can use null values, but they are difficult to handle
@@ -106,8 +110,8 @@ A functional dependency is a **generalization** of the notion of a key.
 
 - $K$ is a superkey for the relation schema $R$ if and only if $K \rightarrow R$.
 - $K$ is a candidate key for $R$ if and only if
-  - $K \rightarrow R$, and
-  - No $\alpha \subset K, \alpha \rightarrow K$ (不存在 $K$ 的真子集 $\alpha$，使之满足 $\alpha \rightarrow R$)
+    - $K \rightarrow R$, and
+    - No $\alpha \subset K, \alpha \rightarrow K$ (不存在 $K$ 的真子集 $\alpha$，使之满足 $\alpha \rightarrow R$)
 - Functional dependencies allow us to express constraints that <u>cannot be expressed using keys</u>.
 
 > **键**是"确定整行"的最强约束，**函数依赖**则能描述任意属性间的确定关系——后者是前者的一般化，也是后续判断范式的推理基础。
@@ -115,10 +119,11 @@ A functional dependency is a **generalization** of the notion of a key.
 ### 6.3.3 The Use of Functional Dependencies
 
 1. **检验关系的合法性**
-   - If a relation instance $r$ is **legal** under a set $F$ of functional dependencies, we say that $r$ **satisfies** $F$.
+    - If a relation instance $r$ is **legal** under a set $F$ of functional dependencies, we say that $r$ **satisfies** $F$.
+
 2. **定义模式的约束**
-   - We say that $F$ holds on relation schema $R$ ($F$ 在 $R$ 上成立) if all legal relations $r$ on $R$ satisfy the set of functional dependencies $F$.
-   - Note: 容易判别一个 $r$ 是否满足给定的 $F$; 不易判别 $F$ 是否在 $R$ 上成立。不能仅由某个 $r$ 推断出 $F$。 $R$ 上的函数依赖 $F$, 通常由定义 $R$ 的**语义决定**
+    - We say that $F$ holds on relation schema $R$ ($F$ 在 $R$ 上成立) if all legal relations $r$ on $R$ satisfy the set of functional dependencies $F$.
+    - Note: 容易判别一个 $r$ 是否满足给定的 $F$; 不易判别 $F$ 是否在 $R$ 上成立。不能仅由某个 $r$ 推断出 $F$。 $R$ 上的函数依赖 $F$, 通常由定义 $R$ 的**语义决定**
 
 ### 6.3.4 Trivial and Non-Trivial Dependency
 
@@ -128,6 +133,7 @@ A functional dependency is ==trivial (平凡的)== if it is satisfied by all rel
 - (customer-name, loan-number) $\rightarrow$ customer-name
 - customer-name $\rightarrow$ customer-name
   In general, $\alpha \rightarrow \beta$ is *trivial* if $\beta \subseteq \alpha$, otherwise, is *non-trivial*, i.e.,
+
 - Trivial: $\alpha \rightarrow \beta$, if $\beta \subseteq \alpha$ (平凡的函数依赖)
 - Non-trivial: $\alpha \rightarrow \beta$, if $\beta \nsubseteq \alpha$ (非平凡的函数依赖)
 
@@ -146,10 +152,12 @@ A functional dependency is ==trivial (平凡的)== if it is satisfied by all rel
 - If $\alpha \rightarrow \beta$, then $\gamma \alpha \rightarrow \gamma \beta$, $\gamma \alpha \rightarrow \beta$ (augmentation, **增补律**)
 - If $\alpha \rightarrow \beta$, and $\beta \rightarrow \gamma$, then $\alpha \rightarrow \gamma$ (transitivity, **传递律**)
   We can further simplify manual computation of $F^+$ by using the following additional rules :
+
 - If $\alpha \rightarrow \beta$ and $\alpha \rightarrow \gamma$ holds, then $\alpha \rightarrow \beta\gamma$ holds (union, **合并律**)
 - If $\alpha \rightarrow \beta\gamma$ holds, then $\alpha \rightarrow \beta$ and $\alpha \rightarrow \gamma$ holds (decomposition, **分解律**)
 - If $\alpha \rightarrow \beta$ and $\gamma\beta \rightarrow \delta$ holds, then $\alpha\gamma \rightarrow \delta$ holds (pseudotransitivity, **伪传递律**)
   These rules are :
+
 - Sound (保真的, generate only functional dependencies that actually hold).
 - Complete (完备的, generate all functional dependencies that hold).
 
@@ -168,8 +176,8 @@ A functional dependency is ==trivial (平凡的)== if it is satisfied by all rel
     - 在 $F$ 下由 $\alpha$ 所直接和间接函数决定的属性的集合称为 $\alpha^+$
 
 - **The use of attribute set closure**:
-  - To test $\alpha \rightarrow \beta$ is in $F^+ \Leftrightarrow \beta \subseteq \alpha^+$
-  - To test $\alpha$ is a superkey: $\alpha \rightarrow R$ is in $F^+ \Leftrightarrow R \subseteq \alpha^+$
+    - To test $\alpha \rightarrow \beta$ is in $F^+ \Leftrightarrow \beta \subseteq \alpha^+$
+    - To test $\alpha$ is a superkey: $\alpha \rightarrow R$ is in $F^+ \Leftrightarrow R \subseteq \alpha^+$
 
 !!! question "How to get $a^+$"
 
@@ -186,52 +194,53 @@ A functional dependency is ==trivial (平凡的)== if it is satisfied by all rel
 There are 3 kind uses of the attribute set closure algorithm:
 
 - **Testing for a superkey** ($\alpha \rightarrow R$?)
-  - To test if $\alpha$ is a superkey, we compute $\alpha^+$ and then check if $\alpha^+$ contains all attributes of $R$, i.e., check if $R \subseteq \alpha^+$
+    - To test if $\alpha$ is a superkey, we compute $\alpha^+$ and then check if $\alpha^+$ contains all attributes of $R$, i.e., check if $R \subseteq \alpha^+$
 - **Testing functional dependencies** ($\alpha \rightarrow \beta$?)
-  - To check if a functional dependency $\alpha \rightarrow \beta$ holds (or, in other words, is in $F^+$), only check if $\beta \subseteq \alpha^+$.
-  - It's a simple and cheap test, and very useful.
+    - To check if a functional dependency $\alpha \rightarrow \beta$ holds (or, in other words, is in $F^+$), only check if $\beta \subseteq \alpha^+$.
+    - It's a simple and cheap test, and very useful.
 - **Computing the closure of F** ($F^+$ = ?)
-  - For each $\gamma \subseteq R$, we find the closure $\gamma^+$, and for each $S \subseteq \gamma^+$, we output a functional dependency $\gamma \rightarrow S$, and all $\gamma \rightarrow S$ form $F^+$.
+    - For each $\gamma \subseteq R$, we find the closure $\gamma^+$, and for each $S \subseteq \gamma^+$, we output a functional dependency $\gamma \rightarrow S$, and all $\gamma \rightarrow S$ form $F^+$.
 
 ### 6.3.6 Canonical Cover
 
 - DBMS 必须时刻检查数据更新是否违反了函数依赖 $F$（FD）
-  - If the $F$ is too big, the check is costly. Thus, we need **simplify** the set of FDs.
+    - If the $F$ is too big, the check is costly. Thus, we need **simplify** the set of FDs.
 - Intuitively, a ==canonical cover正则覆盖== of $F$, denoted by $F_c$, is a "minimal" set of FDs equivalent to $F$.
-  - Having **no redundant FDs** and **no redundant parts of FDs**
+    - Having **no redundant FDs** and **no redundant parts of FDs**
     i.e., no functional dependency in $F_c$ contains an <u>extraneous attribute</u>.
-  - Each left side is unique.
-  - E.g., $\alpha_1 \rightarrow \beta_1$, $\alpha_1 \rightarrow \beta_2$, $\Rightarrow \alpha_1 \rightarrow \beta_1\beta_2$
+
+    - Each left side is unique.
+    - E.g., $\alpha_1 \rightarrow \beta_1$, $\alpha_1 \rightarrow \beta_2$, $\Rightarrow \alpha_1 \rightarrow \beta_1\beta_2$
 
 **How to get $F_c$ $\Rightarrow$ delete extraneous attributes (多余属性)**
 There are 3 cases for the extraneous attributes:
 
 1. 整个依赖是多余的（Redundant Dependencies）
 
-$$
-F = \{A \rightarrow C, A \rightarrow B, B \rightarrow C\}\Rightarrow F_c = \{A \rightarrow B, B \rightarrow C\}
-$$
+    $$
+    F = \{A \rightarrow C, A \rightarrow B, B \rightarrow C\}\Rightarrow F_c = \{A \rightarrow B, B \rightarrow C\}
+    $$
 
 2. 左边的属性是多余的（Extraneous Attributes on Left Side）
 
-$$
-\begin{align}
-F &= \{A \rightarrow  B, B \rightarrow  C, AC \rightarrow  D\} \text{ can be inferred to } \\
-& \Rightarrow \{A \rightarrow  B, B \rightarrow  C, AC \rightarrow  D, A \rightarrow  D\}, \Rightarrow  \{A \rightarrow  B, B \rightarrow  C, A \rightarrow  D\}
-\end{align}
-$$
+    $$
+    \begin{align}
+    F &= \{A \rightarrow  B, B \rightarrow  C, AC \rightarrow  D\} \text{ can be inferred to } \\
+    & \Rightarrow \{A \rightarrow  B, B \rightarrow  C, AC \rightarrow  D, A \rightarrow  D\}, \Rightarrow  \{A \rightarrow  B, B \rightarrow  C, A \rightarrow  D\}
+    \end{align}
+    $$
 
     ∴ $F$ is simplified to $F' = \{A \rightarrow  B, B \rightarrow  C, A \rightarrow  D\}$, i.e., Attribute $C$ is extraneous (多余的）
 
 3. 右边的属性是多余的（Extraneous Attributes on Right Side）
 
-$$
-\begin{align}
-F &= \{A \rightarrow  B, B \rightarrow  C, A \rightarrow  CD\} \text{ can be inferred to } \\
-& \Rightarrow \{A \rightarrow  B, B \rightarrow  C, A \rightarrow  C, A \rightarrow  D\}, \\
-&\text{but }A \rightarrow C \text{ is implied by }A \rightarrow  B, B \rightarrow  C
-\end{align}
-$$
+    $$
+    \begin{align}
+    F &= \{A \rightarrow  B, B \rightarrow  C, A \rightarrow  CD\} \text{ can be inferred to } \\
+    & \Rightarrow \{A \rightarrow  B, B \rightarrow  C, A \rightarrow  C, A \rightarrow  D\}, \\
+    &\text{but }A \rightarrow C \text{ is implied by }A \rightarrow  B, B \rightarrow  C
+    \end{align}
+    $$
 
     ∴ $F$ is simplified to: $F' = {A \rightarrow B, B \rightarrow C, A \rightarrow D}$, (即 $F'$ 蕴涵 $F$), i.e., Attribute $C$ is extraneous.
 
@@ -246,6 +255,7 @@ $$
         - Example: Given $F = \{A \rightarrow C, AB \rightarrow C\}$
           Because $F = \{A \rightarrow C, AB \rightarrow C\}$ logically implies $A \rightarrow C$,
           $\therefore$ $B$ is extraneous in $AB \rightarrow C$, $F' = \{A \rightarrow C, A \rightarrow C\} = \{A \rightarrow C\}$
+
     - Attribute $A$ is extraneous in $\beta$, if $A \in \beta$ and the set of functional dependencies $F' = (F - \{\alpha \rightarrow \beta\}) \cup \{\alpha \rightarrow (\beta - A)\}$ logically implies $F$.
         - E.g., $\beta = A\beta'$, $\alpha \rightarrow \{A\beta'\}$, 有 $\{\alpha \rightarrow A, \alpha \rightarrow \beta'\}$. 若 $F'$ 蕴涵 $\alpha \rightarrow A$, 则 $\alpha \rightarrow A$ 多余, (即可用 $F'$ 代替 $F$).
         - Example: Given $F = \{A \rightarrow C, AB \rightarrow CD\}$
@@ -256,13 +266,15 @@ $$
 (1) **Extraneous 属性在左边**
 
 - To test if attribute $A \in \alpha$ is extraneous in $\alpha$:
-  - Compute $(\alpha - A)^+$ using the dependencies in $F$
-  - Check that $(\alpha - A)^+$ contains $\beta$; if it does, $A$ is extraneous.
+    - Compute $(\alpha - A)^+$ using the dependencies in $F$
+    - Check that $(\alpha - A)^+$ contains $\beta$; if it does, $A$ is extraneous.
     (2) **Extraneous 属性在右边**
+
 - To test if attribute $A \in \beta$ is extraneous in $\beta$:
-  - Compute $\alpha^+$ using only the dependencies in $F'$
+    - Compute $\alpha^+$ using only the dependencies in $F'$
     $F' = (F - \{\alpha \rightarrow \beta\}) \cup \{\alpha \rightarrow (\beta - A)\}$
-  - Check that $\alpha^+$ contains $A$; if it does, $A$ is extraneous.
+
+    - Check that $\alpha^+$ contains $A$; if it does, $A$ is extraneous.
 
 !!! example
 
@@ -279,6 +291,7 @@ $$
 
     - Judge whether a particular relation $R$ is in a "good" form
       --- no redundant, no insert/delete/update anomalies.
+
     - In the case that a relation $R$ is not in a “good” form, decompose it into a set of relations $\{R_1, R_2, \dots, R_n \}$ such that:
         - The decomposition is a lossless-join decomposition (无损连接分解).
         - The decomposition is dependency preservation (依赖保持).
@@ -289,19 +302,19 @@ $$
 - <u>All attributes</u> of an original schema must appear in the decomposition : $R=R_1 \cup R_2$
 - ==Lossless-join decomposition==.
   For all possible relations $r$ on schema $R$
-  - $r = \Pi_{R_1}(r) \bowtie \Pi_{R_2}(r)$
-  - A decomposition of $R$ into $R_1$ and $R_2$ is lossless-join if and only if <u>at least one of the following dependencies</u> are held in $F^+$ :
+    - $r = \Pi_{R_1}(r) \bowtie \Pi_{R_2}(r)$
+    - A decomposition of $R$ into $R_1$ and $R_2$ is lossless-join if and only if <u>at least one of the following dependencies</u> are held in $F^+$ :
 
-$$
-\{R_1 \cap R_2\} \rightarrow R_1 ,\{R_1 \cap R_2\} \rightarrow R_2
-$$
+    $$
+    \{R_1 \cap R_2\} \rightarrow R_1 ,\{R_1 \cap R_2\} \rightarrow R_2
+    $$
 
     - 无损连接分解的条件：分解后的二个子模式的共同属性必须是 $R_1$ 或 $R_2$ 的码（适用于一分为二的分解）
 
 - ==Dependency preservation（依赖保持）==
-  - 在分解后的子关系（sub-relations $R_i$）中，能够高效地检查更新操作，确保不违反任何函数依赖（FD），而**不需要**执行 Join 操作来重组整个关系
-  - Restriction of $F$ to $R_i$ is: $F_i \subseteq F^+$, $F_i$ includes only attributes of $R_i$
-  - $(F_1 \cup F_2 \cup \ldots \cup F_n)^+ = F^+$, where $F_i$ be the set of dependencies in $F^+$ that include only attributes in $R_i$.
+    - 在分解后的子关系（sub-relations $R_i$）中，能够高效地检查更新操作，确保不违反任何函数依赖（FD），而**不需要**执行 Join 操作来重组整个关系
+    - Restriction of $F$ to $R_i$ is: $F_i \subseteq F^+$, $F_i$ includes only attributes of $R_i$
+    - $(F_1 \cup F_2 \cup \ldots \cup F_n)^+ = F^+$, where $F_i$ be the set of dependencies in $F^+$ that include only attributes in $R_i$.
 - ==No redundancy==:
   The relations $R_i$ preferably should be in either **Boyce-Codd Normal Form** or **Third Normal Form**, i.e., **BCNF** or **3 NF**.
 
@@ -338,11 +351,11 @@ $$
 ### 6.5.1 Testing for BCNF
 
 - To check if a non-trivial dependency $\alpha \rightarrow \beta$ causes a violation of BCNF
-  - 计算 $\alpha$ 的属性闭包,检查 $\alpha^+$ 是否包含了关系模式 $R$ 的所有属性
-  - 如果包含了所有属性，说明 $\alpha$ 是一个**超键（Superkey）**，不违反 BCNF
+    - 计算 $\alpha$ 的属性闭包,检查 $\alpha^+$ 是否包含了关系模式 $R$ 的所有属性
+    - 如果包含了所有属性，说明 $\alpha$ 是一个**超键（Superkey）**，不违反 BCNF
 - **Simplied test**: 要检查关系模式 $R$ 是否满足 BCNF，我们只需要检查**给定的函数依赖集** $F$ 中是否存在违反 BCNF 的依赖，而不需要检查 $F$ 的闭包 $F^+$
-  - 如果 $F$ 中的依赖都符合 BCNF，那么 $F^+$ 中的所有依赖也一定都符合 BCNF
-  - $F^+$ 是由 Armstrong 公理从 $F$ 推出的, 而任何公理都不会使 FD 左边变小, 故如果 $F$ 中没有违反 BCNF 的 FD (即左边是 superkey), 则 $F^+$ 中也不会
+    - 如果 $F$ 中的依赖都符合 BCNF，那么 $F^+$ 中的所有依赖也一定都符合 BCNF
+    - $F^+$ 是由 Armstrong 公理从 $F$ 推出的, 而任何公理都不会使 FD 左边变小, 故如果 $F$ 中没有违反 BCNF 的 FD (即左边是 superkey), 则 $F^+$ 中也不会
 
 !!! bug "简化检测法只适用于原始关系 $R$，但不一定适用于分解后的子关系 $R_i$"
 
@@ -403,7 +416,7 @@ $$
 1. $\alpha \rightarrow \beta$ is trivial
 2. $\alpha$ is a superkey for $R$.
 3. Each attribute $A$ in $\beta -\alpha$ is contained in a candidate key for $R$ (即 $A \in \beta – \alpha$ 是主属性, 若 $\alpha \cap \beta = \emptyset$, 则 $A = \beta$ 是主属性).
-   - Note: each attribute may be in a different candidate key.
+    - Note: each attribute may be in a different candidate key.
 
 **BCNF $\subset$ 3NF**：如果一个关系属于 BCNF，那么它一定属于 3 NF
 
@@ -421,11 +434,12 @@ Need to check only FDs in $F$, need not check all FDs in $F^+$
 **对于一个给定的函数依赖 $\alpha \rightarrow \beta$，按以下两步进行判断**
 
 1. 使用属性闭包（Attribute Closure）算法计算 $\alpha^+$
-   - 如果 $\alpha^+$ 包含了关系 $R$ 的所有属性，说明 $\alpha$ 是 superkey
-   - 如果是超键，该依赖满足 BCNF 条件，自然也满足 3NF
+    - 如果 $\alpha^+$ 包含了关系 $R$ 的所有属性，说明 $\alpha$ 是 superkey
+    - 如果是超键，该依赖满足 BCNF 条件，自然也满足 3NF
+
 2. 如果 $\alpha$ 不是超键
-   - 检查 $\beta$ 中的每一个属性
-   - $\beta$ 中的每一个属性都必须是**主属性**（即包含在某个候选键中）
+    - 检查 $\beta$ 中的每一个属性
+    - $\beta$ 中的每一个属性都必须是**主属性**（即包含在某个候选键中）
 
 ### 6.6.2 3NF Decomposition
 
@@ -444,20 +458,22 @@ It is always possible to decompose a relation into relations in 3NF and
 - The decomposition is lossless.
 - The dependencies are preserved.
   It is always possible to decompose a relation into relations in BCNF and
+
 - The decomposition is lossless.
 - But it **may not be possible** to preserve dependencies.
 
 ### 6.6.4 Design Goals
 
 - Goal for a relational database design is:
-  - BCNF.
-  - Lossless join.
-  - Dependency preservation.
+    - BCNF.
+    - Lossless join.
+    - Dependency preservation.
 - If we cannot achieve this, we accept one of
-  - Lack of dependency preservation.
-  - Redundancy due to use of 3NF.
+    - Lack of dependency preservation.
+    - Redundancy due to use of 3NF.
 - Interestingly, SQL does not provide a direct way of specifying functional dependencies other than **superkeys**.
   Can specify FDs using assertions, but they are expensive to test.
+
 - Even if we had a dependency preserving decomposition, using SQL we would not be able to efficiently test a functional dependency whose left hand side is not a key.
 
 ### 6.6.5 Testing for FDs Across Relations: Materialized View
@@ -465,13 +481,13 @@ It is always possible to decompose a relation into relations in 3NF and
 - 如果分解的结果**没有保持依赖**，我们可以为 $F_c$ 中每一个在分解中未被保持的依赖 $\alpha \rightarrow \beta$，额外创建一个**物化视图（materialized view）**。
 - 该物化视图定义为：将分解中的各关系进行连接（join），然后对 $\alpha, \beta$ 进行投影（projection）。
 - 许多较新的数据库系统支持物化视图，当关系发生更新时，数据库系统会自动维护该视图。
-  - 程序员无需额外编码。
+    - 程序员无需额外编码。
 - 函数依赖 $\alpha \rightarrow \beta$ 通过将 $\alpha$ 声明为物化视图上的**候选键**来表达
 - 检查候选键比直接检查 $\alpha \rightarrow \beta$ 更便宜（代价更低）
 - **但是（BUT）**：
-  - **空间开销**：需要额外存储空间来保存物化视图。
-  - **时间开销**：当关系更新时，需要同步更新物化视图，保持其一致性。
-  - 某些数据库系统可能**不支持**在物化视图上声明候选键。
+    - **空间开销**：需要额外存储空间来保存物化视图。
+    - **时间开销**：当关系更新时，需要同步更新物化视图，保持其一致性。
+    - 某些数据库系统可能**不支持**在物化视图上声明候选键。
 
 ---
 
@@ -522,6 +538,7 @@ $$
         1. **$\alpha$**：决定因素（比如：课程）。
         2. **$\beta$**：多值依赖的属性（比如：老师）。
         3. **$z$**（即 $R - \alpha - \beta$）：剩下的其他属性（比如：教材）。
+
     - 具体操作：
         - **$t_3$ 的构成**：取 $t_1$ 的 $\alpha$（课程）+ 取 $t_1$ 的 $\beta$（老师）+ 取 $t_2$ 的 $z$（教材）
         - **$t_4$ 的构成**：取 $t_1$ 的 $\alpha$（课程）+ 取 $t_2$ 的 $\beta$（老师）+ 取 $t_1$ 的 $z$（教材）
@@ -542,13 +559,13 @@ $$
 **所有的函数依赖本质上也是多值依赖**
 
 - **规则陈述**：
-  - 如果存在函数依赖 $\alpha \rightarrow \beta$，那么必然存在多值依赖 $\alpha \rightarrow\rightarrow \beta$。
-  - 这里有一个前提条件：$\alpha \cup \beta = R$，也就是说，除了 $\alpha$ 和 $\beta$ 之外，表中没有其他属性了（或者说我们只关注这两个属性集）
+    - 如果存在函数依赖 $\alpha \rightarrow \beta$，那么必然存在多值依赖 $\alpha \rightarrow\rightarrow \beta$。
+    - 这里有一个前提条件：$\alpha \cup \beta = R$，也就是说，除了 $\alpha$ 和 $\beta$ 之外，表中没有其他属性了（或者说我们只关注这两个属性集）
 - **逻辑推导**：
-  - **函数依赖的定义**：如果两行数据的 $\alpha$ 值相同，那么它们的 $\beta$ 值**必须完全相同**
-  - **多值依赖的定义**：如果 $t_1$ 和 $t_2$ 的 $\alpha$ 相同，我们需要找到 $t_3$ 和 $t_4$ 使得 $t_3[\beta] = t_1[\beta]$ 且 $t_4[\beta] = t_2[\beta]$
-  - 在函数依赖的情况下，$t_1[\beta]$ 本来就等于 $t_2[\beta]$
-  - 因此，满足函数依赖的数据集，天然就满足多值依赖的定义。
+    - **函数依赖的定义**：如果两行数据的 $\alpha$ 值相同，那么它们的 $\beta$ 值**必须完全相同**
+    - **多值依赖的定义**：如果 $t_1$ 和 $t_2$ 的 $\alpha$ 相同，我们需要找到 $t_3$ 和 $t_4$ 使得 $t_3[\beta] = t_1[\beta]$ 且 $t_4[\beta] = t_2[\beta]$
+    - 在函数依赖的情况下，$t_1[\beta]$ 本来就等于 $t_2[\beta]$
+    - 因此，满足函数依赖的数据集，天然就满足多值依赖的定义。
 
 $D^+$ 是基于集合 $D$ 中的规则，通过逻辑推导能得出的**所有可能的函数依赖和多值依赖**的总和
 
@@ -575,18 +592,20 @@ Assume $R$ is decomposed into $R_1, R_2, \dots, R_n$, each $R_i$ is required to 
 记作 $D_i$，包含两类依赖：
 
 1. **函数依赖的限制**：
-   - 所有在原始依赖集的闭包 $D^+$ 中，且**只包含 $R_i$ 中属性**的函数依赖
+    - 所有在原始依赖集的闭包 $D^+$ 中，且**只包含 $R_i$ 中属性**的函数依赖
+
 2. **多值依赖的限制**：
-   - 指所有形如 $\alpha \rightarrow\rightarrow (\beta \cap R_i)$ 的多值依赖
-     - $\alpha$ 必须是 $R_i$ 的子集（即决定因素完全在这个小表里）
-     - 原始的多值依赖 $\alpha \rightarrow\rightarrow \beta$ 必须在 $D^+$ 中
+    - 指所有形如 $\alpha \rightarrow\rightarrow (\beta \cap R_i)$ 的多值依赖
+        - $\alpha$ 必须是 $R_i$ 的子集（即决定因素完全在这个小表里）
+        - 原始的多值依赖 $\alpha \rightarrow\rightarrow \beta$ 必须在 $D^+$ 中
 
 ### 6.8.2 Decomposition Steps
 
 1. 检查当前表中是否存在**非平凡多值依赖** $\alpha \rightarrow\rightarrow \beta$，且 $\alpha$ 不是超键。
 2. 将该表一分为二：
-   - 表 1：取 $\alpha \cup \beta$（把依赖关系单独剥离）。
-   - 表 2：取 $\alpha \cup (R - \beta)$（保留剩下的属性，但必须**保留公共连接键 $\alpha$**）
+    - 表 1：取 $\alpha \cup \beta$（把依赖关系单独剥离）。
+    - 表 2：取 $\alpha \cup (R - \beta)$（保留剩下的属性，但必须**保留公共连接键 $\alpha$**）
+
 3. 利用公共属性 $\alpha$ 将两张新表关联。因为 $\alpha$ 是公共的“桥梁”，所以这种分解是**无损连接**的
 
 <div style="text-align: center"><img src="images/image-70.png" width="60%"></div>

@@ -197,7 +197,7 @@ If $ac \equiv bc \pmod m$ and $\gcd(c, m) = 𝟏$, then $a \equiv b \pmod m$
 
 * The Euclidean algorithm and Bézout coefficients gives us a **systematic approaches** to finding inverses
 
-  if $sa+tm=1$, then ==$s a \equiv 1 \pmod m$==, ==$s=\overline{a}$==
+    if $sa+tm=1$, then ==$s a \equiv 1 \pmod m$==, ==$s=\overline{a}$==
 
 ### 3. The Chinese Remainder Theorem
 

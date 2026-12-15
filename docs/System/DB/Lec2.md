@@ -31,13 +31,15 @@
 - Each attribute of a relation has a name.
 - The set of allowed values for each attribute is called the **domain(域)** of the attribute.
 - Attribute values are (normally) required to be **atomic 原子性**, i.e., indivisible (1st NF, 关系理论第一范式)
-  - multivalued attribute多值属性 values are not atomic.
+    - multivalued attribute多值属性 values are not atomic.
     `phones: ["123-4567", "987-6543"]`
-  - composite attribute复合属性 values are not atomic.
+
+    - composite attribute复合属性 values are not atomic.
     `address: "Zhejiang, Hangzhou, Xihu District"`
+
 - The special value null is a member of every domain.
 - The null value causes complications in the definition of many operations.
-  - 暂时忽略 null 带来的影响，后续章节会专门讨论
+    - 暂时忽略 null 带来的影响，后续章节会专门讨论
 
 ### 3. Concepts about Relation
 
@@ -46,6 +48,7 @@ A relation is concerned with two concepts: **relation schema** and **relation in
 - The <u>relation schema</u> describes the structure of the relation.
   `Student-schema = (sid: string, name: string, sex: string, age: int, dept:string)`
   `Student-schema = (sid, name, sex, age, dept)`
+
 - The <u>relation instance</u> corresponds to the **snapshot** of the data in the relation at a given instant in time.
 
 | 编程概念              | 对应数据库概念            | 说明               |
@@ -58,9 +61,9 @@ A relation is concerned with two concepts: **relation schema** and **relation in
 
 - Assume $A_1, A_2 , \dots, A_n$ are **attributes**
 - Formally expressed: $R = (A_1, A_2 , \dots, A_n )$ is a ==relation schema==
-  - E.g., `instructor = (ID, name, dept_name, salary)`
+    - E.g., `instructor = (ID, name, dept_name, salary)`
 - $r(R)$ is a **relation** on the relation schema $R$（具体实例）
-  - E.g., `instructor(instructor-schema) = instructor(ID, name, dept_name, salary)`
+    - E.g., `instructor(instructor-schema) = instructor(ID, name, dept_name, salary)`
 
 #### Relation Instance
 
@@ -80,11 +83,11 @@ A relation is concerned with two concepts: **relation schema** and **relation in
 
 - Let $K \subseteq R$
 - $K$ is a ==superkey (超码)== of $R$ if values for $K$ are sufficient to identify a **unique** tuple of each possible relation $r(R)$
-  - E.g., both {ID} and {ID, name} are superkeys of the relation instructor.
+    - E.g., both {ID} and {ID, name} are superkeys of the relation instructor.
 - $K$ is a ==candidate key (候选码)== if $K$ is <u>minimal superkey</u>.
-  - E.g., {ID} is a candidate key for the relation instructor, since it is a superkey and no any subset.
+    - E.g., {ID} is a candidate key for the relation instructor, since it is a superkey and no any subset.
 - $K$ is a ==primary key (主码)==, if $K$ is a candidate key and is <u>defined by user explicitly</u>.
-  - Primary key is usually marked by underline
+    - Primary key is usually marked by underline
 - Assume there exists relations $r$ and $s$: $r(A, B, C)$, $s(B, D)$, we can say that attribute $B$ in relation $r$ is ==foreign key (外码)== referencing $s$, and $r$ is a <u>referencing relation (参照关系)</u>, and $s$ is a <u>referenced relation (被参照关系)</u>.
 
 !!! example "Schema Diagram"
@@ -110,12 +113,14 @@ Six basic operations
 - Notation: $\sigma_p (r)$, where $p$ is called the *selection predicate*
 - Defined as: $\sigma_p (r) = \{t | t \in r \text{ and } p(t)\}$
   where $p$ is a formula in *propositional calculus* consisting of terms connected by : $\land$ (and), $\lor$ (or), $\lnot$ (not)
+
 - Each term is one of: `<attribute> op <attribute> or <constant>`, where op is one of $=,\ne,>,\geq,<,\leq$
 
 ### 2. Project Operation
 
 - Notation: $\Pi_{A_1, A_2, \dots, A_k}(r)$
   where $A_1, ... A_k$ are *attribute names* and $r$ is a *relation name*.
+
 - The result is defined as the relation of $k$ columns obtained by erasing the columns that are not listed.
 - Duplicate rows removed from result, since relations are sets.
 - E.g., To eliminate the branch-name attribute of account
@@ -129,8 +134,8 @@ $$
 - Notation: $r \cup s$
 - Defined as: $r \cup s = \{t \mid t \in r \text{ or } t \in s\}$
 - For $r \cup s$ to be valid:
-  - $r$ and $s$ <font color="#ff0000">must have the same arity</font> (i.e., the same number of attributes)
-  - The attribute domains must be compatible
+    - $r$ and $s$ <font color="#ff0000">must have the same arity</font> (i.e., the same number of attributes)
+    - The attribute domains must be compatible
 - E.g., Find all customers with either an account or a loan
 
 $$
@@ -142,8 +147,8 @@ $$
 - Notation: $r – s$
 - Defined as: $r – s = \{t | t \in r \text{ and } t \notin s\}$
 - Set differences must be taken between compatible relations.
-  - $r$ and $s$ must have **the same arity**（元数，即参数的数量）.
-  - Attribute domains of $r$ and $s$ must be compatible.
+    - $r$ and $s$ must have **the same arity**（元数，即参数的数量）.
+    - Attribute domains of $r$ and $s$ must be compatible.
 
 ### 5. Cartesian-Product Operation
 
@@ -156,9 +161,9 @@ $$
 
 - Allows us to name, and therefore to refer to, the results of relational-algebra expressions. (procedural)
 - Allows us to refer to a relation by more than one name.
-  - $\rho_x(E)$ returns the expression $E$ under the name $X$
+    - $\rho_x(E)$ returns the expression $E$ under the name $X$
 - If a relational-algebra expression $E$ has arity $n$, then
-  - $\rho_{x(A_1, A_2, \dots, A_n)}(E)$ （对 $E$ 及其 attributes 都重命名）returns the result of expression $E$
+    - $\rho_{x(A_1, A_2, \dots, A_n)}(E)$ （对 $E$ 及其 attributes 都重命名）returns the result of expression $E$
 
 ### Example Queries
 
@@ -188,24 +193,24 @@ Four basic operators
 - Notation: $r \cap s$
 - Defined as: $r \cap s = \{t | t \in r \text{ and } t \in s\}$
 - Assume:
-  - $r$ and $s$ must have **the same arity**.
-  - Attribute domains of $r$ and $s$ must be compatible.
+    - $r$ and $s$ must have **the same arity**.
+    - Attribute domains of $r$ and $s$ must be compatible.
 - Note: $r \cap s = r - (r-s)$
 
 ### Natural Join Operation
 
 - Notation: $r \bowtie s$
 - Example:  $R = (A, B, C, D)$, $S = (B, D, E)$
-  - Result schema of the natural-join of $r$ and $s = (A, B, C, D, E)$
-  - $r \bowtie s = \Pi_{r.A,\ r.B,\ r.C,\ r.D,\ s.E}(\sigma_{r.B = s.B\ \land\ r.D = s.D}(r \times s))$
+    - Result schema of the natural-join of $r$ and $s = (A, B, C, D, E)$
+    - $r \bowtie s = \Pi_{r.A,\ r.B,\ r.C,\ r.D,\ s.E}(\sigma_{r.B = s.B\ \land\ r.D = s.D}(r \times s))$
 
 <div style="text-align: center"><img src="images/image-2.png" width="70%"></div>
 
 - Let $r$ and $s$ be relations on schemas $R$ and $S$, respectively. Then,$r \bowtie s$ is a relation on schema $R \cup S$ obtained as follows:
-  - Consider each pair of tuples $t_r$ from $r$ and $t_s$ from $s$.
-  - If $t_r$ and $t_s$ have the same value on each of the attributes in $R \cap S$, add a tuple $t$ to the result, where
-    - $t$ has the same value as $t_r$ on $r$.
-    - $t$ has the same value as $t_s$ on $s$.
+    - Consider each pair of tuples $t_r$ from $r$ and $t_s$ from $s$.
+    - If $t_r$ and $t_s$ have the same value on each of the attributes in $R \cap S$, add a tuple $t$ to the result, where
+        - $t$ has the same value as $t_r$ on $r$.
+        - $t$ has the same value as $t_s$ on $s$.
 
 ### Theta Join Operation
 
@@ -223,7 +228,7 @@ Four basic operators
 #### Division Operation Characteristic
 
 - Property/Characteristic
-  - Let $q = r \div s$, then $q$ is the **largest** relation satisfying $q \times s \subseteq r$.
+    - Let $q = r \div s$, then $q$ is the **largest** relation satisfying $q \times s \subseteq r$.
 - Definition in terms of the basic algebra operation:
   Let $r (R)$ and $s (S)$ be relations, and let $S \subseteq R$, then
 
@@ -246,8 +251,8 @@ $$
 The assignment operation ($\leftarrow$) provides a convenient way to express complex queries.
 
 - Write query as a sequential program consisting of
-  - A series of assignments.
-  - Followed by an expression whose value is displayed as a result of thequery.
+    - A series of assignments.
+    - Followed by an expression whose value is displayed as a result of thequery.
 - Assignment must always be made to a **temporary relation** variable.
 
 ??? example
@@ -255,9 +260,9 @@ The assignment operation ($\leftarrow$) provides a convenient way to express com
     1. 找出所有可能的候选者
 
 
-$$
-temp1 \leftarrow \Pi_{R-S}(r)
-$$
+        $$
+        temp1 \leftarrow \Pi_{R-S}(r)
+        $$
 
         - **含义**：从关系 $r$ 中提取出所有在 $R$ 中但不在 $S$ 中的属性（即 $R-S$）
         - **目的**：找出所有潜在的答案。例如，如果 $r$ 是“学生选课表”，$s$ 是“某专业所有课程”，那么 $temp1$ 就是学生名单
@@ -265,9 +270,9 @@ $$
     2. 找出“不合格”的候选者
 
 
-$$
-temp2 \leftarrow \Pi_{R-S}((temp1 \times s) - \Pi_{R-S, S}(r))
-$$
+        $$
+        temp2 \leftarrow \Pi_{R-S}((temp1 \times s) - \Pi_{R-S, S}(r))
+        $$
 
         - **$temp1 \times s$**：将所有候选人与 $s$ 中的所有项进行组合，代表了“如果每个学生都选了所有课，应该产生的完整记录”
         - **$\Pi_{R-S, S}(r)$**：$r$ 关系本身（包含了学生和他们实际选的课）
@@ -277,9 +282,9 @@ $$
     3. 排除不合格者，得到结果
 
 
-$$
-result = temp1 - temp2
-$$
+        $$
+        result = temp1 - temp2
+        $$
 
     More examples
 
@@ -314,16 +319,16 @@ where $E$ is any relational-algebra expression, and each of $F_1, F_2, \dots, F_
 ### 2. Aggregate Functions
 
 - Aggregation function takes a collection of values and returns a single value as a result.
-  - avg: average value
-  - min: minimum value
-  - max: maximum value
-  - sum: sum of values
-  - count: number of values
+    - avg: average value
+    - min: minimum value
+    - max: maximum value
+    - sum: sum of values
+    - count: number of values
 - Aggregate operation in relational algebra
 
-$$
-G_1, G_2, \dots, G_n g_{F_1(A_1), F_2(A_2), \dots, F_n (A_n)}(E)
-$$
+    $$
+    G_1, G_2, \dots, G_n g_{F_1(A_1), F_2(A_2), \dots, F_n (A_n)}(E)
+    $$
 
     where $E$ is any relational-algebra expression,
     $G_1, G_2, \dots, G_n$ is a list of <u>attributes</u> on which to group (can be empty),
@@ -331,8 +336,8 @@ $$
     and each $A_i$ is an <u>attribute name</u>.
 
 - result of aggregation <font color="#ff0000">does not have a name</font>
-  - Can use <u>rename</u> operation to give it a name
-  - For convenience, we permit <u>renaming as part of aggregate operation</u>
+    - Can use <u>rename</u> operation to give it a name
+    - For convenience, we permit <u>renaming as part of aggregate operation</u>
 
 $$
 \text{branch-name} g_{\text{sum(balance) as sum-balance}}(\text{account})
@@ -355,9 +360,9 @@ The content of the database may be modified using the following operations:
 - It can delete **only whole tuples**; cannot delete values on some particular attributes.
 - A deletion is expressed in relational algebra by:
 
-$$
-r \leftarrow r – E
-$$
+    $$
+    r \leftarrow r – E
+    $$
 
     - where $r$ is a relation and $E$ is a relational algebra query.
 
@@ -380,13 +385,13 @@ $$
 ### Insertion
 
 - To insert data into a relation, we either:
-  - Specify a tuple to be inserted.
-  - Write a query whose result is a set of tuples to be inserted.
+    - Specify a tuple to be inserted.
+    - Write a query whose result is a set of tuples to be inserted.
 - In relational algebra, an insertion is expressed by:
 
-$$
-r \leftarrow r \cup E
-$$
+    $$
+    r \leftarrow r \cup E
+    $$
 
     where $r$ is a relation and $E$ is a relational algebra expression.
 
@@ -397,24 +402,24 @@ $$
     E.g.1: Insert information in the database specifying that Smith has $1200 in account A-973 at the Perryridge branch.
 
 
-$$
-\begin{align}
+    $$
+    \begin{align}
     &account \leftarrow account \cup \{('Perryridge', A-973, 1200)\}\\
     &depositor \leftarrow depositor \cup \{('Smith', A-973)\}
     \end{align}
-$$
+    $$
 
 
     E.g.2: Provide as a gift for all loan customers in the Perryridge branch, a $200 savings account. Let the loan number serve as the account number for the new savings account.
 
 
-$$
-\begin{align}
+    $$
+    \begin{align}
     &r_1 \leftarrow (\sigma_{branch-name = 'Perryridge'}(borrower \bowtie loan))\\
     &account \leftarrow account \cup \Pi_{branch-name, account-number, 200}(r_1)\\
     &depositor \leftarrow depositor \cup \Pi_{customer-name, loan-number}(r_1)
     \end{align}
-$$
+    $$
 
 
 ### Update
@@ -422,9 +427,9 @@ $$
 - A mechanism to change a value in a tuple without charging **all** values in the tuple.
 - Use the generalized projection operator to do this task
 
-$$
-r \leftarrow \Pi_{F_1, F_2, \dots, F_I}(r)
-$$
+    $$
+    r \leftarrow \Pi_{F_1, F_2, \dots, F_I}(r)
+    $$
 
     where each $F_i$ is either the ith attribute of $r$, if the ith attribute is not updated, **or**, if the attribute is to be updated Fi is an expression, involving only constants and the attributes of r, which gives the new value for the attribute.
 
@@ -433,14 +438,14 @@ $$
     E.g.1: Make interest payments by increasing all balances by 5 percent.
 
 
-$$
-account \leftarrow \Pi_{account\text{-}number, branch\text{-}name, balance * 1.05}(account)
-$$
+    $$
+    account \leftarrow \Pi_{account\text{-}number, branch\text{-}name, balance * 1.05}(account)
+    $$
 
 
     E.g.2: Pay all accounts with balances over \$10,000 6 percent interest and pay all others 5 percent.
 
 
-$$
-\begin{aligned} account \leftarrow & \Pi_{account\text{-}number, branch\text{-}name, balance * 1.06}(\sigma_{balance > 10000}(account)) \\ & \cup \Pi_{account\text{-}number, branch\text{-}name, balance * 1.05}(\sigma_{balance \leq 10000}(account)) \end{aligned}
-$$
+    $$
+    \begin{aligned} account \leftarrow & \Pi_{account\text{-}number, branch\text{-}name, balance * 1.06}(\sigma_{balance > 10000}(account)) \\ & \cup \Pi_{account\text{-}number, branch\text{-}name, balance * 1.05}(\sigma_{balance \leq 10000}(account)) \end{aligned}
+    $$

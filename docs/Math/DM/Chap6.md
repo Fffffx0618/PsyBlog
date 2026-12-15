@@ -129,7 +129,7 @@ n-Permutation with limited repetition $A = { n_{1\cdot} a_1 ,n_{2 \cdot} a_2 ,�
 
 - 对 $n$ 个物体进行排列，其中有 $n_i$ 个属于类型 $i$ 的物体$(i=1,2,\dots,n)$，则排列种数为$\dfrac{n!}{n_1! n_2! \ldots n_k!}$
 
-  <div style="text-align: center"><img src="images/image-20250416131025490.png" width="70%"></div>
+    <div style="text-align: center"><img src="images/image-20250416131025490.png" width="70%"></div>
 
 ### 3. Distributing objects into boxes
 
@@ -164,15 +164,15 @@ counting the ways to place $n$ distinguishable objects into $k$ indistinguishabl
 
 * 利用容斥原理，可得
 
-$$
-S(n,j) =  \frac{1}{j!} \sum ^{j} _{i=0}(-1)^i \binom{j}{i}(j-i)^n
-$$
+    $$
+    S(n,j) =  \frac{1}{j!} \sum ^{j} _{i=0}(-1)^i \binom{j}{i}(j-i)^n
+    $$
 
-  因此，将 $n$ 个可区分物体放入 $k$ 个不可区分的箱子的方法数为
+    因此，将 $n$ 个可区分物体放入 $k$ 个不可区分的箱子的方法数为
 
-$$
-\sum ^k _{j=1} S(n,j) = \sum ^k _{j=1} \frac{1}{j!} \sum ^{j} _{i=0}(-1)^i \binom{j}{i}(j-i)^n
-$$
+    $$
+    \sum ^k _{j=1} S(n,j) = \sum ^k _{j=1} \frac{1}{j!} \sum ^{j} _{i=0}(-1)^i \binom{j}{i}(j-i)^n
+    $$
 
 #### 3.4 Indistinguishable Objects and Indistinguishable Boxes
 

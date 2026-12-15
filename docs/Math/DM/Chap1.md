@@ -66,7 +66,7 @@ When two compound propositions always have the same truth values, regardless of 
 
 - n个不同的布尔变量所画的真值表应有 $2^{n}$ 行。
 
-### 4. Logic and Bit Operatons
+### 4. Logic and Bit Operations
 
 **Bit**: a symbol with two possible values , namely, 0 and 1.
 
@@ -110,27 +110,27 @@ When two compound propositions always have the same truth values, regardless of 
 
 - 可以用真值表来证明一些基本的逻辑定律：对于涉及到$n$个变量的两个命题，画出 $2^n$ 种可能的变量取值下的真值表，若两个命题的值都相同，则说明这两个命题是逻辑等值的。
 
-  | Name                           |                     Expression                     | Note                   |
-  | :----------------------------- | :------------------------------------------------: | :--------------------- |
-  | 统一律 Identity Laws           |               $p\land T \equiv  p$   $p\lor F \equiv  p$                |                        |
-  | 零一律 Domination Laws         |               $p\lor T \equiv  T$   $p\land F \equiv  F$                |                        |
-  | 幂等律 Idempotent Laws         |               $p\land p \equiv  p$   $p\lor p \equiv  p$                |                        |
-  | 对合律 Double Negation Law     |                     $¬¬p \equiv  p$                      |                        |
-  | 交换律 Commutative Laws        |             $p\lor q \equiv  q\lor p$   $p\land q \equiv  q\land p$              |                        |
-  | 结合律 Associative Laws        |     $(p\lor q)\lor r \equiv  p\lor (q\lor r)$    $(p\land q)\land r \equiv  p\land (q\land r)$     |                        |
-  | 分配律 Distributive Laws       | $p\lor (q\land r) \equiv  (p\lor q)\land (p\lor r)$   $ p\land (q\lor r) \equiv  (p\land q)\lor (p\land r)$ |                        |
-  | **德·摩根律 De Morgan's Laws** |        $¬(p\lor q) \equiv  ¬p\land ¬q$    $¬(p\land q) = ¬p\lor ¬q$        | **重要**               |
-  | 否定律 Negation Laws           |              $p\lor ¬p \equiv  T$   $p\land ¬p \equiv  F$               |                        |
-  | 吸收律 Absorption Laws         |           $p\lor (p\land q) \equiv  p$   $p\land (p\lor q) \equiv  p$            |                        |
-  | 逆否律 Contrapositive Laws     |                   $p\rightarrow q \equiv  ¬q\rightarrow ¬p$                    | 命题与它的逆否命题等价 |
-  | **导出律 Exportation Laws**    |                $(p\land q)\rightarrow r \equiv  p\rightarrow (q\rightarrow r)$                 |                        |
-  | Absurdity Laws                 |                $(p\rightarrow q)\land (p\rightarrow ¬q) \equiv  ¬p$                 |                        |
-  | **蕴含律 Implication Laws**    |                    $p\rightarrow q \equiv  ¬p\lor q$                    | 用于去掉箭头           |
-  | Equivalence Laws               |                $p↔q \equiv  (p\rightarrow q)\land (q\rightarrow p)$                 |                        |
+    | Name                           |                     Expression                     | Note                   |
+    | :----------------------------- | :------------------------------------------------: | :--------------------- |
+    | 统一律 Identity Laws           |               $p\land T \equiv  p$   $p\lor F \equiv  p$                |                        |
+    | 零一律 Domination Laws         |               $p\lor T \equiv  T$   $p\land F \equiv  F$                |                        |
+    | 幂等律 Idempotent Laws         |               $p\land p \equiv  p$   $p\lor p \equiv  p$                |                        |
+    | 对合律 Double Negation Law     |                     $¬¬p \equiv  p$                      |                        |
+    | 交换律 Commutative Laws        |             $p\lor q \equiv  q\lor p$   $p\land q \equiv  q\land p$              |                        |
+    | 结合律 Associative Laws        |     $(p\lor q)\lor r \equiv  p\lor (q\lor r)$    $(p\land q)\land r \equiv  p\land (q\land r)$     |                        |
+    | 分配律 Distributive Laws       | $p\lor (q\land r) \equiv  (p\lor q)\land (p\lor r)$   $p\land (q\lor r) \equiv  (p\land q)\lor (p\land r)$ |                        |
+    | **德·摩根律 De Morgan's Laws** |        $¬(p\lor q) \equiv  ¬p\land ¬q$    $¬(p\land q) = ¬p\lor ¬q$        | **重要**               |
+    | 否定律 Negation Laws           |              $p\lor ¬p \equiv  T$   $p\land ¬p \equiv  F$               |                        |
+    | 吸收律 Absorption Laws         |           $p\lor (p\land q) \equiv  p$   $p\land (p\lor q) \equiv  p$            |                        |
+    | 逆否律 Contrapositive Laws     |                   $p\rightarrow q \equiv  ¬q\rightarrow ¬p$                    | 命题与它的逆否命题等价 |
+    | **导出律 Exportation Laws**    |                $(p\land q)\rightarrow r \equiv  p\rightarrow (q\rightarrow r)$                 |                        |
+    | Absurdity Laws                 |                $(p\rightarrow q)\land (p\rightarrow ¬q) \equiv  ¬p$                 |                        |
+    | **蕴含律 Implication Laws**    |                    $p\rightarrow q \equiv  ¬p\lor q$                    | 用于去掉箭头           |
+    | Equivalence Laws               |                $p↔q \equiv  (p\rightarrow q)\land (q\rightarrow p)$                 |                        |
 
 ### 3. The Dual of a Compound Proposition 
 
-The **dual对偶** of compound proposition that contains only the logical operators  $\lor $ , $\land $ and $¬$ is the proposition obtained by replacing each $\lor $ by $\land $,each $\land $ by $\lor $,each $T$ by $F$ and each $F$ by $T$. The dual of $S$ is denoted by $S^{*}$.  
+The **dual对偶** of compound proposition that contains only the logical operators  $\lor$ , $\land$ and $¬$ is the proposition obtained by replacing each $\lor$ by $\land$,each $\land$ by $\lor$,each $T$ by $F$ and each $F$ by $T$. The dual of $S$ is denoted by $S^{*}$.
 
 *  $S = (p \lor  ¬q) \land  r \lor  T$      $S^{*} = (p \land  ¬q) \lor  r \land  F$
 
@@ -173,7 +173,7 @@ The **dual对偶** of compound proposition that contains only the logical operat
 
     > e.g. $(p \lor  q)\land (p\lor ¬q)$
 
-  和 DNF 的定义相反；把 $\land $ 和 $\lor $ 互换。
+    和 DNF 的定义相反；把 $\land$ 和 $\lor$ 互换。
 
 #### 5.2 Full DNF & Full CNF
 
@@ -233,7 +233,7 @@ Statements involving predicates and quantifiers are logically **equivalent** if 
 - 代入了什么谓词选择 which predicates are substituted into these statements and
 - 使用了什么讨论域 which domain of discourse is used for the variables in these propositional functions
 
-同样使用 $\equiv $ 符号来表示谓词逻辑中的等值。
+同样使用 $\equiv$ 符号来表示谓词逻辑中的等值。
 
 **德摩根定律(De Morgan's laws)** 在谓词逻辑中也适用：
 
@@ -245,7 +245,7 @@ Statements involving predicates and quantifiers are logically **equivalent** if 
 
 * $\forall x(A(x)\land B(x))\equiv \forall xA(x)\land \forall xB(x)$ , $\exists x(A(x)\lor B(x))\equiv \exists xA(x)\lor \exists xB(x)$
 
-但是如果把上面的等式的 $\land $ 和 $\lor $ 互换则不成立。容易举出反例。
+但是如果把上面的等式的 $\land$ 和 $\lor$ 互换则不成立。容易举出反例。
 
 * $\forall x(A(x)\lor B(x))\equiv \forall xA(x)\lor \forall xB(x)$ , $\exists x(A(x)\land B(x))\equiv \exists xA(x)\land \exists xB(x)$
 
@@ -275,13 +275,13 @@ x is not occurring in $B$.
 
 ### 1. Order of Quantifiers
 
-除非所有量词都是 $\forall $ 或所有量词都是 $\exists $，否则量词的顺序是有意义的。
+除非所有量词都是 $\forall$ 或所有量词都是 $\exists$，否则量词的顺序是有意义的。
 
 The order of nested quantifiers is **important** unless all the quantifiers are universal quantifiers or all the quantifiers are existential quantifiers.
 
 ### 2. Prenex Normal Form
 
-* $Q_{1}x_{1}Q_{2}x_{2}...Q_{n}x_{n}B$, where $Q_{i}(i = 1,2,...n)$ is $\forall $ or $\exists $, $B$ is quantifier free(不含量词的公式).
+* $Q_{1}x_{1}Q_{2}x_{2}...Q_{n}x_{n}B$, where $Q_{i}(i = 1,2,...n)$ is $\forall$ or $\exists$, $B$ is quantifier free(不含量词的公式).
 
 得到 **PNF**（**前束范式**）的步骤：
 
@@ -316,11 +316,11 @@ Corresponding Tautology :  $(¬ q \land (p \rightarrow q))\rightarrow ¬p$
 
 #### 3)Hypothetical Syllogism 假言三段论
 
- Corresponding Tautology :  $((p \rightarrow q) \land  (q\rightarrow r))\rightarrow (p\rightarrow  r)$
+Corresponding Tautology :  $((p \rightarrow q) \land  (q\rightarrow r))\rightarrow (p\rightarrow  r)$
 
 #### 4)Disjunctive Syllogism 析取三段论
 
- Corresponding Tautology :  $(¬p\land (p \lor q))\rightarrow q$
+Corresponding Tautology :  $(¬p\land (p \lor q))\rightarrow q$
 
 #### 5)Addition 附加律
 
@@ -489,7 +489,7 @@ $(p_{1} \lor  p_{2} \lor ...\lor p_{n} ) \rightarrow  q \equiv  (p_{1} \rightarr
 
 Using **constructive existence proof 构造存在性证明** to establish the truth of $\exists xP( x)$. 
 
-* Establish $P(c) $is true for some $c$ in the domain.
+* Establish $P(c)$is true for some $c$ in the domain.
 * Then $\exists xP( x)$ is true by Existential Generalization (EG)
 
 Using **nonconstructive existence proof 非构造存在性证明** to establish the truth of  $\exists xP( x)$.  

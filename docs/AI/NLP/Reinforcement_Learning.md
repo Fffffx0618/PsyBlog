@@ -4,6 +4,7 @@
 
     1. Reinforcement Learning 和 Supervised Learning 最大的区别是：
         - <u>很多时候没有直接的标签 $y$，只有环境给出的稀疏 reward</u>。
+
     2. Agent 必须通过 **trial and error** 学会在当前状态下采取什么行动，目标不是让某一步看起来正确，而是让长期累计回报最大。
 
 ---
@@ -43,6 +44,7 @@ $$
 1. **思想假设：心理学中的行为主义**
     - learning by *trial and error*, or search and memory
     - Thorndike 的 **Law of Effect**
+
 2. **模型求解：控制论中的最优控制理论**
     - Bellman equation
     - Markov Decision Process (MDP)
@@ -84,8 +86,10 @@ $$
 
 1. **Value-based RL**
     - 学习一个 critic / value function，用来估计某个状态或动作的长期回报
+
 2. **Policy-based RL**
     - 学习一个 actor / policy，直接优化从 state 到 action 的映射
+
 3. **Actor-Critic**
     - 同时学习 actor 和 critic
     - critic 负责评价，actor 负责行动
@@ -232,8 +236,10 @@ $$
 1. **Reward 与 Q-value 的尺度未知**
     - 不同 Atari 游戏的分数尺度差异很大，比如一个游戏奖励可能经常是 1，另一个游戏一次可能给几百或几千分
     - 如果直接训练，TD error 可能非常大，梯度也会不稳定
+
 2. **连续输入高度相关**
     - 戏画面是一帧接一帧来的，相邻图像差别很小。如果神经网络按时间顺序训练，相当于连续喂给模型大量相似样本，容易过拟合最近状态
+
 3. **Q-value 细微变化会导致 policy 剧烈抖动**
     - 因为 action 由 $\arg\max_a Q(s,a)$ 决定
     - Q-value 排名一点点变化，就可能导致完全不同的 action
@@ -244,9 +250,11 @@ DeepMind 提出了几个关键技巧：
 
 1. **Reward Clipping / Normalization**
     - 将 reward 控制在合理范围内，避免 Q-value 尺度过大
+
 2. **Experience Replay**
     - DQN 使用 experience replay，把经历 $(s, a, r, s')$ 存进 replay memory
     - 再随机抽 minibatch 训练，从而打散时间相关性，平滑数据分布变化
+
 3. **Freeze Target Q-network**
     - 维护两个网络：online Q-network 和 target Q-network
     - Online 网络正常更新；target 网络隔一段时间才从 online 网络复制一次参数，中间保持不变，让学习过程更稳定
@@ -311,6 +319,7 @@ $$
 
 - 选择 UP 就一定向上，最优策略通常是 shortest path
 如果 action 是随机的：
+
 - shortest path 可能会经过危险格子旁边，agent 需要考虑动作偏移带来的风险
 - 最优策略可能会绕路，避开 $-1$ 附近的区域
 
@@ -475,7 +484,9 @@ $$
 
 - Actor：$\pi_\theta(a|s)$，负责选择 action
 - Critic：$V_\phi(s)$，负责评价 state 或 action 的好坏
+
 基本流程：
+
 1. Actor 与环境交互，采样 trajectory
 2. Critic 根据 MC 或 TD 学习 $V^\pi(s)$
 3. Actor 根据 critic 的评价更新策略

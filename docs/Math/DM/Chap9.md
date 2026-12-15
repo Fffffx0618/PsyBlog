@@ -6,15 +6,15 @@
 
 * **Binary relation**
 
-  **[Definition]** A **binary relation二元关系** $R$ from a set $A$ to a set $B$ is a subset of $A×B$.
+    **[Definition]** A **binary relation二元关系** $R$ from a set $A$ to a set $B$ is a subset of $A×B$.
 
-  **Note** :
+    **Note** :
 
-* A binary relation $R$ is a set
-* $R \subseteq A\times B$
-* $R = \{(a,b)|a \in A,b \in B, aRb \}$
+    * A binary relation $R$ is a set
+    * $R \subseteq A\times B$
+    * $R = \{(a,b)|a \in A,b \in B, aRb \}$
 
- Relations are a ***generalization泛化*** of function.
+    Relations are a ***generalization泛化*** of function.
 
 ### 2. Relations On A Set
 
@@ -28,7 +28,7 @@
 
 #### 3.1 Reflexive Relations
 
-**【Definition】**A relation $R$ on a set $A$ is ***reflexive自反性*** if $(x,x)\in R,\text{for every element }x\in A $, $\forall x (x\in A\rightarrow (x, x)\in R)$
+**【Definition】**A relation $R$ on a set $A$ is ***reflexive自反性*** if $(x,x)\in R,\text{for every element }x\in A$, $\forall x (x\in A\rightarrow (x, x)\in R)$
 
 * All the elements on the ***main diagonal主对角线*** of a matrices must be **1s**
 * There is a ***loop环*** at every vertex of the directed graph
@@ -43,7 +43,7 @@
 
 > $(a,b)=(b,a)$ 恒成立
 
-**【Definition】**A relation $R$ on a set $A$ is ***antisymmetric 反对称性*** if $\forall x \forall y ((x,y)\in R \and (y,x)\in R\rightarrow x=y)$
+**【Definition】**A relation $R$ on a set $A$ is ***antisymmetric 反对称性*** if $\forall x \forall y ((x,y)\in R \land (y,x)\in R\rightarrow x=y)$
 
 **【Definition】**A relation $R$ on a set $A$ is ***asymmetric 不对称性*** if $\forall x \forall y ((x,y)\in R \rightarrow (y,x)\notin R)$
 
@@ -51,9 +51,9 @@
 
 #### 3.3 Transitive Relations
 
-**【Definition】**A relation $R$ on a set $A$ is ***transitive传递性*** if  $\forall x \forall y \forall z (  (x,y)\in R \and (y,z)\in R \rightarrow (x,z) \in R  )$
+**【Definition】**A relation $R$ on a set $A$ is ***transitive传递性*** if  $\forall x \forall y \forall z (  (x,y)\in R \land (y,z)\in R \rightarrow (x,z) \in R  )$
 
-* $\overline{(m_{ij} \and m_{jk})} \or m_{ik} = 1$
+* $\overline{(m_{ij} \land m_{jk})} \lor m_{ik} = 1$
 * If there is an arc from $x$ to $y$ and one from $y$ to $z$ then there  must be one from $x$ to $z$.  
 
 ### 4. Combining Relations
@@ -62,9 +62,9 @@ Since relations form $A$ to $B$ are subsets of $A×B$, two relations form $A$ to
 
 #### Composition复合 
 
-Let $R=\{(a,b)|a \in A, b \in B, aRb\}$ , $ S=\{ (b,c)|b\in B, c \in C,bSc \}$,
+Let $R=\{(a,b)|a \in A, b \in B, aRb\}$ , $S=\{ (b,c)|b\in B, c \in C,bSc \}$,
 
-Then $S∘R=\{ (a,c)|a \in A \and c \in C \and \exist b (b \in B \and aRb \and bSc) \}$
+Then $S∘R=\{ (a,c)|a \in A \land c \in C \land \exists b (b \in B \land aRb \land bSc) \}$
 
 * Note : $S∘R \neq R∘S$
 
@@ -72,7 +72,7 @@ Then $S∘R=\{ (a,c)|a \in A \and c \in C \and \exist b (b \in B \and aRb \and b
 
 $R=\{(a,b)|a\in A,b \in B, aRb\}$
 
- The inverse relation form B to A : $R^{-1}(R^c)=\{ (b,a)|(a,b)\in R,a \in A, b \in B \}$
+The inverse relation from B to A : $R^{-1}(R^c)=\{ (b,a)|(a,b)\in R,a \in A, b \in B \}$
 
 #### The properties of relation operations 
 
@@ -131,7 +131,7 @@ containing $R$ such that $S$ is a subset of every relation with property $P$ con
 
 如果 $R$ 是在集合 $A$上的关系，那么 $R$ 关于性质 $P$ 的**闭包 (closure)**，它满足性质 $P$ 且包括 $R$，而且是所有包含 $R$ 且满足 $P$ 的 $A×A$ 的子集
 
-> The smallest relation with property $P$ containing $R $
+> The smallest relation with property $P$ containing $R$
 
 ### 1. Reflexive Closure
 
@@ -157,7 +157,7 @@ containing $R$ such that $S$ is a subset of every relation with property $P$ con
 * ***<u>Cycle or circuit</u>*** 
     * If there is a sequence of edges $(x_0,x_1),\dots,(x_{n-1},x_n)$, and $x_0 = x_n$​
 
- The term path also applies to relation.  
+The term path also applies to relation.
 
 **【Theorem1】** ==Let $R$ be a relation on $A$. There is a path of length $n$ from $a$ to $b$ if and only if $(a,b)\in R^n$==
 
@@ -174,10 +174,10 @@ containing $R$ such that $S$ is a subset of every relation with property $P$ con
 
 **【Theorem】** If $|A | = n$, then any <u>path of length > n</u> must contain a cycle. 
 
-**【Theorem】**If $|A|=n$, $R$ is a relation on $A$, then $\exist k,k\leq n,R^*=R\cup R^2\cup \dots\cup R^k$
+**【Theorem】**If $|A|=n$, $R$ is a relation on $A$, then $\exists k,k\leq n,R^*=R\cup R^2\cup \dots\cup R^k$
 
 * **【Corollary】** If $|A|=n$, then $t(R)=R^*=R\cup R^2 \cup \dots \cup R^n$
-* **【Corollary】** Let $M_R$ be the zero-one matrix of the relation $R$ on a set with $n$ elements. The zero-one matrix of the transitive closure is $M_{t(R)}=M_R \or M_R^{[2]}]  \or \dots\or M_R ^{[n]}$
+* **【Corollary】** Let $M_R$ be the zero-one matrix of the relation $R$ on a set with $n$ elements. The zero-one matrix of the transitive closure is $M_{t(R)}=M_R \lor M_R^{[2]}  \lor \dots\lor M_R ^{[n]}$
 
 ### 4. Warshall's Algorithm
 
@@ -185,14 +185,14 @@ The interior vertices of a path: $x_0, x_1, x_2, \ldots, x_{n - 1}, x_n$
 
 **Warshall's algorithm** is based on the construction of a sequence of **zero-one matrices**, such as $W_0, W_1, W_2, \ldots, W_n$
 
-*  $ W_0 = M_R $ and $W_k = [w_{ij}^{(k)}] $
+*  $W_0 = M_R$ and $W_k = [w_{ij}^{(k)}]$
 
-$$
-w_{ij}^{(k)}= \begin{cases} 1 & \text{If there is a path from } V_i \text{ to } V_j \text{ such that all the interior vertices of this path }\\ &\text{are in the set } \{V_1, V_2, \ldots, V_k\}\\ 0 & \text{otherwise} \end{cases}
-$$
+    $$
+    w_{ij}^{(k)}= \begin{cases} 1 & \text{If there is a path from } V_i \text{ to } V_j \text{ such that all the interior vertices of this path }\\ &\text{are in the set } \{V_1, V_2, \ldots, V_k\}\\ 0 & \text{otherwise} \end{cases}
+    $$
 
-*  $ W_n = M_{t(R)} $
-*  $ w_{ij}^{(k)}=w_{ij}^{(k - 1)}\vee(w_{ik}^{(k - 1)}\wedge w_{kj}^{(k - 1)})$
+*  $W_n = M_{t(R)}$
+*  $w_{ij}^{(k)}=w_{ij}^{(k - 1)}\vee(w_{ik}^{(k - 1)}\wedge w_{kj}^{(k - 1)})$
 
 ## 9.5 Equivalence Relations
 
@@ -205,7 +205,7 @@ $$
 ### 2. Equivalence Classes
 
 * ***the equivalence class等价类*** of $x$:
-  The set of all elements that are related to an element $x$ of $A$
+    The set of all elements that are related to an element $x$ of $A$
 * Notation : $[a]_R$,   $[a]_R=\{s ∣ (a,s)∈R\}$
 * a representative of the equivalence class $[a]_{R}$ : $b\in [a]_R$
 
@@ -213,9 +213,9 @@ $$
 
 **【Definition】**Let be a collection of subsets of $A$. Then the collection forms a ***partition分区*** of $A$ if and only if
 
-* $A_i \neq \empty \text{ for }i \in Z$
-* $A_i \cap A_j = \empty, when \space i \neq j$
-* $\forall a \in A,\exist i\text{ such that }a \in A_i(i=1,2,\dots)$  [ $\cup_{i\in Z}A_i=A$ ]
+* $A_i \neq \emptyset \text{ for }i \in Z$
+* $A_i \cap A_j = \emptyset, when \space i \neq j$
+* $\forall a \in A,\exists i\text{ such that }a \in A_i(i=1,2,\dots)$  [ $\cup_{i\in Z}A_i=A$ ]
 
 ![image-20250509225218227](images/image-20250509225218227.png)
 
@@ -229,7 +229,7 @@ $$
 
 * $aRb$
 * $[a]=[b]$
-* $[a]\cap [b]=\empty$
+* $[a]\cap [b]=\emptyset$
 
 **【Theorem 2】** Let $R$ be an equivalence relation on a set $A$. Then the equivalence classes of $R$ form a partition of $A$. Conversely, given a partition, $\{A_i|i\in I\}$ of the set $A$, there is an equivalence relation $R$ that has the sets $A_i,i\in I$, as its equivalence classes.
 
@@ -247,13 +247,13 @@ $$
 
 * 【Definition】Let $R$ be a relation on $S$. Then $R$ is a ***==partial ordering== or partial order偏序*** if $R$ is 
     * **reflexive** 
-    * **antisymmetric** - $\forall x \forall y ((x,y)\in R \and (y,x)\in R\rightarrow x=y)$
+    * **antisymmetric** - $\forall x \forall y ((x,y)\in R \land (y,x)\in R\rightarrow x=y)$
     * **transitive** 
 * Notation : $(S,R)$--- partially ordered set or a ***poset偏序集***
 
 #### **Comparable/ Incomparable**
 
-**【Definition】**The elements $a$ and $b$ of a poset $(S,⪯)$ are called ***comparable可比*** if either $a⪯b$ or $b⪯a$. When $a$ and $b $ are elements of $S$ such that neither $a⪯b$ or $b⪯a$ are called ***incomparable不可比***.   
+**【Definition】**The elements $a$ and $b$ of a poset $(S,⪯)$ are called ***comparable可比*** if either $a⪯b$ or $b⪯a$. When $a$ and $b$ are elements of $S$ such that neither $a⪯b$ or $b⪯a$ are called ***incomparable不可比***.
 
 #### **Total order/Linear order**
 
@@ -272,11 +272,11 @@ For every $y∈S$, if $P(x)$ is true for all $x∈S$ with $x<y$,  then $P(y)$ is
 
 The lexicographic order $≼$ on $A_1\times A_2$
 
-* Given two posets $(A_1,≼_1)$ and $(A_2,≼_2)$, we construct an induced partial order $R$ on $A_1\times A_2$: $(x_1,y_1)≼ (x_2,y_2)$ if $x_1 ≼ x_2$ or $x_1=x_2 \and y_1≼ y_2$       
+* Given two posets $(A_1,≼_1)$ and $(A_2,≼_2)$, we construct an induced partial order $R$ on $A_1\times A_2$: $(x_1,y_1)≼ (x_2,y_2)$ if $x_1 ≼ x_2$ or $x_1=x_2 \land y_1≼ y_2$
 
 * A lexicographic ordering is a partial ordering defined on a Cartesian product of two posets.
 
-   词典序是两个偏序集的笛卡尔积的偏序
+    词典序是两个偏序集的笛卡尔积的偏序
 
 * The definition of lexicographic order extends naturally to multiple Cartesian products of partially ordered sets
 
@@ -284,10 +284,10 @@ The lexicographic order $≼$ on $A_1\times A_2$
 
 To construct a ***Hasse diagram哈斯图*** :
 
-1)  画出偏序的有向图
-2)  因为偏序是*自反的*，所以每个顶点都会有一个***环***$(a,a)$，将这些环全部移除
-3)  由于其他边的存在和传递性，我们需要移除所有多余的边，即当存在元素 $z∈S$ 使得 $x≺z$ 且 $z≺y$时，移除边 $(x,y)$
-4)  对所有边重新排序，使得***起点在终点的下面***，并且移除所有箭头 ( 因为现在所有的边都是向上指的，方向已知 )
+1. 画出偏序的有向图
+2. 因为偏序是*自反的*，所以每个顶点都会有一个***环***$(a,a)$，将这些环全部移除
+3. 由于其他边的存在和传递性，我们需要移除所有多余的边，即当存在元素 $z∈S$ 使得 $x≺z$ 且 $z≺y$时，移除边 $(x,y)$
+4. 对所有边重新排序，使得***起点在终点的下面***，并且移除所有箭头 ( 因为现在所有的边都是向上指的，方向已知 )
 
 <img src="images/image-20250603193832040.png" alt="image-20250603193832040" style="zoom:120%;" />
 
@@ -310,7 +310,7 @@ To construct a ***Hasse diagram哈斯图*** :
 
 #### Greatest and Least Element 
 
-**【Definition】**Let $(A,≼ )$ be a poset. Then an element $ a$ in $A$ is a ***greatest element最大元素*** of $A$ if $b⪯a$ for every $b$ in $A$, and $a$ is a ***least element最小元素*** of $A$ if $a⪯b$ for every $b$ in $ A$.
+**【Definition】**Let $(A,≼ )$ be a poset. Then an element $a$ in $A$ is a ***greatest element最大元素*** of $A$ if $b⪯a$ for every $b$ in $A$, and $a$ is a ***least element最小元素*** of $A$ if $a⪯b$ for every $b$ in $A$.
 
 **【Theorem】** The greatest and least element are **unique** when they exist.
 

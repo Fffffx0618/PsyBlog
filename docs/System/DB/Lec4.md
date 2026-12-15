@@ -7,10 +7,11 @@
 **Type**
 
 1. **内置数据类型 (Built-in data types)**
-   - SQL 预定义好的类型，比如 `int`, `char(n)`, `varchar(n)`, `date`, `numeric(p, d)` 等
+    - SQL 预定义好的类型，比如 `int`, `char(n)`, `varchar(n)`, `date`, `numeric(p, d)` 等
+
 2. **用户自定义类型 (User-defined types)**
-   - 结构化数据类型 (Structured data types)： 类似“结构体”，可以包含多个属性
-   - 特殊类型 (Distinct types)： 基于已有的内置类型创建一个新类型
+    - 结构化数据类型 (Structured data types)： 类似“结构体”，可以包含多个属性
+    - 特殊类型 (Distinct types)： 基于已有的内置类型创建一个新类型
 
 ```sql
 -- 新建type
@@ -50,15 +51,15 @@ Create table employee (
 ### 2. Large-object types
 
 - Large objects (e.g., photos, videos, CAD files, etc.) are stored as a **large object**:
-  - **BLOB (Binary Large Object)：**
-    - 存储二进制位流
-    - 数据库只负责存取，解析工作交给外部应用程序
-  - **CLOB (Character Large Object)：**
-    - 存储字符数据
-    - 专门用于存储超长文本，比如整本书的内容、长篇论文或 XML/JSON 文档。
+    - **BLOB (Binary Large Object)：**
+        - 存储二进制位流
+        - 数据库只负责存取，解析工作交给外部应用程序
+    - **CLOB (Character Large Object)：**
+        - 存储字符数据
+        - 专门用于存储超长文本，比如整本书的内容、长篇论文或 XML/JSON 文档。
 - When a query returns a large object, ==a pointer== is returned rather than the large object itself.
-  - 执行 `SELECT` 时，数据库只返回一个**指针**
-  - 防止程序和网络崩溃
+    - 执行 `SELECT` 时，数据库只返回一个**指针**
+    - 防止程序和网络崩溃
 
 ```sql
 Create table students (
@@ -78,16 +79,18 @@ Create table students (
 
 ## 4.2 Integrity Constraints
 
-==完整性约束（Integrity Constraints）==是为了防止对数据库的“误伤”（accidental damage）。即使是拥有权限的用户，也可能因为操作失误录入错误数据。它具有三大基本类型：
+<mark>完整性约束（Integrity Constraints）</mark>是为了防止对数据库的“误伤”（accidental damage）。即使是拥有权限的用户，也可能因为操作失误录入错误数据。它具有三大基本类型：
 
 1. **实体完整性 (Entity Integrity)：**
-   - 保证每一行（每一个实体）都是唯一的
-   - 通常通过主键 (Primary Key)来实现，要求主键不能为空且不能重复
+    - 保证每一行（每一个实体）都是唯一的
+    - 通常通过主键 (Primary Key)来实现，要求主键不能为空且不能重复
+
 2. **参照完整性 (Referential Integrity)：**
-   - 保证表与表之间的关系是有效的，通常通过外键 (Foreign Key) 实现
-   - 比如“学生表”里的“班级编号”必须在“班级表”里真实存在
+    - 保证表与表之间的关系是有效的，通常通过外键 (Foreign Key) 实现
+    - 比如“学生表”里的“班级编号”必须在“班级表”里真实存在
+
 3. **用户定义的完整性 (User-defined Integrity)：**
-   - 针对具体业务的需求，比如“年龄必须在 0 到 150 之间”，“性别只能是男或女”
+    - 针对具体业务的需求，比如“年龄必须在 0 到 150 之间”，“性别只能是男或女”
      完整性约束是数据库实例 (Instance) 必须遵循的，由 **DBMS** 自动维护
 
 **针对单个 relation 的约束**：
@@ -160,8 +163,8 @@ Branch(branch-name, branch-city, assets)
 
 - 系统会搜索子表中是否有元组匹配要删除的主码，即执行 $\sigma_{\alpha=t_1[K]}(r_2)$
 - 处理方式（如果发现匹配项）：
-  1. Reject：最常见的做法，报错并禁止删除
-  2. Cascading Delete：系统不仅删掉父表的那一行，还会**自动**把子表中所有引用这一行的记录全都删掉
+    1. Reject：最常见的做法，报错并禁止删除
+    2. Cascading Delete：系统不仅删掉父表的那一行，还会**自动**把子表中所有引用这一行的记录全都删掉
 
 ##### Update
 
@@ -177,8 +180,8 @@ Branch(branch-name, branch-city, assets)
 - **primary key (主键)**： 用于唯一标识表中的每一行。一个表只能有一个主键，且主键列不能为空（NOT NULL）
 - **unique (唯一键/候选键)**： 用于确保某一列（或多列组合）的值是唯一的。它与主键类似，但一个表可以有多个 `unique` 约束，且允许存在 null
 - **foreign key (外键)**： 它指明了本表中的某些属性是引用自另一个表的。它必须包含两个要素：
-  1. 本表的属性列表（哪些列是外键）
-  2. 被参照表的名称（引用了哪个表）
+    1. 本表的属性列表（哪些列是外键）
+    2. 被参照表的名称（引用了哪个表）
 
 !!! tip
 
@@ -235,23 +238,25 @@ Create table account (
 ```
 
 - on delete cascade (级联删除)：
-  如果删除了 branch 中的一个支行，那么 account 中所有属于该支行的记录都会被**自动删除
+  如果删除了 branch 中的一个支行，那么 account 中所有属于该支行的记录都会被**自动删除**
+
 - on update cascade (级联更新)：
   如果某个支行的名称变了，子表中引用该名称的所有记录也会同步更新
 
 ##### Propagation and Aborts
 
 - **级联链** (Chain of dependencies)：
-  - 如果 A 表引用 B 表，B 表引用 C 表，且都设置了 `cascade`。那么删除 C 表的一条记录，这个操作会像多米诺骨牌一样一直传递到 A 表。
+    - 如果 A 表引用 B 表，B 表引用 C 表，且都设置了 `cascade`。那么删除 C 表的一条记录，这个操作会像多米诺骨牌一样一直传递到 A 表。
 - **事务中止** (Abort)：如果在级联过程中，某个操作违反了数据库的其他约束，那么**整个事务会中止**
-  - 数据库会回滚（Undo）到操作之前的状态
-  - 数据库的原子性原则：<u>要么全做，要么全不做</u>
+    - 数据库会回滚（Undo）到操作之前的状态
+    - 数据库的原子性原则：<u>要么全做，要么全不做</u>
 
 ##### Alternatives to Cascading
 
 - **`on delete set null`：** 父条目删了，子条目的外键字段设为 `NULL`
 - **`on delete set default`：** 设为预定义的默认值
   如果外键允许为 NULL，那么这条记录就自动“满足”了约束，即使它不指向任何实际存在的父项。
+
 - 除非有特殊需求，否则通常对外键使用 `NOT NULL`
 
 !!! note "Referential integrity is only checked at the end of a transaction!"
@@ -302,8 +307,8 @@ $$
 
 - A trigger is a statement that is executed **automatically** by the system **as a side-effect of a modification** to the database.
 - 设计触发器的机制需要考虑两点：
-  1. Conditions：必须明确指定在什么情况下触发器会被触发
-  2. Actions：必须指定当触发器被激活时，系统需要执行的具体操作
+    1. Conditions：必须明确指定在什么情况下触发器会被触发
+    2. Actions：必须指定当触发器被激活时，系统需要执行的具体操作
 
 !!! example
 
@@ -318,10 +323,10 @@ $$
 
 - Triggering event can be <u>insert, delete or update</u>.
 - Triggers on update can be restricted to **specific attributes**：
-  - E.g., `Create trigger overdraft-trigger after update of balance on account`
+    - E.g., `Create trigger overdraft-trigger after update of balance on account`
 - Values of attributes *before* and *after* an update can be referenced:
-  - `referencing old row as`: for deletes and updates
-  - `referencing new row as`: for inserts and update
+    - `referencing old row as`: for deletes and updates
+    - `referencing new row as`: for inserts and update
 
 ```sql
 CREATE TRIGGER overdraft-trigger after update on account 
@@ -369,18 +374,19 @@ CREATE TRIGGER overdraft-trigger after update on account
 过去，开发人员经常使用触发器来处理以下两类任务：
 
 - 维护汇总数据：
-  - 例如，为了实时知道每个部门的工资总额，开发人员可能会写一个触发器：每当员工表中插入或更新工资时，触发器自动更新“部门总工资表”
-  - 方式可行，但代码复杂且容易出错
+    - 例如，为了实时知道每个部门的工资总额，开发人员可能会写一个触发器：每当员工表中插入或更新工资时，触发器自动更新“部门总工资表”
+    - 方式可行，但代码复杂且容易出错
 - 数据库复制：
-  - 将数据变更记录到特殊的表中（“变更表”或“增量表”），然后由另一个进程读取这些表并将变更应用到副本数据库
-  - 早期实现主从同步或数据仓库 ETL 的一种手段
+    - 将数据变更记录到特殊的表中（“变更表”或“增量表”），然后由另一个进程读取这些表并将变更应用到副本数据库
+    - 早期实现主从同步或数据仓库 ETL 的一种手段
     现代更好的替代方案
+
 - 物化视图(built in materialized view)：
-  - 现在的数据库提供了内置的物化视图功能
-  - 自动维护汇总数据，无需手动编写触发器代码
+    - 现在的数据库提供了内置的物化视图功能
+    - 自动维护汇总数据，无需手动编写触发器代码
 - 内置复制支持(built-in support for replication)：
-  - 现代数据库系统都提供了原生的复制支持。
-  - 直接支持主从复制、集群同步等功能，不再需要开发者手动去写触发器记录变更日志
+    - 现代数据库系统都提供了原生的复制支持。
+    - 直接支持主从复制、集群同步等功能，不再需要开发者手动去写触发器记录变更日志
 
 ---
 
@@ -466,16 +472,16 @@ GRANT <privilege list> ON <table | view> TO <user list>
 ```
 
 - \<user list\> is:
-  - user-ids
-  - public, which allows all valid users the privilege granted
-  - A role (more details about this later)
+    - user-ids
+    - public, which allows all valid users the privilege granted
+    - A role (more details about this later)
 - Granting a privilege on a view **does not** imply granting any privileges on the underlying relations.
 - The grantor of the privilege **must already hold** the privilege on the specified item (or be the database administrator).
 
 #### Privileges in SQL
 
 - **Select**：对关系（表）进行读取访问，或者使用视图进行查询
-  - `GRANT select, insert ON branch TO U1, U2, U3;` 授予用户 U1、U2、U3 对 `branch` 表的查询和插入权限
+    - `GRANT select, insert ON branch TO U1, U2, U3;` 授予用户 U1、U2、U3 对 `branch` 表的查询和插入权限
 - **Insert**：向表中插入元组（数据行）
 - **Update**：使用 SQL 的 UPDATE 语句更新数据
 - **Delete**：删除表中元组（数据行）
@@ -528,32 +534,35 @@ Revoke select on branch from U1, U3 restrict;
 
 - 为了防止意外的级联删除，SQL 提供了 `restrict` 选项：
 - 行为逻辑：
-  - 系统在执行撤销操作前会先检查：U1 或 U3 是否已经把这个权限转授给了别人
-  - **如果他们已经把权限给了别人**（即发生级联是必须的），那么这条 `REVOKE` 命令就会**失败**（执行不成功）
-  - 只有当他们没有把权限转授给任何人时，撤销操作才会成功。
+    - 系统在执行撤销操作前会先检查：U1 或 U3 是否已经把这个权限转授给了别人
+    - **如果他们已经把权限给了别人**（即发生级联是必须的），那么这条 `REVOKE` 命令就会**失败**（执行不成功）
+    - 只有当他们没有把权限转授给任何人时，撤销操作才会成功。
 
 ##### All & Public
 
 1. \<privilege-list\> may be **ALL**, to revoke all privileges the revokee may hold.
-   - 这表示一次性收回被撤销者（revokee）在该对象上拥有的所有权限，而不需要逐个列出
-   - `REVOKE ALL ON branch FROM U1;` （收回 U1 对 branch 表的所有权限）
+    - 这表示一次性收回被撤销者（revokee）在该对象上拥有的所有权限，而不需要逐个列出
+    - `REVOKE ALL ON branch FROM U1;` （收回 U1 对 branch 表的所有权限）
+
 2. If \<revokee-list\> includes **PUBLIC**, all users lose the privilege except those granted it explicitly. `
-   - `PUBLIC` 代表数据库中的所有用户。当你从 `PUBLIC` 收回权限时，意味着所有用户都会失去该权限。
-   - 如果某个特定用户之前被<u>显式地（explicitly）单独授予过该权限</u>，那么即使从 `PUBLIC` 收回了，该特定用户仍然保留权限
+    - `PUBLIC` 代表数据库中的所有用户。当你从 `PUBLIC` 收回权限时，意味着所有用户都会失去该权限。
+    - 如果某个特定用户之前被<u>显式地（explicitly）单独授予过该权限</u>，那么即使从 `PUBLIC` 收回了，该特定用户仍然保留权限
+
 3. If the same privilege was granted twice to the same user by different grantees, the user may retain the privilege after the revocation.
-   - 假设用户 U1 从管理员 A 那里获得了 SELECT 权限，同时也从用户 B 那里获得了 SELECT 权限
-   - 如果只撤销了 B 授予的权限，U1 仍然保留着来自 A 的权限，因此 U1 依然可以进行 SELECT 操作。只有当所有来源的权限都被切断时，用户才会真正失去权限
+    - 假设用户 U1 从管理员 A 那里获得了 SELECT 权限，同时也从用户 B 那里获得了 SELECT 权限
+    - 如果只撤销了 B 授予的权限，U1 仍然保留着来自 A 的权限，因此 U1 依然可以进行 SELECT 操作。只有当所有来源的权限都被切断时，用户才会真正失去权限
+
 4. All privileges that depend on the privilege being revoked are also revoked. `
-   - 如果用户 A 把权限给了 B，B 又基于这个权限做了其他授权或操作。当 A 收回给 B 的权限时，所有依赖于这个权限的后续授权也会随之失效。
+    - 如果用户 A 把权限给了 B，B 又基于这个权限做了其他授权或操作。当 A 收回给 B 的权限时，所有依赖于这个权限的后续授权也会随之失效。
 
 #### Limitations of SQL Authorization
 
 - SQL 标准不支持直接在 **元组（Tuple，即行）** 级别上进行权限控制。
-  - GRANT 只能在 **关系（表）** 级别或**属性（列）** 级别上授予权限
-  - 不能简单地用 SQL 语句说：“允许用户 A 查询 `Grades` 表，但只能看 `StudentID` 等于 A 的那一行”
+    - GRANT 只能在 **关系（表）** 级别或**属性（列）** 级别上授予权限
+    - 不能简单地用 SQL 语句说：“允许用户 A 查询 `Grades` 表，但只能看 `StudentID` 等于 A 的那一行”
 - 随着 Web 访问 的增长，对数据库的访问主要来自**应用服务器**
-  - 在 Web 应用中，用户通过浏览器与 Web 服务器交互，Web 服务器再通过连接池与数据库交互
-  - 终端用户通常没有独立的数据库用户 ID
+    - 在 Web 应用中，用户通过浏览器与 Web 服务器交互，Web 服务器再通过连接池与数据库交互
+    - 终端用户通常没有独立的数据库用户 ID
 - 一个应用程序（如 Web 应用）的所有终端用户，可能被映射到**单个数据库用户**
 
 在上述情况下，授权的任务完全落在了应用程序身上，而无法得到 SQL 的支持
@@ -688,7 +697,7 @@ printf(“%s, %s, %s”, V_an, bn, bal);
 ```
 
 - **宿主变量 (Host Variables)**：在 `BEGIN DECLARE SECTION` 中定义的变量（如 `V_an`, `bn`, `bal`）
-  - 在 SQL 语句中，宿主变量前面需要加冒号（如 `:V_an`）
+    - 在 SQL 语句中，宿主变量前面需要加冒号（如 `:V_an`）
 - **`INTO` 子句**：把查询到的结果存入程序定义的变量里
 
 #### 多行查询
@@ -812,13 +821,13 @@ EXEC SQL EXECUTE dynprog USING :v_account;
 
 ### ODBC
 
-==Open DataBase Connectivity (ODBC, 开放数据库互连) ==
+<mark>Open DataBase Connectivity (ODBC, 开放数据库互连)</mark>
 
 - A standard for application program to communicate with a database server.
 - By application program interface (API) to
-  - Open a connection with a database,
-  - Send queries and updates,
-  - Get back results.
+    - Open a connection with a database,
+    - Send queries and updates,
+    - Get back results.
 
 !!! info
 
@@ -840,12 +849,12 @@ ODBC 编程基本流程:
 
 - ODBC program first allocates an SQL environment, then a database connection <font color="#ff0000">handle</font>.
 - Opens database connection using SQLConnect (). Parameters for SQLConnect are as follows:
-  - Connection handle
-  - The server to which to connect
-  - The user identifier
-  - Password
+    - Connection handle
+    - The server to which to connect
+    - The user identifier
+    - Password
 - Must also specify types of arguments:
-  - SQL_NTS denotes previous argument is a null_terminated string.
+    - SQL_NTS denotes previous argument is a null_terminated string.
 
 ```c
 int ODBCexample() // 程序结构 
@@ -893,12 +902,12 @@ SQLFreeStmt(stmt, SQL_DROP); /* 释放数据区*/
 - Program sends SQL commands to the database by using SQLExecDirect.
 - Result tuples are fetched using SQLFetch ().
 - SQLBindCol () binds C language variables to attributes of the query result.
-  - When a tuple is fetched, its attribute values are automatically stored in corresponding C variables.
-  - Arguments to SQLBindCol()
-    - ODBC stmt variable, attribute position in query result.
-    - The type conversion from SQL to C.
-    - The address of the variable.
-    - For variable_length types like character arrays
+    - When a tuple is fetched, its attribute values are automatically stored in corresponding C variables.
+    - Arguments to SQLBindCol()
+        - ODBC stmt variable, attribute position in query result.
+        - The type conversion from SQL to C.
+        - The address of the variable.
+        - For variable_length types like character arrays
       - The maximum length of the variable.
       - Location to store actual length when a tuple is fetched.
       - Note: A negative value returned for the length field indicates null value.
@@ -911,10 +920,10 @@ JDBC is a **Java API** for communicating with database systems supporting SQL.
 - **数据操作**：supports a variety of features for querying and updating data, and for retrieving query results.
 - **元数据支持**：also supports **metadata retrieval**, such as querying about <u>relations</u> present in the database and the names and types of <u>relation attributes</u>.
 - **数据库通信模型**:
-  1. **建立连接**（Open a connection）
-  2. **创建语句对象**（Create a “statement” object）
-  3. **执行查询**（Execute queries using the Statement object to send queries and fetch results）
-  4. **异常处理**（Exception mechanism to handle errors）
+    1. **建立连接**（Open a connection）
+    2. **创建语句对象**（Create a “statement” object）
+    3. **执行查询**（Execute queries using the Statement object to send queries and fetch results）
+    4. **异常处理**（Exception mechanism to handle errors）
 
 #### JDBC Code
 

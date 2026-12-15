@@ -65,7 +65,8 @@ LSTM 的核心在于通过**四个关键变量**来控制信息流：
     - $W$：权重矩阵（合并了输入和隐藏状态的权重）
     - $\begin{bmatrix} x^t \\ h^{t-1} \end{bmatrix}$：将输入和前一隐藏状态拼接成一个向量
     - $\tanh$：激活函数，输出范围 $[-1, 1]$，表示“可能写入细胞状态的新内容”
-    此处的 z 是“原材料”，是否被写入、写入多少，由后面的门控制。
+
+    此处的 $z$ 是“原材料”，是否被写入、写入多少，由后面的门控制。
 
 2. **输入门（Input Gate）**
 
@@ -76,6 +77,7 @@ LSTM 的核心在于通过**四个关键变量**来控制信息流：
     - $\sigma$：sigmoid 函数，输出范围 $[0, 1]$
     - 控制“有多少新信息要写入细胞状态”
     - 值接近 1 → 全部写入；接近 0 → 不写入
+
 3. **遗忘门（Forget Gate）**
 
     $$
@@ -84,6 +86,7 @@ LSTM 的核心在于通过**四个关键变量**来控制信息流：
 
     - 控制“保留多少旧的细胞状态”
     - 值接近 1 → 完全保留；接近 0 → 完全遗忘
+
 4. **输出门（Output Gate）**
 
     $$
@@ -123,9 +126,9 @@ LSTM 的高效在于少数关键设计：
 
 1. 利用当前输入 $x^t$ 和上一时刻隐藏状态 $h^{t−1}$ 计算两个门：
 
-$$
-r = \sigma(W^r \begin{bmatrix} x^t \\ h^{t-1} \end{bmatrix}) \quad , \quad z = \sigma(W^z \begin{bmatrix} x^t \\ h^{t-1} \end{bmatrix})
-$$
+    $$
+    r = \sigma(W^r \begin{bmatrix} x^t \\ h^{t-1} \end{bmatrix}) \quad , \quad z = \sigma(W^z \begin{bmatrix} x^t \\ h^{t-1} \end{bmatrix})
+    $$
 
     - **重置门** (Reset Gate, $r$)：
         - 决定忽略多少过去的信息
@@ -133,20 +136,23 @@ $$
     - **更新门** (Update Gate, $z$)：
         - 决定保留多少过去的信息
         - 平衡“旧记忆”与“新候选值”的权重
+
 2. 计算候选隐藏状态 ( $h'$ )
 
-$$
-h' = \tanh(W^h \begin{bmatrix} x^t \\ r \odot h^{t-1} \end{bmatrix})
-$$
+    $$
+    h' = \tanh(W^h \begin{bmatrix} x^t \\ r \odot h^{t-1} \end{bmatrix})
+    $$
 
     - $H^{t-1}$ 先被重置门 $r$ 调制 
       → 如果 $r\approx0$，则忽略过去；如果 $r\approx 1$，则完整使用
+
     - 然后用 $\tanh$ 激活，生成“新候选状态”
+
 3. 最终隐藏状态更新 ( $h^t$ )
 
-$$
-h^t = z \odot h^{t-1} + (1 - z) \odot h'
-$$
+    $$
+    h^t = z \odot h^{t-1} + (1 - z) \odot h'
+    $$
 
     - $z$ 越大 → 越多保留旧状态 $h^{t-1}$
     - $z$ 越小 → 越多采用新候选 $h'$
@@ -187,11 +193,13 @@ NLP 本质上是处理**序列数据（Sequential Data）**，其层级结构如
     - Example:
         - **He** does not have very much confidence in **himself**.
         - **She** does not have very much confidence in **herself**.
+
 2. Selectional preference (选择偏好)
     - 词语之间的搭配不仅受语法约束，还受语义逻辑约束。模型需要理解名词之间的语义兼容性
     - Example:
         - The **reign** has lasted as long as the life of the **queen**.
         - The **rain** has lasted as long as the life of the **clouds**.
+
 3. What is the referent of "it"? (代词指代消解)
     - The **trophy** would not fit in the brown suitcase because it was too **big**.
     - The trophy would not fit in the brown **suitcase** because it was too **small**.
@@ -218,12 +226,16 @@ NLP 本质上是处理**序列数据（Sequential Data）**，其层级结构如
     - **长程依赖：** 某些神经元会在括号开始时被激活，直到括号结束才关闭；或者在一段引号内容的起始和结束点产生剧烈波动
     - **计数能力：** LSTM 能够学习到句子的长度或者结构的对称性
     - **词性识别：** 如图中标记的 `ADJ`（形容词）、`NOUN`（名词）等颜色块，某些神经元专门负责识别特定的词性序列
+
 2. 局部模式匹配 (Pattern Matching)
    b 部分展示了 **"Matching" 功能**：
+
     - 当它看到类似 "the mother of..."、"the king of..." 这种结构时，特定的神经元组合会以非常相似的方式激活
     - LSTM 能够识别并记住**短语模板**或常见的语言习惯
+
 3. 语义与上下文关联 (Semantic Context)
    右下角的彩色矩阵（g1, h, g2部分）代表了神经元的激活状态：
+
     - **状态聚类**：相似语义的词（例如都是关于“皇室”的词：king, queen, prince）会激活相似的神经元模式
     - **预测能力**：通过这些激活状态，模型能推断出接下来的词大概率是什么类别
 
@@ -240,6 +252,7 @@ NLP 本质上是处理**序列数据（Sequential Data）**，其层级结构如
     1. 接收编码器传来的 Context Vector 作为初始状态
     2. 逐个生成单词（图中是英语：_I hate this movie_）
     3. **自回归性：** 解码器在生成当前单词时，会参考前一个已经生成的单词。
+
 - 当模型输出 `</s>`（End of Sentence）标记时，表示生成结束。
 
 <div style="text-align: center"><img src="images/image-23.png" width="60%"></div>

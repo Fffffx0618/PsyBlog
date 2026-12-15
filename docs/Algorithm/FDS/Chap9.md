@@ -453,7 +453,7 @@ For all pairs of $v_i, v_j$ ($i \neq j$), find the shortest path between.
 ### 5.1 Prim's Algorithm
 
 - 初始情况下，先将一个顶点作为树的**根**放入树内
-- 在每个阶段，添加边 $(u, v)$，满足 $(u, v) $的权重是来自已有生成树的顶点 $u$ 和来自生成树外的 $v$ 之间的所有边中权重最小的那条，且不产生环，然后将新的顶点 $v$ 添加至树里
+- 在每个阶段，添加边 $(u, v)$，满足 $(u, v)$的权重是来自已有生成树的顶点 $u$ 和来自生成树外的 $v$ 之间的所有边中权重最小的那条，且不产生环，然后将新的顶点 $v$ 添加至树里
 - 重复上述步骤，直至所有顶点均在生成树内
 
 时间复杂度：
@@ -577,7 +577,7 @@ Void ListComponents (Graph G)
 
 ### 6.2 Biconnectivity
 
-* $v$ is an ***articulation point 关节点*** if $ G' = \text{DeleteVertex}(G, v) $ has **<u>at least 2</u>** connected components. 
+* $v$ is an ***articulation point 关节点*** if $G' = \text{DeleteVertex}(G, v)$ has **<u>at least 2</u>** connected components.
 * $G$ is a ***biconnected graph 双连通图*** if $G$ is connected and has no articulation points. 
 * A ***biconnected component 双连通分量*** is a maximal biconnected subgraph.
 

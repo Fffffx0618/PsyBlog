@@ -220,7 +220,7 @@ Struct ThreadedTreeNode
 ### 3. Properties of Binary Trees
 
 - The maximum number of nodes on **level $i$** is $2^{i-1}, i \geq 1$
-    The maximum number of nodes in a binary tree of depth k is $2^{k}-1, k \geq 1 $.
+    The maximum number of nodes in a binary tree of depth k is $2^{k}-1, k \geq 1$.
 
 - For any nonempty binary tree, $n_0 = n_2 + 1$ , where $n_0$ is the number of leaf nodes and $n_2$ the number of nodes of degree 2.
 

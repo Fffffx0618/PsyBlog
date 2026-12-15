@@ -11,9 +11,9 @@
 
     - 深度学习模型通常表现很强，但也常常像黑盒：
 
-    $$
-    x \rightarrow \text{model} \rightarrow y
-    $$
+        $$
+        x \rightarrow \text{model} \rightarrow y
+        $$
 
         - 我们知道输入和输出，却不一定知道中间为什么会这样决策。
     - XAI 的目标是让强大的黑盒模型在关键场景中也能**被检查、被质疑、被信任**。
@@ -45,7 +45,7 @@
 
 ## 18.2 Interpretability of Decision Tree
 
-==决策树（decision tree）==是一个相对容易解释的模型：
+<mark>决策树（decision tree）</mark>是一个相对容易解释的模型：
 <u>每个节点问一个问题，根据答案往左或往右走，当你走到叶子节点时得到最终判断</u>
 
 我们可以沿着路径读出决策规则，因此单棵决策树有比较好的可解释性。
@@ -275,9 +275,9 @@ $$
 
     - 为了知道这个 filter 喜欢什么模式，可以直接优化输入图片：
 
-    $$
-    X^*=\arg\max_X\sum_{i,j}a_{ij}^{(k)}(X)
-    $$
+        $$
+        X^*=\arg\max_X\sum_{i,j}a_{ij}^{(k)}(X)
+        $$
 
         - 也就是说，可以用梯度上升法找到 $X^*$，让这个 filter 的总激活越大越好。
 

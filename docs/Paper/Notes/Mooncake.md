@@ -19,9 +19,11 @@
     - 优化 1：**复用 KVCache** 可以减少重复计算（节省 prefill 算力）
     - 优化 2：**增大 batch** 可以提升 Model FLOPs Utilization（MFU）
     - 但两者其实是对立的——**复用远端 KVCache 会拉长 TTFT**，**增大 batch 会拉长 TBT**；而且这两类 SLO 通常不可同时满足
+
 3. **Prefill 与 Decoding 阶段特性完全不同**：
     - **Prefill**：计算密集、长度敏感（attention 复杂度随长度**平方**增长），主要约束是 **TTFT SLO**
     - **Decoding**：带宽/显存受限、batch 越大吞吐越高，主要约束是 **TBT SLO 与 KVCache < VRAM**
+
 4. **过热请求（High-pressure Demand）**：热门 KVCache 频繁访问 → 需要复制多份到多个节点才能避免网络拥塞
 5. **真实 MaaS 场景几乎必然过载**：用户规模飞速扩张，处理容量增速远落后于请求增速，必须有**过载调度**能力
 
@@ -48,9 +50,11 @@ CPU Memory 中的 KV Cache 存储方式：<u>paged blocks</u><div style="text-al
 1. **Prefill Instance**：利用链式哈希（Chained Hashing）匹配前缀相同的 prefix cache block
     - 直接传输到 prefill instance，即 GPU 显存中
     - Prefill 节点完成计算后，将新生成的 KVCache（粉块）写回 CPU Memory Pool
+
 2. **Messenger**：负责管理跨机器的数据传输。
     - 利用 RDMA 在不占用 GPU 资源的情况下，直接在 CPU 内存之间搬运数据
     - RDMA 传输数据可以和计算重叠
+
 3. **Decoding Instance**：解码前需要从 CPU 内存池中加载完整的上下文
     - Decoding 节点在生成新 Token 后，也会不断更新和写入 KVCache
     - Decode 工作时需要和产生的 KVCache 都存在 GPU 中
@@ -68,13 +72,16 @@ CPU Memory 中的 KV Cache 存储方式：<u>paged blocks</u><div style="text-al
         1. 尽可能多地复用 KVCache
         2. 平衡不同 Prefill 节点之间的负载
         3. 保证满足 TTFT（首字延迟）SLO
+
     - **特殊情况：** 如果不存在可复用的前缀缓存，则跳过此步骤。
+
 2. ==Incremental Prefill==
     - **动作**：Prefill node 对剩余未缓存的输入 Token 进行计算，生成新的增量 KVCache
     - **分块流水线机制 (Chunked Pipeline)**：
         - 如果未缓存的输入 Token 数量超过特定阈值（prefill_chunk，通常 > 1000 tokens），Prefill 阶段会被拆分成多个 Chunk，以**流水线**方式执行
     - **目的**：充分利用 GPU 的计算能力，避免单次计算过长导致延迟过高或显存溢出
     - **存储**：新生成的增量 KVCache 会被**存回到 CPU 内存**的 KVCache Pool 中
+
 3. ==KVCache Transfer==
     - **动作**：部署在每个节点上的独立进程 **Messenger** 负责管理和传输缓存
         - 这一步是**异步执行**的，并且与步骤 2（增量预填充）**时间上重叠**
@@ -82,6 +89,7 @@ CPU Memory 中的 KV Cache 存储方式：<u>paged blocks</u><div style="text-al
         - 不需要等整个 Prefill 算完再传。模型每计算完一层（Layer），Messenger 就立即将该层生成的 KVCache **流式传输**到目标 Decoding 节点的 CPU 内存中
         - 对应 Figure 3：左侧 Messenger 执行 Read KVCache -> Transfer KVCache (通过 RDMA)；右侧 Messenger 执行 Write KVCache
     - **收益**：极大减少了 Decoding 节点等待 KVCache 就绪的时间，进一步压缩端到端延迟
+
 4. ==Decoding==
     - **动作**：当所有 KVCache 都到达 Decoding 节点的 CPU DRAM 后，该请求通过 Load KVCache 进入 GPU，加入下一个 Continuous Batching 批次，开始自回归生成 Token
     - **双重 SLO 检查 (Double-checking)**
@@ -109,6 +117,7 @@ CPU Memory 中的 KV Cache 存储方式：<u>paged blocks</u><div style="text-al
         - **与 KVCache 传输争抢带宽**：SP 的通信和 Prefill 完成后向全局 Pool 写 KVCache 的 RDMA 传输共享同一块网卡，互相干扰
         - **弹性差**：要求参与节点数固定，动态扩缩容需要重建全局通信组，Conductor 调度复杂
 ==Chunked Pipeline Parallelism==：
+
 - 将 $X$ 张卡组织成一个**流水线式的 prefill 节点组**，每个请求输入被切成多个 chunks
 - 不同请求的 chunk 同时在 pipeline 不同节点上处理，从而提高了 MFU
 - **通信只在流水线阶段边界**发生，利用 RDMA 实现<u>传输和计算的重叠</u>
@@ -150,10 +159,12 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
 1. **全局哈希匹配 (Global Hash Matching)**：
     - 将新请求的输入 Token 分块，并计算<u>链式哈希键</u>
     - 将算出的哈希键与**所有 Prefill 实例**的缓存键进行逐一比对，计算出每个实例的前缀匹配长度
+
 2. **TTFT 精准预测：**
     - **执行时间预测**：利用基于离线数据训练的预测模型，根据<u>请求总长度和 prefix_len</u>估算计算时间（得益于 Transformer 规则的计算模式，误差极小）。
     - **排队时间预测**：通过累加该实例队列中所有待处理请求的预估 Prefill 时间得出
     - **并行计算**：Conductor 并行计算所有候选实例的 TTFT，其调度计算开销微乎其微
+
 3. **最优路由与 SLO 拦截：**
     - 将请求分配给**预估 TTFT 最短**的实例，并更新该实例的队列和缓存状态。
     - **熔断机制**：如果所有实例的最短预估 TTFT 仍无法满足 SLO 要求，Conductor 会直接拒绝请求，向上层返回 HTTP 429 Too Many Requests，避免系统雪崩。
@@ -171,6 +182,7 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
 1. **主动拉取（Proactive Retrieval）**
     - 当拥有最长前缀匹配的 Prefill 实例负载过高时，Conductor 会将请求转发给备选实例。
     - 若预估的“额外 Prefill 时间”短于“KVCache 传输时间”，备选实例会**主动从原持有者处拉取 KVCache** 并存储在本地。这既服务了当前请求，又完成了热点复制。
+
 2. **阈值控制的重算策略（Threshold-gated Recomputation）**
     - 即使远程有前缀匹配，但如果 <u>最佳远程匹配长度 ≤ 当前本地可复用前缀长度 × 阈值</u>，系统倾向于**直接在本地重新计算**输入 Token。
     - 这一策略避免了低效的短距离传输，同时通过重算在本地生成了新的 KVCache 副本，进一步促进了热点的自动扩散。（注：目前阈值为手动调整，未来计划自适应）。
@@ -186,29 +198,38 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
         - 明确定义 $l_{ttft}$ 和 $l_{tbt}$ ​ 分别为 TTFT 和 TBT 的 SLO 约束值。
         - **Prefill 负载判定**：若实例上预测的最大 TTFT > $l_{ttft}$，则视为 Prefill 过载
         - **Decoding 负载判定**：若实例上预测的最大 TBT > $l_{tbt}$，则视为 Decode 过载
+
     2. **两阶段独立准入决策**
         - **决策一**：当新请求到达时，根据 Prefill 实例的负载状态决定是否接受该请求
         - **决策二**：当 Prefill 完成后，根据 Decoding 实例的负载状态决定是否继续执行解码
+
     3. **配套机制**：为了解决早期拒绝可能带来的负载波动问题，并提高 Decoding 阶段负载预测的准确性，系统还需要引入**生成长度预测（Generation Length Prediction）** 机制
+
 - **Load Fluctuation**：只基于当前 decoding 负载做调度，会出现四个阶段的反相波动：
     1. prefill/decoding 都低 → 接收大量请求
     2. prefill 完成后的请求进入 decoding → decoding 满 → 拒绝后续 → prefill 负载降低
     3. 无新请求意味着 decoding 持续完成请求 → decoding 负载下降
     4. decoding 腾出空间 → prefill 又接受大量请求 → **再次涌入 decoding**
+
 - ==Early Rejection Based on Prediction==：<u>System-level 预测</u>
-    - 采用了一个基于**均匀解码时长假设 ( $t_d$ ​ )** 的流量平衡模型来预测未来负载：
+    采用了一个基于**均匀解码时长假设 ( $t_d$ ​ )** 的流量平衡模型来预测未来负载：
+
     1. **设定基准参数**：
         - 设每个请求在 Decoding 阶段的平均驻留时间为固定值 $t_d$ 
         - 该值可通过历史数据统计得出
+
     2. **计算未来新增量 (Inflow)**：
         - 根据当前 Prefill 实例的处理速率，估算在时刻 $t$ 能完成 Prefill 并准备进入 Decoding 的请求数量（代表了未来 $t$ 时刻 Decoding 端的“<u>入口流量</u>”）
+
     3. **计算未来释放量 (Outflow)：**
         - 检查当前所有正在 Decoding 的请求，筛选出那些“$t_{start}+t_d\leq t$ ​”的请求
         - 这些请求预计在时刻 $t$ 之前就会完成并离开系统
         - 这代表了未来 $t$ 时刻 Decoding 端的“<u>出口流量</u>”
+
     4. **未来负载预测**：
         -  $\text{Predicted Load}_t=\dfrac{(\text{Current Batch}−\text{Outflow}_t+\text{Inflow}_t)\times Avg\text{TBT}}{l_{tbt}}$
         - 用预测的 Batch 大小乘以平均 TBT，再除以 SLO 阈值 $l_{tbt}$ ​ ，得到归一化的负载比率。 
+
     5. **决策应用**：Conductor 使用 $\text{PredictedLoad}_t$ 进行 Early Rejection 的判断
 
 ---
@@ -226,13 +247,16 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
 1. **前缀匹配（Prefix Matching）**  
     - 对 request 按块大小 $B$ 计算链式哈希键（Chained Hash Keys）
     - 遍历所有 Prefill 实例确定**最佳前缀匹配长度**（best_prefix_len）及**最佳匹配实例**（best_matched_instance）
+
 2. **TTFT 预测与准入判定**：
     - $T_{\text{prefill}}$：基于**离线测试数据**训练的预测模型，按请求长度和 prefix_len 进行估算（误差极小）
     - $T_{\text{queue}}$：该实例队列中**待处理**请求的预估 prefill 时间之和
     - **准入判定**：若 $T_{\text{prefill}} + T_{\text{queue}} \le \text{TTFT SLO}$，则将该实例*纳入候选*；否则进入后续的 cache-load balancing 分支，额外评估 $T_{\text{transfer}} + T_{\text{queue}} + T_{\text{prefill}}$
+
 3. **Hot-spot Migration（Cache Load Balancing）**：
     - **远程复制**：若最佳实例过载，且额外 Prefill 时间 > KVCache 传输时间，则将请求调度至备选实例，并从最佳实例远程复制对应的 KVCache 到本地。
     - **本地重算**：若远端命中长度 ≤ 本地复用长度 × kvcache_balancing_threshold，直接进行本地重算。计算完成后该实例自然持有这份 KVCache 副本，实现热点数据的自动扩散。
+
 4. **Decoding 预选**：Conductor 调用 SelectDecodingInstance( ) 进行预分配，如果预测的 TBT 超过了 SLO，直接拒绝或重选
 5. **决策返回**：所有候选均不满足 SLO 则返回 **HTTP 429 Too Many Requests**
 
@@ -243,9 +267,11 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
 1. **请求接收与解析**：
     - Prefill 实例收到请求，包含(input tokens, reusable prefix block IDs, full cache block IDs)
     - 无任何可复用 prefix cache 时<u>跳过本步骤</u>，直接进入阶段 2 对全量 tokens 做 prefill
+
 2. **跨节点缓存加载（Remote Cache Load）**：
     - 借助 **Messenger** 服务（基于 GPUDirect RDMA），从远端 CPU 内存池将 prefix block IDs 指向的 KVCache 加载到本地 GPU 显存
     - 完成后请求即被 prefix cache "引导"，可立即进入阶段 2 的增量 prefill
+
 3. **三目标权衡（Three-Objective Trade-off）**：Conductor 选择 prefill 实例时同步满足
     1. **最大化 KVCache 复用**：减少 prefix prefill 算力
     2. **不同 prefill 节点之间的负载均衡**
@@ -256,10 +282,11 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
 目标：在 prefix cache 基础上完成 prefill，并持续流式输出**增量 KVCache**
 
 1. **增量计算（Incremental Computation）**：Prefill 实例对<u>未缓存的 token</u>进行注意力计算，生成新的增量 KVCache
-2. **分块流水线（Chunked Pipeline Parallelism, CPP）
+2. **分块流水线（Chunked Pipeline Parallelism, CPP）**
     - **触发**：若未缓存 token 数 > prefill_chunk，将请求切分为多个 chunk
     - 多节点组成**流水线节点组**，不同 chunk 在不同节点上<u>并行 / 流水线</u>处理
     - 阶段边界通信量小 → 与 KVCache transfer 重叠，**不抢占网络**
+
 3. **逐层异步 load/store（Layer-wise Prefill）**：与 prefill 计算**完全重叠**，显著降低长上下文延迟
     1. **加载第 $N$ 层 KVCache**：第 $N$ 层 attention 开始前，发射 cudaMemcpyAsync 从CPU加载
     2. **第 $N$ 层 attention 计算**：模型在该层做 attention / MLP
@@ -289,7 +316,9 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
 2. **双重 SLO 检查（Double-Checking）**：
     1. **预选（Conductor 阶段 0）**：调度前基于预测负载预选 decoding 节点，确保不违反 TBT SLO
     2. **本地复核（Local Scheduler）**：prefill 阶段耗时后，decoding 实例的实际负载可能已变化 → **再次校验**当前 batch 是否满足 TBT SLO
+
     - **不满足** → 请求被拒绝（此时阶段 1–3 的资源已被消耗 → **凸显阶段 0 早期拦截的价值**）
+
 3. **自回归生成**：连续批中持续生成新 token → 每生成一个 token 即更新并写入 KVCache → 完成后请求结束
 
 ### 阶段 5：Overload Scheduling 闭环
@@ -300,9 +329,11 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
     - $l_{ttft}$ 与 $l_{tbt}$ 分别为 TTFT 与 TBT 的 SLO 阈值
     - 实例上预测的**最大 TTFT > $l_{ttft}$** → 视为 prefill 过载
     - 实例上预测的**最大 TBT > $l_{tbt}$** → 视为 decode 过载
+
 2. **两阶段独立准入决策**：
     - **决策一**：请求到达时，根据 **prefill 实例**负载决定是否接收
     - **决策二**：prefill 完成后，根据 **decoding 实例**负载决定是否继续解码
+
 3. **Load Fluctuation 问题**：仅基于<u>当前</u> decoding 负载做调度会触发**四阶段反相波动**——prefill ↔ decoding 反相同步，集群利用率大幅下降
 4. **Early Rejection Based on Prediction（System-level 预测）**：在 prefill 启动前预测 decoding 在该请求完成时的负载
     - 假设**均匀解码时长** $t_d$（历史统计均值）
@@ -366,23 +397,29 @@ Mooncake 的 Conductor 采用==缓存感知的全局调度算法==，具体步�
     - **L-Eval**：Mooncake-[3P+1D] 相比 vLLM-[4M] **吞吐提升 40%**
     - L-Eval 上 TBT 表现更优源于**prefix 缓存**显著降低了 prefill 时间
     - Mooncake-[2P+2D] 在 TTFT 上表现次优，主要因为 prefill ↔ decoding 实例数不均衡
+
 2. **Simulated Data —— 长上下文场景**（Fig. 12）：
     - 在 16K / 32K / 64K / 128K 四种 prompt 长度下，Mooncake 的 throughput **比 vLLM 高 50%–525%**——且严格遵守 TTFT/TBT SLO
     - **关键洞察**：vLLM 在长上下文下 decoding 阶段被打断得最厉害；Mooncake 解耦保证 decoding 不受 prefill 干扰
+
 3. **Real Workload —— Kimi 真实 trace**（Fig. 13）：
     - Mooncake-[10P+10D] **近 100%** 请求满足 TTFT SLO；vLLM-[20M] 仅 **57%**
     - 部分 vLLM 请求 TBT **极高**（数秒级） → 反映长上下文 decoding 被打断
     - 在相同 SLO 约束下，Mooncake **可多承接 75% 请求**
+
 4. **Overload Scenario（Table 3）**：[8P+8D]、2× 重放 23,000 trace：
     - **Baseline（无 Early Rejection）**：拒绝 **4183** 条
     - **Early Rejection**：拒绝 **3771** 条（-10.0%）
     - **Early Rejection Based on Prediction**：拒绝 **3589** 条（-14.2%）
     - **机制**：减少**无效 prefill** 浪费（每个被拒绝的请求原本要走完整个 prefill 阶段）+ 抑制反相波动 → 提升单位资源服务请求数
+
 5. **Prefill Scheduling 单独消融**（Fig. 8，左图是 TTFT）：
     - **KVCache-centric**：最优，TTFT 显著低于 random / load-balancing
     - **Cache-aware 与 Cache+Load-balancing** 中位 TTFT 接近，cache-aware 的尾部 P75 更稳定
     - **随机调度**：P75 高达 250 s 量级，几乎不可用
+
 6. **Layer-wise Prefill 的传输效率**（Fig. 7）：
     - 不同 request length 下，layer-wise 的**存储延迟**远低于 serialized（如 128K 输入下从 0.86 → ~0.10 量级）
     - 验证了异步加载与写回可有效隐藏在 prefill 计算中
+
 7. **SLO Attainment Rate**：在多个 SLO 维度下 Mooncake 的达标率系统性优于 vLLM，且在高 RPS 时仍保持稳定

@@ -42,7 +42,7 @@
 1. **KV Cache TTL 机制**：请求结束时若解析出**工具调用**，则把 KV pin在 GPU 上（$\text{TTL} = \tau$）
     - TTL 内工具返回 → 下轮推理直接复用 KV，省去 prefill 和排队延迟
     - TTL 到期 → 自动逐出释放显存，即使预测不准也不会死锁
-2. **代价-收益模型（Utility Model）：
+2. **代价-收益模型（Utility Model）**：
     - Pin 住 KV Cache 的**开销**：$\text{Cost}= \dfrac{\text{MemUsage}(r)}{M}\times\tau$
         - 这里的 $\dfrac{\text{MemUsage}(r)}{M}$ 指 request $r$ 占用的显存大小对应几条正常的 request
     - Pin 住 KV Cache 的**收益**：$\text{Benefit} = \text{CacheMissCost} + \text{OutofOrderCost}$

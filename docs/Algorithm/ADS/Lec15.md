@@ -240,7 +240,12 @@ How to handle the buffers for parallel opetation?
     - 将输出缓存**一分为二**：当其中一个输出缓存爆满，需要清空时，另一个闲置的输出缓存可以接替后续的排序任务，即两个输出缓存轮流保存排序结果，确保排序不间断进行
 - 修改**输入缓存**：
     - 对于 $k$ 路归并排序，将输入缓存划分为 $2k$ 个子空间：其中 $k$ 个子空间用于容纳正在进行排序的记录，而另外 $k$ 个子空间用于读取子序列的记录块
-$$k \uparrow\  \Rightarrow \text{number of input buffers} \uparrow\ \Rightarrow \text{buffer size} \downarrow\ \Rightarrow \text{block size on disk} \downarrow\ \Rightarrow \text{seek time} \uparrow$$（即I/O时间的增加），这种划分方法对于更大的 $k$ 而言效果可能不是特别好。为了取得最佳效果，我们需要综合磁盘参数和用于缓存的主存空间容量来选择合适的 $k$ 值。
+
+$$
+k \uparrow\  \Rightarrow \text{number of input buffers} \uparrow\ \Rightarrow \text{buffer size} \downarrow\ \Rightarrow \text{block size on disk} \downarrow\ \Rightarrow \text{seek time} \uparrow
+$$
+
+（即I/O时间的增加），这种划分方法对于更大的 $k$ 而言效果可能不是特别好。为了取得最佳效果，我们需要综合磁盘参数和用于缓存的主存空间容量来选择合适的 $k$ 值。
 
 ## 15.4 Minimizing the Merge Time
 适用哈夫曼树（Huffman Tree）来缩短合并的时间

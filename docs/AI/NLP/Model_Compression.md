@@ -15,9 +15,11 @@
 1. **Quantization（量化）**
     - 模型结构不变，但把参数或激活值从高精度表示压到低精度表示
     - 例如 FP32 $\to$ FP16 / INT8 / INT4
+
 2. **Pruning（剪枝）**
     - 删除模型中不重要的参数、头、层或子模块
     - 剩下的参数通常保持原值不变
+
 3. **Distillation（蒸馏）**
     - 用一个小模型（Student）学习大模型（Teacher）的行为
     - 小模型的几乎所有参数都会重新训练
@@ -232,6 +234,7 @@ Transformer 每层主要有两类组件：
 - Self-attention
 - Feed-forward network
 Coarse-to-Fine (CoFi) 的做法是学习 mask：
+
 - **Coarse masks**：控制整个 self-attention 或 feed-forward 是否关闭
 - **Fine masks**：控制具体 attention head 或 hidden dimension 是否关闭
 
@@ -255,6 +258,7 @@ Bonsai 会生成一些被扰动的子模型，评估这些子模型在任务上�
 
 1. **随机关掉一些模块，看模型表现变差多少。**  
     - 例如关掉某些 attention heads、某些 FFN dimensions，然后在验证集或校准集上跑一遍前向传播，计算 PPL 或任务指标
+
 2. **用回归模型估计每个模块的重要性。**  
     - 如果某个模块一被关掉，模型 PPL 经常明显变差，说明这个模块重要；
     - 如果关掉后影响很小，说明它可以被剪掉
@@ -290,6 +294,7 @@ Train **one model (the “student”)** to replicate the behavior of another mod
 
 - 正确类别为 1；其他类别为 0
 蒸馏更关注 soft target：
+
 - Teacher 输出完整概率分布；Student 学习这个分布，而不是只学习最终标签
 
 ### 3.3 Sequence-Level Distillation
@@ -298,6 +303,7 @@ Train **one model (the “student”)** to replicate the behavior of another mod
 
 1. **Word-level distillation**
     - 每个时间步匹配 Teacher 的词分布
+
 2. **Sequence-level distillation**
     - 直接最大化 Student 生成 Teacher 输出序列的概率
 对于机器翻译、摘要等任务，sequence-level distillation 往往更自然，因为最终评估的是整段序列。
@@ -331,14 +337,19 @@ Self-Instruct 使用模型自己生成指令数据，再用这些伪标注数据
 1. 输入：Prompt   
     - 这个 Prompt 包含了**任务描述**以及**可选的示例**
     - 这意味着用户不需要写复杂的代码或准备大规模数据集
+
 2. 核心处理过程：Prompt Model
     - 它接收到 Prompt 后，会自动执行三个步骤来获取资源并训练模型：
+
     1. **Retrieve Data（检索数据）**：
        系统会根据你的 Prompt，去现有的公开数据集中寻找与这个任务相关的数据
+
     2. **Generate Data（生成数据）**：
        如果现成的数据不够，系统会利用强大的大语言模型（如 GPT-4）根据 Prompt 自动生成新的训练数据
+
     3. **Retrieve Pretrained model（检索预训练模型）**：
        系统会选择一个合适的、较小的预训练模型作为基础，而不是直接使用那个巨大的、昂贵的生成式大模型。
+
 3. 输出：可部署的模型
     - 经过上述步骤，系统最终输出的是一个**Deployment-ready model**
 
@@ -352,6 +363,7 @@ To be done
 
 1. **数据稀缺**
     - 每个下游任务都收集大量标注数据成本很高
+
 2. **模型太大**
     - 如果每个任务都保存一份完整 fine-tuned model，存储成本会随任务数线性增长
 
@@ -587,14 +599,19 @@ Prompting 方法可以从两个角度分类：
 
 1. **有很强的大模型，但没有标注数据**
     - 优先尝试 zero-shot prompting
+
 2. **有很强的大模型，只有少量样本**
     - 尝试 few-shot prompting / prompt tuning
+
 3. **模型需要服务多个任务，且存储成本敏感**
     - 使用 Adapter、LoRA、Prompt Tuning 等 PEFT 方法
+
 4. **模型很大，GPU 显存有限**
     - 优先考虑 QLoRA
+
 5. **推理延迟是瓶颈**
     - 考虑量化、结构化剪枝或 Early Exit
+
 6. **有大量未标注数据但标注很少**
     - 考虑 PET / pseudo-labeling / semi-supervised learning
 

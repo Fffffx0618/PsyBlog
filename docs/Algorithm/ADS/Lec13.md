@@ -15,6 +15,7 @@ Why Randomize？
 - 随机化算法的分类：
     - 高效性：efficient randomized algorithms that only need to yield the correct answer with *high probability*
         只需在**较高概率**下得到正确解的**高效**随机化算法
+
     - 确定性：randomized algorithms that are always correct, and run efficiently *in expectation*
         只需在**预期**效率内始终得到**正确解**的随机化算法
 
@@ -208,6 +209,7 @@ Two questions：
 
 - ==修改后的快速排序(Modified Quicksort)==：在递归前始终能够选出一个中心分离点
 结论：寻找中心分离点的**迭代次数的期望值**至多为 $2$
+
 - 解释：Pr\[find a central splitter\] = 1/2， $E = \sum_{i=1}^\infty i \cdot \dfrac{1}{2^i} = 2$
 
 **时间复杂度分析**：
@@ -218,6 +220,8 @@ Two questions：
 **Claim**：类型 $j$ 至多有 $(\dfrac{4}{3})^{j+1}$ 个子问题
 
 - 解释：根据上述不等式，对于第 $j$ 趟快排，最大子问题的最小规模为 $N(\dfrac{3}{4})^{j+1}$，因此最多有 $\dfrac{N}{N(\frac{3}{4})^{j+1}} = (\dfrac{4}{3})^{j+1}$ 个子问题
+
 1. $E[T_{\text{type } j}] = O(N(\dfrac{3}{4})^j) \times (\dfrac{4}{3})^{j+1} = O(N)\Rightarrow$ 每一类 type j 的总处理时间是 $O(N)$
 2. Number of different types =  $\log_{\frac{4}{3}}N = O(\log N)$
+
 - 上面两条的结果相乘，可见随机化快排的时间复杂度为稳定的 $O(N \log N)$

@@ -545,8 +545,8 @@ $$
 
     将 $h = \log \log n$ 代入公式：
 
-        1.  第一项：$O(\log \log n)$
-        2.  第二项：
+    1.  第一项：$O(\log \log n)$
+    2.  第二项：
 
         $$
         \begin{aligned} \log \log (\frac{n}{h}) &= \log \log (\frac{n}{\log \log n}) \\ &= \log (\log n - \log (\log \log n)) \end{aligned} 

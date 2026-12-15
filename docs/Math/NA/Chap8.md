@@ -2,7 +2,7 @@
 
 > 逼近和插值的区别在于，插值是要求通过所有的数据点，而逼近没有这个限制，而是要求逼近的函数和原函数的误差尽可能小——尽可能接近每个点。
 
- **误差表达**：
+**误差表达**：
 
 1. Minimax problem：
 
@@ -11,16 +11,16 @@
     $$
 
     - 这用初等技术无法解决
-2. Absolute problem：
 
+2. Absolute problem：
 
     $$
     \sum_{i=1}^{m}|P(x_i)-y_i|
     $$
 
     - 绝对值函数在零点不可微，可能无法求解多元函数的最小值
-3. Least-Squares method
 
+3. Least-Squares method
 
     $$
     \sum_{i=1}^{m}|P(x_i)-y_i|^2
@@ -91,23 +91,23 @@ $$
 
 !!! example
 
-    
-
+    <div style="text-align: center"><img src="images/image-17.png" alt="非线性拟合例题" width="80%"></div>
 
     **Method 1**:
     令 $y \approx P(x) = \dfrac{x}{ax + b}$，寻找 $a, b$，使得 $E_2(a, b) = \sum\limits_{i=1}^m \Big(\dfrac{x_i}{ax_i + b} - y_i\Big)^2$ 最小化。
 
     - **线性化**(linearization)：令 $Y = \dfrac{1}{y}, X = \dfrac{1}{x}$，那么 $Y \approx a + b X$ 就是个线性问题
-    将 $(x_i, y_i)$ 转换为 $(X_i, Y_i)$，$a, b$ 就能可以被解出来
+        将 $(x_i, y_i)$ 转换为 $(X_i, Y_i)$，$a, b$ 就能可以被解出来
 
     ---
 
     **Method 2**:
     $y \approx P(x) = ae^{-\frac{b}{x}}$，不难发现 $\ln y \approx \ln a - \dfrac{b}{x}$
-    **- 线性化**：令 $Y = \ln y, X = \dfrac{1}{x}, A = \ln a, B = -b$，得到 $Y \approx A + BX$ 这样一个线性问题。
-     $(x_i, y_i)$ 转换为 $(X_i, Y_i)$，$a, b$ 就能被解出来了（$a = e^A, b = -B, P(x) = ae^{-\frac{b}{x}}$）
 
-## 8.2 Orthorgonal Polynomials and Least Squares Approximation
+    - **线性化**：令 $Y = \ln y, X = \dfrac{1}{x}, A = \ln a, B = -b$，得到 $Y \approx A + BX$ 这样一个线性问题。
+        $(x_i, y_i)$ 转换为 $(X_i, Y_i)$，$a, b$ 就能被解出来了（$a = e^A, b = -B, P(x) = ae^{-\frac{b}{x}}$）
+
+## 8.2 Orthogonal Polynomials and Least Squares Approximation
 
 !!! info
 
@@ -151,9 +151,9 @@ $$
 
 - **连续**版本：一个在区间 $I$ 上的可积分的函数 $w$ 被称为==权重函数==，它满足 $\forall x \in I, w(x) \ge 0$，但 $w(x)$ 不会在 $I$ 的任意子区间上消失。
 
-$$
-E = \int_a^b w(x) [P(x) - f(x)]^2 dx
-$$
+    $$
+    E = \int_a^b w(x) [P(x) - f(x)]^2 dx
+    $$
 
 ### 内积与范数
 
@@ -191,8 +191,7 @@ $$
 
     - Solution
 
-    
-
+        <div style="text-align: center"><img src="images/image-18.png" alt="二次最小二乘拟合求解" width="90%"></div>
 
 ### 构造式
 
@@ -204,7 +203,6 @@ $$
 
     对于一组在 $[a, b]$ 的多项式函数 $\{\varphi_0(x), \varphi_1(x), \dots, \varphi_n(x)\}$ 以及一个权重函数 $w$，当满足以下条件时，我们认为这些函数是正交的：
 
-
     $$
     \varphi_0 (x) = 1, \varphi_1(x) = x - B_1, \varphi_k(x) = (x - B_k)\varphi_{k-1}(x) - C_k \varphi_{k-2}(x)
     $$
@@ -215,8 +213,7 @@ $$
 
     （和之前基本一样）使用 $y = c_0 + c_1 x + c_2 x^2, w \equiv 1$ 近似点集 $\{(1, 4), (2, 10), (3, 18), (4, 26)\}$
 
-    
-
+    <div style="text-align: center"><img src="images/image-19.png" alt="正交多项式拟合示例" width="90%"></div>
 
 ### 正交多项式近似
 
@@ -279,7 +276,7 @@ $$
 
 > $P_n(x) - f(x)$ 至少有 $n+1$ 个根。
 
-<div style="text-align: center"><img src="images/image-20.png" width=60%/></div>
+<div style="text-align: center"><img src="images/image-20.png" width="60%"></div>
 
 ---
 
@@ -310,7 +307,7 @@ $$
 切比雪夫多项式的性质：
 
 - $T_n(x)$ 假设在 $t_k = \cos \Big(\dfrac{k}{n} \pi\Big) (k = 0, 1, \dots, n)$ 上，在最大值1和最小值-1之间交替变换
-  - 也就是说 $T_n(t_k) = (-1)^k \|T_n(x)\|_{\infty}$
+    - 也就是说 $T_n(t_k) = (-1)^k \|T_n(x)\|_{\infty}$
 - $T_n(x)$ 有 $n$ 个根 $x_k = \cos \Big(\dfrac{2k - 1}{2n} \pi \Big)(k = 1, \dots, n)$
 - $T_n(x)$ 有递推关系式：
 
@@ -329,16 +326,16 @@ $$
 回到之前提到的目标：
 
 - 目标 3.0：找到多项式 $P_{n-1}(x)$，使得 $\|x^n - P_{n-1}(x)\|_{\infty}$ 在 $[-1, 1]$ 上最小。
-  - 此时 $w_n(x) = x^n - P_{n-1}(x) = \dfrac{T_n(x)}{2^{n-1}}$
+    - 此时 $w_n(x) = x^n - P_{n-1}(x) = \dfrac{T_n(x)}{2^{n-1}}$
 - 目标 2.1：找到 $\{x_1, \dots, x_n\}$ 使得 $\|w_n\|_{\infty}$ 在 $[-1, 1]$ 最小化，其中 $w_n(x) = \prod\limits_{i=1}^n (x - x_i)$
-  - 此时 $\min\limits_{w_n \in \widetilde{\Pi}_n} \|w_n\|_{\infty} = \Big\|\dfrac{T_n(x)}{2^{n-1}} \Big\|_{\infty} = \dfrac{1}{2^{n-1}}$。
-  - 其中：$\widetilde{\Pi}_n$ 是 $n$ 阶的**首一多项式**，所以差值点 $\{x_1, \dots, x_n\}$ 是 $T_n(x)$ 的 $n$ 个根
+    - 此时 $\min\limits_{w_n \in \widetilde{\Pi}_n} \|w_n\|_{\infty} = \Big\|\dfrac{T_n(x)}{2^{n-1}} \Big\|_{\infty} = \dfrac{1}{2^{n-1}}$。
+    - 其中：$\widetilde{\Pi}_n$ 是 $n$ 阶的**首一多项式**，所以差值点 $\{x_1, \dots, x_n\}$ 是 $T_n(x)$ 的 $n$ 个根
 - 目标 2.0：确定插值点 $\{x_0, \dots, x_n\}$ 使得 $P_n(x)$ 最小化余项 $|P_n(x) - f(x)| = |R_n(x)| = \Big|\dfrac{f^{(n+1)}(\xi)}{(n+1)!} \prod\limits_{i=0}^n (x - x_i)\Big|$
-  - 取 $T_{n+1}(x)$ 上的 $n+1$ 个根作为插值点 $\{x_0, \dots, x_n\}$ 能够使得余项最小，即
+    - 取 $T_{n+1}(x)$ 上的 $n+1$ 个根作为插值点 $\{x_0, \dots, x_n\}$ 能够使得余项最小，即
 
-$$
-\max_{x\in[-1,1]}|f(x)-P_n(x)|\leq \frac{1}{2^n(n+1)!}\max_{x\in [-1,1]}|f^{(n+1)}(x)|
-$$
+        $$
+        \max_{x\in[-1,1]}|f(x)-P_n(x)|\leq \frac{1}{2^n(n+1)!}\max_{x\in [-1,1]}|f^{(n+1)}(x)|
+        $$
 
 - 使用线性变换 $x=\frac{b-a}{2}t+\frac{b+a}{2}$，我们可以将其推广到闭区间 $[a,b]$ 上。
 
@@ -346,8 +343,7 @@ $$
 
     找到在 $[0, 1]$ 上关于 $f(x) = e^x$ 的最佳近似多项式，使得绝对误差不超过 $0.5 \times 10^{-4}$。
 
-    
-
+    <div style="text-align: center"><img src="images/image-21.png" alt="切比雪夫插值例题" width="90%"></div>
 
 ### 3. Economization of Power Series
 
@@ -363,3 +359,5 @@ $$
     - 另一种方法是用 $T_0(x), \dots, T_k(x)$ 的线性组合来表示每一项 $x^k$。比如，$x = T_1(x)$，且 $x^3 = [T_3(x) + 3T_1(x)] / 4$。然后只要从原始多项式中移除切比雪夫函数就行了。
 
 !!! example
+
+    <div style="text-align: center"><img src="images/image-22.png" alt="切比雪夫多项式例题" width="90%"></div>

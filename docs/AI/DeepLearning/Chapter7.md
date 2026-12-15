@@ -64,7 +64,7 @@ How to decide the output length for NAT decoder?
 
 ### 7.2.3 Encoder-Decoder Attention
 
-==Cross-attention（交叉注意力机制）==是连接编码器跟解码器之间的桥梁
+<mark>Cross-attention（交叉注意力机制）</mark>是连接编码器跟解码器之间的桥梁
 
 - Encoder 中的最终输出向量和矩阵 $W_k$ 和 $W_v$ 相乘，作为 $\boldsymbol{k}$ 和 $\boldsymbol{v}$
 - Decoder 中的向量在经过 masked self-attention，residual connection 和 normalization 后，和矩阵 $W_q$ 相乘，作为 $\boldsymbol{q}$

@@ -420,9 +420,9 @@ When a written value will be seen is important
 
     - MESI 的关键优化是：
 
-    $$
-    E \xrightarrow{\text{local write}} M
-    $$
+        $$
+        E \xrightarrow{\text{local write}} M
+        $$
 
         - 这个转换可以 silent 完成，不需要广播。
 

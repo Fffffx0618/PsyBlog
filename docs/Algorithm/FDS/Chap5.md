@@ -34,7 +34,7 @@ Properties of $f$:
 
 1.  $f (x)$ must be **easy** to compute and **minimizes** the number of collisions. 
 
-2.  $f (x)$ should be unbiased. That is, for any $ x $ and any $ i $, we have that Probability $(  f (x) = i  ) = 1 / b$. Such kind of a hash function is called a ***uniform hash function 统一散列函数***.  
+2.  $f (x)$ should be unbiased. That is, for any $x$ and any $i$, we have that Probability $(  f (x) = i  ) = 1 / b$. Such kind of a hash function is called a ***uniform hash function 统一散列函数***.
 
 ### Some Hash Function
 
@@ -42,7 +42,7 @@ $$
 f (x) = x \% \text{TableSize}; \quad /* \text{if } x \text{ is an integer} */  
 $$
 
->  What if TableSize = $10$ and $ x $'s are all end in zero? ---- bad
+>  What if TableSize = $10$ and $x$'s are all end in zero? ---- bad
 >  TableSize = **prime** number ---- good for random integer keys
 
 $$
@@ -208,7 +208,7 @@ $$
 
 > * **【Theorem】** If quadratic probing is used, and the table size is **prime**, then a new element can always be inserted if the table is **at least half empty**.
 >
-> * Note: If the table size is a prime of the form $4 k+3$, then the quadratic probing $f (i)\plusmn i^2$ can probe the **entire** table.
+> * Note: If the table size is a prime of the form $4 k+3$, then the quadratic probing $f (i)\pm i^2$ can probe the **entire** table.
 
 !!!proof 
     Just prove that the first $⌊\text{TableSize}/2⌋$ alternative locations are all distinct. 

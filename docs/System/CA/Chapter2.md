@@ -79,6 +79,7 @@ DRAM 内部是一个分成架构：
 
 1. **利用时序信号优化重复访问**
     - 通过特定的时序控制，允许 CPU 对同一个“行缓冲区”进行连续多次的数据读写，避免了每次访问都重新执行耗时的“行激活”操作。
+
 2. **利用空间局部性原理**
     - DRAM 在每次访问时，会将整行的大量数据（通常为 1024 到 4096 位）一次性缓冲出来，如果后续需要访问相邻数据，就可以直接从缓冲区快速获取。
 
@@ -86,15 +87,19 @@ DRAM 内部是一个分成架构：
     - **SDRAM（Synchronous DRAM）**：
       引入时钟信号，支持**突发传输**(burst transfer)；
       允许在一次行激活后连续传输多个数据，利用了 spatial locality
+
     - **DDR SDRAM: double data rate**：
       在 DRAM 时钟的上升沿和下降沿都传输数据；
       把数据传输通道**一分为二**，从而使得 data rate 的带宽翻倍
+
     - **Wider DRAM**：
       加宽内存总线，一次传输更多 bit
       Eg. 4-bit transfer mode up to 16-bit buses
+
     - **Multiple Banks**：
       把单条 SDRAM 分成 2~8 个独立 Bank
       本质是**并行隐藏延迟**：在等一个 Bank 时，另一个 Bank 可以同时做别的事
+
 - 关于==功耗==的提升：
     - Reducing power consumption in SDRAMs
     - **Power down mode**：通过指令让 DRAM 忽略时钟信号。在此模式下，SDRAM 的大部分功能被禁用，仅保留内部自动刷新电路以维持数据不丢失，从而大幅降低能耗。
@@ -247,7 +252,7 @@ $$
 - **失效率**(miss rate)：导致失效的高速缓存访问的比重
 - 失效损失和失效率在读和写的情况下会有所不同，所以可能需要分开讨论
 
-实际上无论是直接拿指令数，还是拿失效率作为衡量指标，都是存在一定缺陷，更好的测量方法是使用==平均存储器访问时间(average memory access time, AMAT) ==：
+实际上无论是直接拿指令数，还是拿失效率作为衡量指标，都是存在一定缺陷，更好的测量方法是使用<mark>平均存储器访问时间(average memory access time, AMAT)</mark>：
 
 $$
 \begin{align}
@@ -308,9 +313,11 @@ $$
 
     1. Compulsory Misses
         - 第一次访问某个数据块时，它必然不在缓存中 → 对应的数据块必须先被带入缓存中
+
     2. Capacity Misses
         - 缓存装不下所有数据 → 当新数据进来时，必须淘汰旧数据
         - 如果被淘汰的数据之后又被访问 → capacity miss
+
     3. Conflict Misses
         - 多个不同地址的数据块争抢同一个缓存位置
 
@@ -448,12 +455,14 @@ $L_1$ 内的数据是否需要出现在 $L_2$ 内？由此引出了两种策�
         - 实现较为简单，但存在两大问题
             - **歧义 ambiguity**：两个进程使⽤相同的 virtual tag 对应到不同的 physical tag，可以通过 flush 解决 
             - **别名 aliasing**：两个进程使⽤不同的 virtual tag 对应到相同的 physical tag
+
     2. **PIPT**（Physically Indexed, Physically Tagged）
 
         <div style="text-align: center"><img src="images/image-135.png" width="40%"></div>
 
         - 由于物理地址唯⼀，没有歧义与别名问题
         - ⽆论命中与否，都会经过 TLB 或者⻚表转换，增加了访问时间
+
     3. **VIPT**（Virtually Indexed, Physically Tagged）
 
         <div style="text-align: center"><img src="images/image-136.png" width="40%"></div>
@@ -552,6 +561,7 @@ $L_1$ 内的数据是否需要出现在 $L_2$ 内？由此引出了两种策�
     - Conserve storage
         When a contiguous region of virtual memory is not equal in size to a multiple of the page size, a small page size results in less wasted storage.
         减少对内存的使用，内部碎片更少
+
 - Use both: **multiple page sizes**
 
 !!! info "Address Translation"
@@ -601,6 +611,7 @@ $L_1$ 内的数据是否需要出现在 $L_2$ 内？由此引出了两种策�
 1. ==Small size==
     - **support a fast clock cycle:** 缓存的物理尺寸越小，地址解码、信号传输和数据读取所需的物理路径就越短，从而允许 CPU 保持极高的时钟频率。
     - **reduce power:** 容量小意味着存储单元少、连线短。在进行读写操作时，需要充放电的电容更小，从而显著降低了动态功耗。
+
 2. ==Lower associativity==
     - **reduce both hit time and power:** 高相联度需要在读取时并行比较多个 Tag，并使用复杂的 Multiplexer 来挑出正确的数据，这会增加延迟和功耗。
     - **直接映射的特殊优势:**
@@ -631,11 +642,13 @@ $L_1$ 内的数据是否需要出现在 $L_2$ 内？由此引出了两种策�
 
 - **优点：Increase Bandwidth** 
   虽然完成一次完整的访问可能变慢了，但由于变成了流水线，每个时钟周期都可以送入一个新的访问请求，总体时间变快。（类比 CPU 流水线）
+
 - **缺点：**
     - **Higher latency：** 之前 1 个周期能拿到的数据，现在可能需要 2 或 3 个周期
     - **分支预测失败代价变大：** 如果 CPU 猜错了指令跳转方向，由于缓存访问流水线变深了，清空并重新填充流水线的代价更高
     - **Load-Use 延迟增加：** CPU 发出 Load instruction 到 Use data 之间隔了更多的时钟周期，这给编译器调度代码增加了难度
     ==Multibanked Caches==：把一个大的缓存拆成几个互相独立的 Banks
+
 - 缓存被分成多个 Bank，每个 Bank 都有自己独立的读写电路。
     - **顺序交叉编址 (Sequential interleaving)：** 为了让数据分布得更均匀，地址被交叉存放在不同的 Bank 中
 
@@ -643,6 +656,7 @@ $L_1$ 内的数据是否需要出现在 $L_2$ 内？由此引出了两种策�
 
 - **优势：支持并发访问 (Simultaneous accesses)** 
   如果 CPU 同时发出两个请求，只要访问的是**不同的 Bank**，这两个请求就可以在同一个周期内**并行完成**。这极大地提高了缓存的带宽。
+
 - **局限性：Bank Conflict** 
   如果两个请求不幸撞到了同一个 Bank，只能排队处理
 
@@ -650,10 +664,13 @@ $L_1$ 内的数据是否需要出现在 $L_2$ 内？由此引出了两种策�
 
 - **Increase cache bandwidth**
 在传统的“阻塞缓存”中，一旦发生 Cache Miss，整个缓存甚至 CPU 就会陷入停顿，直到数据从主存取回。非阻塞缓存利用了**乱序执行 (Out-of-order execution)** 的特性，允许缓存在等待缺失数据返回的同时，继续处理后续的请求。
+
 - **Hit under miss (一失一中):** 
   当一个访问缺失正在处理时，允许后续的访问如果命中，则直接返回结果
+
 - **Miss under miss (双失并发):** 
   允许在处理一个缺失的同时，开始处理另一个缺失
+
 - **Hit under multiple misses (多失一中):** 
   即使有多个缺失正在排队处理，依然能给命中的请求提供数据
 
@@ -661,10 +678,12 @@ $L_1$ 内的数据是否需要出现在 $L_2$ 内？由此引出了两种策�
 
 - **Reduce miss penalty**
 ==Critical Word First==
+
 - **流程**：告诉内存控制器，“别按顺序从块头开始传，**先把我要的那个字传过来**”
     1. 内存首先发送被请求的那个字（Critical Word）
     2. 一旦这个字到达，立即送往 CPU，**CPU 马上恢复执行**
     3. 与此同时，内存继续把该块中剩余的字填满缓存
+
 - **优点：** 理论上能最大程度减少 CPU 的等待时间
 
 ==Early Restart==：这是相对折中、实现起来更简单的一种方案
@@ -673,6 +692,7 @@ $L_1$ 内的数据是否需要出现在 $L_2$ 内？由此引出了两种策�
     1. 内存按顺序传：Word 0, Word 1, Word 2...
     2. 一旦传输过程中，**正好传到了 CPU 请求的那个字**，硬件立刻把这个字递给 CPU
     3. **CPU 恢复执行**，而内存继续把剩下的部分传完
+
 - **对比：** 如果 CPU 想要的恰好是 Word 0，那它和“关键字优先”一样快；如果 CPU 想要的是最后一个 Word，那它就起不到加速作用
 
 ### Opt #6 : Merging Write Buffer
@@ -751,6 +771,7 @@ for(i = 0; i < 5000; i++)
 
     - **Fetch two blocks on a miss**： 
       当发生一次指令缓存缺失时，硬件不只取回请求的那个块，还会把**下一个物理块**也取回来
+
     - **Instruction Stream Buffer**：
         - 请求的块放进 Cache，预取的“下一块”放进一个专门的缓冲区（Stream Buffer）
         - 如果下一次取的块在 buffer 里，硬件会**直接**从 Stream Buffer 里读
@@ -763,8 +784,10 @@ for(i = 0; i < 5000; i++)
 
 - **寄存器预取 (Register prefetch)**：
   将数据直接读入寄存器，相当于提前执行了一条 Load 指令
+
 - **缓存预取 (Cache prefetch)**：
   将数据搬运到缓存（L1/L2）中，不占用寄存器。这是最常用的方式，因为它不会增加寄存器压力（Register Pressure）。
+
 - **目的**：在 CPU 真正执行计算指令前，数据已经处于缓存中，从而将内存延迟“隐藏”在其他计算指令的执行时间里
 
 !!! example
@@ -791,6 +814,7 @@ for(i = 0; i < 5000; i++)
         - 注意这里访问的是 $b$ 的同一列的不同行。在行优先存储中，这意味着地址跨度非常大
         - 从 `b[0][0]` 到 `b[100][0]`，这 101 个元素由于分布在不同的行，几乎每个元素都会触发一次缺失
         - **$b$ 的总缺失：** $101$ 次
+
     3. **总计：** $150 + 101 = 251$ 次缺失
 
 !!! tip "solution"
@@ -813,6 +837,7 @@ for(i = 0; i < 5000; i++)
 
     - **逻辑：** 因为内存缺失代价（100 CC）远高于单次循环时间（约 7-9 CC）。我们需要提前足够多的迭代次数发出请求，确保数据在 $j+7$ 次循环开始时刚好送达。
     - **代价：冷启动缺失 (Cold Misses)**     
+
         - 对于 $b$：前 7 次循环（$j=0 \dots 6$）依然会缺失，因为预取还没完成。**共 7 次缺失**。
 
         - 对于 $a$：每一行（$i=0, 1, 2$）的前 7 个元素也会有初始缺失。由于每块存 2 个元素，前 7 个元素涉及 4 个块（$[0,1], [2,3], [4,5], [6]$）。
@@ -845,6 +870,7 @@ for(i = 0; i < 5000; i++)
 - 打开一行需要消耗很长的时间，但访问已经打开的行只需要 1/3 的时间 
 - Tag 和 Data 在同一行，打开一次行就能同时获取两者
 ==Optimization 2==: **alloy cache**（合金缓存） 
+
 - 直接把 tag 和 data 捆绑存储，并采用 direct mapped 的 cache 结构
 - 利用 HBM 的**突发传输**特性，一次读取同时拿到 Tag 和 Data，把两次访问合并为一次
 
@@ -853,6 +879,7 @@ for(i = 0; i < 5000; i++)
 - HBM miss requires two DRAM accesses 
     1. 读取主内存的 Tag（地址翻译）
     2. 读取主内存的数据
+
 - **加速 Miss 检测的两种方法**：
     1. Map 追踪：维护一个映射表，记录哪些块在 Cache 中
     2. 预测器：根据历史访问模式预测 likely misses
@@ -930,6 +957,7 @@ Properties/Benefits
 **Three essential characteristics**: 
 
 - Mainly for security and privacy sharing and protection among multiple processes
+
 1. **环境一致性**：VMM provides an environment for programs which is essentially **identical** with the <u>original machine</u>; 
 2. **性能高效性**：Programs run in this environment show at worst only minor decreases in speed; 
 3. **资源控制权**：VMM is in **complete control** of system resources; 
@@ -1014,6 +1042,7 @@ all system resources must be controllable only via these instructions
     2. 分流（并行处理）：
         - 高位（页号）： 走向 TLB（快表），进行地址翻译，把虚拟页号变成物理页号。
         - 中低位（索引+偏移）： 走向 L1 Cache（一级缓存），直接定位到缓存的具体位置（这就是 VIPT 技术）。
+
     3. 汇合与验证： TLB 翻译出的物理页号与 Cache 里读出的标签（Tag）进行比对。
     4. 命中（Hit）或缺失（Miss）：
         - 命中： 数据直接从 L1 Cache 传给 CPU（路径结束，速度极快）。

@@ -39,12 +39,12 @@ Find $w^*,b^*=\arg{\min_{w,b}{L}}$ by using *Gradient Descent*
 - (Randomly) Pick an initial value $w^0,b^0$
 - Compute $\dfrac{\partial{L}}{\partial{w}}|_{w=w_0}\quad \dfrac{\partial{L}}{\partial{b}}|_{b=b_0}$
 
-$$
-\begin{align}
-w^1 &\leftarrow w^0 - \eta \dfrac{\partial{L}}{\partial{w}}|_{w=w_0}\\
-b^1 &\leftarrow b^0 - \eta \dfrac{\partial{L}}{\partial{b}}|_{b=b_0}
-\end{align}
-$$
+    $$
+    \begin{align}
+    w^1 &\leftarrow w^0 - \eta \dfrac{\partial{L}}{\partial{w}}|_{w=w_0}\\
+    b^1 &\leftarrow b^0 - \eta \dfrac{\partial{L}}{\partial{b}}|_{b=b_0}
+    \end{align}
+    $$
 
     - 斜率的大小决定了移动步伐的大小
     - **学习率**（learning rate）$\eta$ 也会影响步伐大小，被称作**超参数**（hyperparameters）

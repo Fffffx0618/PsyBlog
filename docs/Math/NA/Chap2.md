@@ -27,23 +27,19 @@ $$
 
 !!! note "代码实现"
 
-    ```c     
-    Step 1  Set i = 1;                 
-            FA = f(a);     
-    Step 2  while (i <= N_max) do steps 3-6             
-    Step 3  Set p = a + (b - a) / 2;  // compute p_i                     
-            FP = f(p);             
-    Step 4  if (FP == 0) or (b - a) / 2 < TOL 
-                then Output(p);                     
-                STOP;  // successful             
-    Step 5  Set i++;             
-    Step 6  if sign(FA) * sign(FP) > 0 
-                then Set a = p; 
-                FA = FP;                     
-            else set b = p;  // update a_i, b_i     
-    Step 7  Output(Method failed after N_max iterations);  // unsuccessful             
-            Stop.     
-    // 
+    ```c
+    Step 1  Set i = 1;
+                FA = f(a);
+    Step 2  while (i <= N_max) do steps 3-6
+            Step 3  Set p = a + (b - a) / 2;  // compute p_i
+                    FP = f(p);
+            Step 4  if (FP == 0) or (b - a) / 2 < TOL then Output(p);
+                    STOP;  // successful
+            Step 5  Set i++;
+            Step 6  if sign(FA) * sign(FP) > 0 then Set a = p; FA = FP;
+                    else set b = p;  // update a_i, b_i
+    Step 7  Output(Method failed after N_max iterations);  // unsuccessful
+            Stop.
     ```
 
     - `p = a + (b - a) / 2`：可以减小误差
@@ -68,7 +64,8 @@ $$
 !!! note "如下图，并非所有的 $g (x)$ 可以使用迭代法"
 
     - 蛛网模型
-    
+
+        <div style="text-align: center"><img src="images/image-1.png" alt="不动点迭代的蛛网图"></div>
 
 **Theorem（不动点定理）**
 
@@ -87,7 +84,6 @@ $$
     - “收敛”：即证明 $\lim\limits_{n \rightarrow \infty} |p_n - p| = 0$
         - 因为 $\forall x \in [a, b]$，$g(x) \in [a, b]$，所以 $\forall n \ge 0$，$p_n$ 都是有定义的
         - 因此：
-
 
             $$
             \begin{align}
@@ -131,7 +127,9 @@ $$
 0  = f(p) \approx f(p_0) + f'(p_0) (p - p_0) \Rightarrow p \approx p_0 - \dfrac{f(p_0)}{f'(p_0)}
 $$
 
-过程如下图，
+过程如下图所示。
+
+<div style="text-align: center"><img src="images/image-4.png" alt="牛顿法的几何解释" width="256"></div>
 
 从上述过程中，我们不难得到以下递推关系式：
 
@@ -150,7 +148,16 @@ $$
     - 输入：初始近似值 $p_0$ ；容忍值 $TOL$；最大迭代次数 $N_{max}$
     - 输出：近似解 $p$ 或错误信息
 
-    ``c     Step 1  Set i = 1;     Step 2  while (i <= N_max) do steps 3-6             Step 3  Set p = p_0 - f(p_0) / f'(p_0);  // compute p_i             Step 4  if |p - p_0| < TOL then Output(p);  // successful                 STOP;             Step 5  Set i++;             Step 6  Set p_0 = p;  // update p_0     Step 7  Output(The method failed after N_max iterations);  // unsuccessful     ``
+    ```c
+    Step 1  Set i = 1;
+    Step 2  while (i <= N_max) do steps 3-6
+            Step 3  Set p = p_0 - f(p_0) / f'(p_0);  // compute p_i
+            Step 4  if |p - p_0| < TOL then Output(p);  // successful
+                STOP;
+            Step 5  Set i++;
+            Step 6  Set p_0 = p;  // update p_0
+    Step 7  Output(The method failed after N_max iterations);  // unsuccessful
+    ```
 
 ---
 
@@ -188,9 +195,8 @@ $$
 
     令 $p$ 是 $g(x)$ 的不动点。如果存在一些常量 $\alpha \geq 2$，使得 $g \in C^\alpha[p - \delta, p + \delta]$，$g'(p) = \cdots = g^{(\alpha-1)}(p) = 0$ 且 $g^{(\alpha)}(p) \neq 0$，那么关于 $p_n = g(p_{n-1})$，$n \geq 1$ 的迭代是 $\alpha$ 阶收敛的。
 
-     **Proof**
+    **Proof**
     根据泰勒展开的结果易证
-
 
     $$
     p_{n+1} = g(p_n) = \underbrace{g(p)}_{=p} + g'(p)(p_n - p) + \cdots + \underbrace{\frac{g^{(\alpha)}(\xi_n)}{\alpha!}}_{=\lambda \text{ (when } n \to \infty)} (p_n - p)^\alpha
@@ -217,7 +223,6 @@ $$
     令 $\mu (x)=\dfrac{f(x)}{f'(x)}=\dfrac{(x-p)q(x)}{mq(x)+q'(x)(x-p)}$，易知 $p$ 是 $\mu (x)$ 的单根，
     因此可以使用**牛顿迭代法**处理：
 
-
     $$
     \begin{aligned} p_{n+1} &= g(p_n) = p_n - \frac{\mu(p_n)}{\mu'(p_n)} \\ &= p_n - \frac{\frac{f(p_n)}{f'(p_n)}}{\frac{f'(p_n)f'(p_n) - f(p_n)f''(p_n)}{(f'(p_n))^2}} \\ &= p_n - \frac{f(p_n)f'(p_n)}{[f'(p_n)]^2 - f(p_n)f''(p_n)} \end{aligned}
     $$
@@ -233,7 +238,7 @@ $$
 
 !!! note "Definition"
 
-    对数列 ${p_n}(n=1,2,\dots)$，==前向差（forward difference）==定义为 $\Delta p_n = p_{n+1}-p_n(n\geq 0)$，更高次的幂 $\Delta ^k p_n$ 可以被递归定义为 $\Delta ^k p_n = \Delta (\Delta ^{k-1}p_n)(k \geq 2)$
+    对数列 ${p_n}(n=1,2,\dots)$，<mark>前向差（forward difference）</mark>定义为 $\Delta p_n = p_{n+1}-p_n(n\geq 0)$，更高次的幂 $\Delta ^k p_n$ 可以被递归定义为 $\Delta ^k p_n = \Delta (\Delta ^{k-1}p_n)(k \geq 2)$
     注：$\Delta^2p_n=\Delta p_{n+1}-\Delta p_n=p_{n+2} - 2p_{n+1} + p_n$
 
 假设 $\{p_n\}_{n=0}^{\infty}$ 是线性收敛的，其极限为 $p$
@@ -267,13 +272,11 @@ $$
 
     假设序列 $\{p_n\}(n = 1,2,\ldots)$ 线性收敛到极限 $p$，且对于所有充分大的数 $n$，有 $(p_n - p)(p_{n+1} - p) > 0$。那么序列 $\{\hat{p}_n\}(n = 1,2,\ldots)$ 收敛到 $p$ 的速度快于 $\{p_n\}(n = 1,2,\ldots)$，即：
 
-
     $$
     \lim_{n \to \infty} \frac{\hat{p}_n - p}{p_n - p} = 0
     $$
 
     构造按如下顺序：
-
 
     $$
     p_0,p_1=g(p_0),p_2=g(p_1),\hat{p_0}=\{\Delta^2\}(p_0),p_3=g(p_2),\hat{p_1}=\{\Delta^2\}(p_1),\dots
@@ -282,15 +285,26 @@ $$
 ### 2. Steffensen's Method
 
 - Steffensen's Method 在 Aitken's $\Delta^2$ 方法的基础上稍作修改，通过多轮迭代，可以得到用于加速**二次收敛**的技术。
-  给 $p=g(p)$ 寻找一个根的近似值 $p_0$，用这种方法构造出来的序列如下所示：
+    给 $p=g(p)$ 寻找一个根的近似值 $p_0$，用这种方法构造出来的序列如下所示：
 
-$$
-\begin{aligned} &p_0^{(0)},\;  p_1^{(0)} = g(p_0^{(0)}),\; p_2^{(0)} = g(p_1^{(0)}) \\ &p_0^{(1)} = \{\Delta^2\}(p_0^{(0)}),\;  p_1^{(1)} = \{\Delta^2\}(p_0^{(1)}),\; p_2^{(1)} = \{\Delta^2\}(p_1^{(1)}) \\ &p_0^{(2)} = \{\Delta^2\}(p_0^{(1)}),\;  \ldots \end{aligned}
-$$
+    $$
+    \begin{aligned} &p_0^{(0)},\;  p_1^{(0)} = g(p_0^{(0)}),\; p_2^{(0)} = g(p_1^{(0)}) \\ &p_0^{(1)} = \{\Delta^2\}(p_0^{(0)}),\;  p_1^{(1)} = \{\Delta^2\}(p_0^{(1)}),\; p_2^{(1)} = \{\Delta^2\}(p_1^{(1)}) \\ &p_0^{(2)} = \{\Delta^2\}(p_0^{(1)}),\;  \ldots \end{aligned}
+    $$
 
 !!! note "Code"
 
     - 输入：初始近似值 $p_0$ ；容忍值 $TOL$；最大迭代次数 $N_{max}$
     - 输出：近似解 $x$ 或失败信息
 
-    ``c     Step 1  Set i = 1;     Step 2  while (i <= N_max) do steps 3-6             Step 3  Set p_1 = g(p_0);                         p_2 = g(p_1);                         p = p_0 - (p_1 - p_0)^2 / (p_2 - 2 * p_1 + p_0);             Step 4  if |p - p_0| < TOL then Output(p);  // successful                 STOP;             Step 5  Set i++;             Step 6  Set p_0 = p;  // update p_0     Step 7  Output(The method failed after N_max iterations);  // unsuccessful     ``
+    ```c
+    Step 1  Set i = 1;
+    Step 2  while (i <= N_max) do steps 3-6
+            Step 3  Set p_1 = g(p_0);
+                        p_2 = g(p_1);
+                        p = p_0 - (p_1 - p_0)^2 / (p_2 - 2 * p_1 + p_0);
+            Step 4  if |p - p_0| < TOL then Output(p);  // successful
+                STOP;
+            Step 5  Set i++;
+            Step 6  Set p_0 = p;  // update p_0
+    Step 7  Output(The method failed after N_max iterations);  // unsuccessful
+    ```

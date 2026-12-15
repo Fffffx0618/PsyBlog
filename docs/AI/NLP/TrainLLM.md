@@ -21,9 +21,9 @@
 2. **Memory needed, assuming LLM is a 8B model**
     - 8B 大约是80 亿参数，如果一个参数用 32-bit = 4 bytes 存：
 
-$$
-8\times 10^9 \times 4 \text{ bytes} = 32\times 10^9 \text{ bytes} \approx 32 \text{ GB}
-$$
+        $$
+        8\times 10^9 \times 4 \text{ bytes} = 32\times 10^9 \text{ bytes} \approx 32 \text{ GB}
+        $$
 
     <div style="text-align: center"><img src="images/image-72.png" width="70%"></div>
 
@@ -33,15 +33,15 @@ $$
     **A. 16-bit 区域（用于高速计算）**
     为了加快 GPU 运算速度，前向和反向传播使用 FP 16：
 
-        1. LLM weights (16-bit)：16 GB，这是模型在计算时实际读取的参数
-        2. LLM gradients (16-bit)：16 GB，反向传播产生的梯度，用于更新权重
+    1. LLM weights (16-bit)：16 GB，这是模型在计算时实际读取的参数
+    2. LLM gradients (16-bit)：16 GB，反向传播产生的梯度，用于更新权重
 
     **B. 32-bit 区域（用于保证精度的 Master Copy）**
-        为了避免舍入误差导致模型不收敛，Adam 优化器需要在后台维护一份高精度的“账本”： 
+    为了避免舍入误差导致模型不收敛，Adam 优化器需要在后台维护一份高精度的“账本”：
 
-        3. LLM weights (32-bit)：32 GB，也叫 Master Weights，更新时会将梯度加到这里 
-        4. Momentum (32-bit)：32 GB，Adam 的一阶动量
-        5. Variance (32-bit)：32 GB，Adam 的二阶动量
+    3. LLM weights (32-bit)：32 GB，也叫 Master Weights，更新时会将梯度加到这里
+    4. Momentum (32-bit)：32 GB，Adam 的一阶动量
+    5. Variance (32-bit)：32 GB，Adam 的二阶动量
 
 3. **Activations**
     - 在长上下文训练时，**激活值经常才是占比最大的数据**

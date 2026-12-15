@@ -23,39 +23,43 @@ CREATE TABLE branch
 ### Domain Types in SQL
 
 1. 字符串类型
-   - `char(n)`: **定长**字符串
-     - 用户指定长度 $n$
-     - 如果存储的内容不足 $n$ 个字符，系统通常会用空格填充至 $n$ 位
-     - 适用于长度非常固定的数据（如：身份证号、邮编）
-   - `varchar(n)`: **变长**字符串
-     - 用户指定最大长度 $n$
-     - 实际存储多少个字符就占用多少空间（外加少量开销记录长度）
-     - 更具灵活性，是存储姓名、地址等最常用的类型
+    - `char(n)`: **定长**字符串
+        - 用户指定长度 $n$
+        - 如果存储的内容不足 $n$ 个字符，系统通常会用空格填充至 $n$ 位
+        - 适用于长度非常固定的数据（如：身份证号、邮编）
+    - `varchar(n)`: **变长**字符串
+        - 用户指定最大长度 $n$
+        - 实际存储多少个字符就占用多少空间（外加少量开销记录长度）
+        - 更具灵活性，是存储姓名、地址等最常用的类型
+
 2. 整数类型
-   - **`int`**: 整数
-     - 机器相关的（machine-dependent），通常指 32 位整数
-     - 数学整数集的一个**有限子集**
-   - **`smallint`**: 短整数
-     - 比 `int` 占用的存储空间更小，范围也更窄（通常为 16 位）。
-     - 当确定数值范围很小时，使用它可以节省内存。
+    - **`int`**: 整数
+        - 机器相关的（machine-dependent），通常指 32 位整数
+        - 数学整数集的一个**有限子集**
+    - **`smallint`**: 短整数
+        - 比 `int` 占用的存储空间更小，范围也更窄（通常为 16 位）。
+        - 当确定数值范围很小时，使用它可以节省内存。
+
 3. 精确数值类型
-   - **`numeric(p, d)`**: 定点数
-     - 用于需要**绝对精确**的场景（如：财务数据、货币）
-     - $p$ (precision): 总位数（精度）
-     - $d$ (scale): 小数点后的位数
+    - **`numeric(p, d)`**: 定点数
+        - 用于需要**绝对精确**的场景（如：财务数据、货币）
+        - $p$ (precision): 总位数（精度）
+        - $d$ (scale): 小数点后的位数
+
 4. 近似数值类型
-   - **`real`, `double precision`**: 浮点数
-     - 精度取决于机器的具体实现
-     - `double precision`（双精度）比 `real` 提供更高的精度
-   - **`float(n)`**: 指定精度的浮点数
-     - 参数 $n$ 指定了至少要保留的精度位数（二进制位）
+    - **`real`, `double precision`**: 浮点数
+        - 精度取决于机器的具体实现
+        - `double precision`（双精度）比 `real` 提供更高的精度
+    - **`float(n)`**: 指定精度的浮点数
+        - 参数 $n$ 指定了至少要保留的精度位数（二进制位）
+
 5. 日期与时间类型
-   - **`date`**: 仅包含日期（年、月、日）
-     - **格式**：`YYYY-MM-DD`（4位年-2位月-2位日）（`date '2007-02-27'`）
-   - **`time`**: 仅包含时间（时、分、秒）
-     - 格式：`HH:MM:SS`，秒可以包含小数（`time '11:18:16'` 或 `time '11:18:16.28'`）
-   - **`timestamp`**: 日期 **+** 时间的结合体。
-     - 包含：年、月、日、时、分、秒（`timestamp '2011-03-17 11:18:16.28'`）
+    - **`date`**: 仅包含日期（年、月、日）
+        - **格式**：`YYYY-MM-DD`（4位年-2位月-2位日）（`date '2007-02-27'`）
+    - **`time`**: 仅包含时间（时、分、秒）
+        - 格式：`HH:MM:SS`，秒可以包含小数（`time '11:18:16'` 或 `time '11:18:16.28'`）
+    - **`timestamp`**: 日期 **+** 时间的结合体。
+        - 包含：年、月、日、时、分、秒（`timestamp '2011-03-17 11:18:16.28'`）
 
 ### Create Table
 
@@ -75,11 +79,11 @@ CREATE TABLE r (A_1 D_1, A_2 D_2, ..., A_n D_n,
 
 - Not null：强制该列不允许出现空值（NULL）。
 - Primary key ($A_1, \dots, A_n$)：**主键**
-  - 唯一标识表中的每一行
-  - 主键列的值必须唯一，且自动包含 `not null` 属性（SQL-92 标准及以后）
+    - 唯一标识表中的每一行
+    - 主键列的值必须唯一，且自动包含 `not null` 属性（SQL-92 标准及以后）
 - Check ($P$)：自定义检查
-  - $P$ 是一个谓词，只有满足条件的记录才能被存入表中
-  - `check (assets >= 0)` 确保银行分行的资产不能为负数
+    - $P$ 是一个谓词，只有满足条件的记录才能被存入表中
+    - `check (assets >= 0)` 确保银行分行的资产不能为负数
 
 !!! example
 
@@ -229,8 +233,8 @@ WHERE borrower.loan_number = loan.loan_number
 ### The Rename Operation
 
 - Tuple variables are defined in the `FROM` clause via the use of the `as` clause
-  - For simplification
-  - For discrimination
+    - For simplification
+    - For discrimination
 
 ```sql
 SELECT customer_name, T.loan_number, S.amount
@@ -241,17 +245,17 @@ WHERE T.loan_number = S.loan_number;
 ### String Operations
 
 - 字符串匹配（string matching）
-  - `%` : 匹配**任意长度**的字符串
-    - 查找名字中包含“泽”字的客户：`WHERE customer_name LIKE '%泽%'`
-    - 查找名字正好就是 "Main%" 的用户：`LIKE 'Main\%' escape '\'`
-  - `_` : 匹配**单个**任意字符
+    - `%` : 匹配**任意长度**的字符串
+        - 查找名字中包含“泽”字的客户：`WHERE customer_name LIKE '%泽%'`
+        - 查找名字正好就是 "Main%" 的用户：`LIKE 'Main\%' escape '\'`
+    - `_` : 匹配**单个**任意字符
 - 字符串拼接 (Concatenation)
-  - 双竖线 `||`，将多个字符串“粘”在一起形成新的字符串
-  - `SELECT '客户名=' || customer_name FROM customer`
+    - 双竖线 `||`，将多个字符串“粘”在一起形成新的字符串
+    - `SELECT '客户名=' || customer_name FROM customer`
 - 大小写转换 (Case Conversion)
-  - `lower(s)`：将字符串 `s` 中的所有字母转为**小写**。
-  - `upper(s)`：将字符串 `s` 中的所有字母转为**大写**。
-  - 用于“大小写不敏感”的搜索，例如 `WHERE upper(name) = 'APPLE'`
+    - `lower(s)`：将字符串 `s` 中的所有字母转为**小写**。
+    - `upper(s)`：将字符串 `s` 中的所有字母转为**大写**。
+    - 用于“大小写不敏感”的搜索，例如 `WHERE upper(name) = 'APPLE'`
 - 计算字符串长度 (String Length)
 - 提取子串 (Extracting Substrings)
 
@@ -411,13 +415,14 @@ The execution order of SELECT:
 The predicate `is null`, `is not null` can be used to check for null values.
 
 - **错误示范**：`WHERE amount = null`
-  - **原因**：任何值与 NULL 进行比较，结果都是 unknown。根据三值逻辑，WHERE 会过滤掉 unknown，所以该语句**查不到任何结果**
+    - **原因**：任何值与 NULL 进行比较，结果都是 unknown。根据三值逻辑，WHERE 会过滤掉 unknown，所以该语句**查不到任何结果**
     Null values and Aggregates
+
 - **基本规则：直接忽略**
-  - `SUM(amount)` 会自动跳过那些 `amount` 为 `NULL` 的行
-  - 如果表里所有的 `amount` 都是 `NULL`，那么结果是 **`NULL`**
+    - `SUM(amount)` 会自动跳过那些 `amount` 为 `NULL` 的行
+    - 如果表里所有的 `amount` 都是 `NULL`，那么结果是 **`NULL`**
 - **例外：`COUNT(*)`**
-  - `COUNT(*)` 统计的是**行数**。即使某一行全是 `NULL`，它也会被算作一行
+    - `COUNT(*)` 统计的是**行数**。即使某一行全是 `NULL`，它也会被算作一行
 
 ---
 
@@ -769,8 +774,8 @@ VALUES (‘L-307’, ‘Perryridge’, null)
 A transaction is a sequence of queries and data update statements executed as <u>a single logical unit</u>.
 
 - Transactions are started implicitly and terminated by one of
-  - *COMMIT WORK*: makes all updates of the transaction permanent in the database.
-  - *ROLLBACK WORK*: undoes all updates performed by the transaction.
+    - *COMMIT WORK*: makes all updates of the transaction permanent in the database.
+    - *ROLLBACK WORK*: undoes all updates performed by the transaction.
     The four properties of transaction are required: *atomicity, isolation, consistency, durability*
 
 ---
@@ -779,17 +784,20 @@ A transaction is a sequence of queries and data update statements executed as <u
 
 - Join operations take as input two relations and return as a result another relation.
 - **Join condition** – defines <u>which tuples</u> in the two relations <font color="#ff0000">match</font>, and what attributes are present in the result of the join.
-  - natural : 查找两张表中**所有同名的列**，并用这些列进行等值匹配
-  - on \<predicate\>
-  - using (A1, A2, ..., An) : 用这些同名列来进行等值匹配
+    - natural : 查找两张表中**所有同名的列**，并用这些列进行等值匹配
+    - on \<predicate\>
+    - using (A1, A2, ..., An) : 用这些同名列来进行等值匹配
 - **Join type** – defines how tuples in each relation that <font color="#ff0000">do not match any tuple</font> in the other relation (based on the join condition) are treated.
-  - inner join ($\bowtie$):
+    - inner join ($\bowtie$):
     只保留那些在两张表中都能找到匹配的行，没有匹配项的行会被完全丢弃。
-  - left outer join :
+
+    - left outer join :
     保留左表的所有行。如果左表的某一行没有找到匹配，那么结果中该行的右表部分用NULL填充。
-  - right outer join :
+
+    - right outer join :
     与左外连接相反，保留右表的所有行。如果右表的某一行在左表中没有匹配，那么结果中这一行的左表部分就用NULL填充。
-  - full outer join :
+
+    - full outer join :
     保留两张表的所有行，没有匹配的部分用NULL填充。
 
 ### Format

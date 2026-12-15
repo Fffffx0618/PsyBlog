@@ -728,6 +728,7 @@ Consider malfunction（硬件故障）on add in EX stage `add x1, x2, x1`
 4. Set SEPC and SCAUSE register values
 
     - 由于异常发生，后续已经取指或译码的指令都是无效的
+
 5. Transfer control to handler
 
     - 处理器跳转到预设的异常处理程序入口地址开始执行处理逻辑
@@ -888,6 +889,7 @@ Compiler must remove some/all hazards
      **Hazards in the Dual-Issue RISC-V**
 
     1. EX data hazard
+
         - Forwarding avoided stalls with single-issue
 
         - Now can't use ALU result in load/store in same packet

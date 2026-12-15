@@ -29,11 +29,11 @@
 
 * **Parent & Child**
 
-  The parent of a non-root vertex $v$ is the unique vertex $u$ with a directed edge from $u$ to $v$.
+    The parent of a non-root vertex $v$ is the unique vertex $u$ with a directed edge from $u$ to $v$.
 
 * **Sibling**
 
-  Vertices with the same parent are called **siblings**.
+    Vertices with the same parent are called **siblings**.
 
 * **Ancestors & Descendants** 
 
@@ -42,15 +42,15 @@
 
 * **Leaf**
 
-  A vertex is called a **leaf** if it has no children.
+    A vertex is called a **leaf** if it has no children.
 
 * **Internal Vertex** 
 
-  A vertex that have children is called an **internal vertex**.
+    A vertex that has children is called an **internal vertex**.
 
 * **Subtree** 
 
-  The **subtree** at vertex $v$ is the subgraph of the tree consisting of vertex $v$ and its descendants and all edges incident to those descendants. 
+    The **subtree** at vertex $v$ is the subgraph of the tree consisting of vertex $v$ and its descendants and all edges incident to those descendants.
 
 ### 2. Properties of Trees
 
@@ -74,7 +74,7 @@ The **height高度** of a rooted tree is the <u>maximum of the levels</u> of its
 
 **【Corallary】**
 
-* If an $m-ary$ tree of height $h $ has $l$ leaves, then $h ≥ ⌈ log_m l ⌉$.
+* If an $m-ary$ tree of height $h$ has $l$ leaves, then $h ≥ ⌈ log_m l ⌉$.
 * If the $m-ary$ tree is **full and balanced**, then $h = ⌈ log_m l ⌉$.
 
 ## 11.2 Applications of Trees
@@ -107,22 +107,22 @@ The **height高度** of a rooted tree is the <u>maximum of the levels</u> of its
 
 * **Huffman Tree 哈夫曼树**
 
-  > 流程：
-  >
-  > - 初始状态下，有一片森林，其中每棵树只有一个表示不同字符的节点
-  >
-  > - 每一步中，我们挑选权重 ( 频率 ) 最小的两棵树，组成新的树：
-  >
-  >     - 引入一个新的根
-  >     - 将**权重较大**的树作为**左子树**
-  >     - 将权重较小的树作为**右子树**
-  >     - 新的树的权重为 2 棵树的权重和
-  >
-  >   然后将新的树放回原来的森林中
-  >
-  > - 直到只剩下一棵树时为止
+    > 流程：
+    >
+    > - 初始状态下，有一片森林，其中每棵树只有一个表示不同字符的节点
+    >
+    > - 每一步中，我们挑选权重 ( 频率 ) 最小的两棵树，组成新的树：
+    >
+    >     - 引入一个新的根
+    >     - 将**权重较大**的树作为**左子树**
+    >     - 将权重较小的树作为**右子树**
+    >     - 新的树的权重为 2 棵树的权重和
+    >
+    >     然后将新的树放回原来的森林中
+    >
+    > - 直到只剩下一棵树时为止
 
-![image-20250603214511014](images/image-20250603214511014.png)
+    ![image-20250603214511014](images/image-20250603214511014.png)
 
 ## 11.3 Tree Traversal
 

@@ -49,7 +49,7 @@ $$
 
 ### 3. Well-ordering property 
 
-假设 $r\geq d$，因为 $a=dq_0+r$，所以 $a−d(q_0+1)=r−d\geq 0$，因此存在 $q$ 和 $r$，使得 $0\leq \r<d$ 成立（且 $q$ 和 $r$ 是唯一的）
+假设 $r\geq d$，因为 $a=dq_0+r$，所以 $a−d(q_0+1)=r−d\geq 0$，因此存在 $q$ 和 $r$，使得 $0\leq r<d$ 成立（且 $q$ 和 $r$ 是唯一的）
 
 <div style="text-align: center"><img src="images/image-20250409103839783.png" width="70%"></div>
 

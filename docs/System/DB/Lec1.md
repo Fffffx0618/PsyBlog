@@ -72,11 +72,13 @@ Different usage needs different level of **abstraction**.
 - Ability to modify a schema definition at one level without affecting a schema definition at a higher level.
   ==Physical data independence== 
   能够修改**物理模式**（更换存储设备、改变文件格式），而**不需要**改动逻辑模式或应用程序
+
 - Applications depend on the **logical schema**.
 - Applications are insulated from how data is structured and stored.
 - One of the most important benefits of using a DBMS!
   ==Logical data independence==
   能够修改**逻辑模式**（比如增加一个新字段、拆分一张表、合并两张表），而**不破坏**现有的应用程序
+
 - Logical data independence is hard to achieve as the application programs are heavily dependent on the logical structure of data.
 
 ### 4. Data Models
@@ -88,20 +90,21 @@ Data model is a collection of conceptual tools for describing:
 - data semantics（数据语义）
 - data constraints（数据约束）
   Different level of data abstraction needs different data model to describe
+
 - Entity-Relationship Model（实体 - 关系模型）
-  - 用于概念设计，面向业务人员/分析师
-  - 用 E-R 图表示实体、属性、关系
-  - 不涉及具体技术实现，只关心“是什么样子”
+    - 用于概念设计，面向业务人员/分析师
+    - 用 E-R 图表示实体、属性、关系
+    - 不涉及具体技术实现，只关心“是什么样子”
 - Relational Model（关系模型）
-  - 用于逻辑设计，面向数据库设计师/开发者
-  - 把 E-R 图转换成表（Table）、字段（Column）、主键外键等
-  - SQL 数据库的基础
+    - 用于逻辑设计，面向数据库设计师/开发者
+    - 把 E-R 图转换成表（Table）、字段（Column）、主键外键等
+    - SQL 数据库的基础
 - Other models（其他模型）
-  - Object-oriented model—— 用于 OODBMS 或与 OO 语言集成
-  - Semi-structured data models (XML) —— 用于 JSON/XML 文档型数据库（如 MongoDB）
-  - Older models：
-    - Network model（网状模型）
-    - Hierarchical model（层次模型）
+    - Object-oriented model—— 用于 OODBMS 或与 OO 语言集成
+    - Semi-structured data models (XML) —— 用于 JSON/XML 文档型数据库（如 MongoDB）
+    - Older models：
+        - Network model（网状模型）
+        - Hierarchical model（层次模型）
 
 ---
 
@@ -124,8 +127,8 @@ Data Dictionary contains metadata (i.e., the data about data) about:
 
 - Database schema
 - Integrity constraints
-  - Primary Key
-  - Referential integrity
+    - Primary Key
+    - Referential integrity
 - Authorization
 
 ### Data Manipulation Language (DML)
@@ -137,11 +140,11 @@ Data Dictionary contains metadata (i.e., the data about data) about:
 Two Classes of DMLs
 
 - **Procedural DML**
-  - User specifies **what data is required** and **how to get those data**.
-  - Examples: C, Pascal, Java, etc.
+    - User specifies **what data is required** and **how to get those data**.
+    - Examples: C, Pascal, Java, etc.
 - **Nonprocedural DML**
-  - User specifies **what data is required**, **without specifying how** to get it.
-  - Examples: SQL, Prolog, etc.
+    - User specifies **what data is required**, **without specifying how** to get it.
+    - Examples: SQL, Prolog, etc.
 
  ==SQL==: The Most Widely Used Query Language
 
@@ -155,9 +158,9 @@ Two Classes of DMLs
 - SQL = DDL + DML + DCL
 - SQL is the most widely used non-procedural query language.
 - Three classes of SQL usage
-  - Use it directly in the interactive environment
-  - Use it by host language through ODBC/JDBC
-  - Use it by host language with embed-SQL
+    - Use it directly in the interactive environment
+    - Use it by host language through ODBC/JDBC
+    - Use it by host language with embed-SQL
 
 ---
 
@@ -181,11 +184,11 @@ E-R model of real world
 <div style="text-align: center"><img src="images/image-11.png" width="70%"></div>
 
 - **Entities** (objects)
-  - E.g., customers, accounts, bank branch.
-  - Entities are described by a set of attributes.
+    - E.g., customers, accounts, bank branch.
+    - Entities are described by a set of attributes.
 - **Relationships** between entities
-  - E.g., Account A-101 is held by customer Johnson.
-  - Relationship set depositor associates customers with accounts
+    - E.g., Account A-101 is held by customer Johnson.
+    - Relationship set depositor associates customers with accounts
 
 ### Relational Model
 
@@ -231,13 +234,13 @@ E-R model of real world
 ==Storage Manager== is a program module that provides the **interface** between <u>the low-level data stored in the database</u> and <u>the application programs and queries</u> submitted to the system.
 
 - Storage Manager is responsible for the following tasks:
-  - Interaction with the file manager
-  - Efficient storing, retrieving and updating of data
+    - Interaction with the file manager
+    - Efficient storing, retrieving and updating of data
 - Storage Manager includes
-  - Transaction manager
-  - Authorization and integrity manger
-  - File manager (interaction with the file system to process data files, data dictionary, and index files)
-  - Buffer manager
+    - Transaction manager
+    - Authorization and integrity manger
+    - File manager (interaction with the file system to process data files, data dictionary, and index files)
+    - Buffer manager
 
 ### Query Processor
 
@@ -254,29 +257,29 @@ E-R model of real world
 ## 1.8 History of Database Systems
 
 - 1950s and early 1960s:
-  - Data processing using magnetic tapes for storage
-    - Tapes provided only sequential access
-  - Punched cards for input
+    - Data processing using magnetic tapes for storage
+        - Tapes provided only sequential access
+    - Punched cards for input
 - Late 1960s and 1970s:
-  - Hard disks allowed direct access to data
-  - Network and hierarchical data models in widespread use
-  - Ted Codd defines the relational data model
-    - Would win the ACM Turing Award for this work
-    - IBM Research begins System R prototype
-    - UC Berkeley begins Ingres prototype
-  - High-performance (for the era) transaction processing
+    - Hard disks allowed direct access to data
+    - Network and hierarchical data models in widespread use
+    - Ted Codd defines the relational data model
+        - Would win the ACM Turing Award for this work
+        - IBM Research begins System R prototype
+        - UC Berkeley begins Ingres prototype
+    - High-performance (for the era) transaction processing
 - 1980s:
-  - Research relational prototypes evolve into commercial systems
-    - SQL becomes industrial standard
-  - Parallel and distributed database systems
-  - Object-oriented database systems
+    - Research relational prototypes evolve into commercial systems
+        - SQL becomes industrial standard
+    - Parallel and distributed database systems
+    - Object-oriented database systems
 - 1990s:
-  - Large decision support and data-mining applications
-  - Large multi-terabyte data warehouses
-  - Emergence of Web commerce
+    - Large decision support and data-mining applications
+    - Large multi-terabyte data warehouses
+    - Emergence of Web commerce
 - Early 2000s:
-  - XML and XQuery standards
-  - Automated database administration
+    - XML and XQuery standards
+    - Automated database administration
 - Later 2000s:
-  - Giant data storage systems
-    - Google BigTable, Yahoo PNuts, Amazon, …
+    - Giant data storage systems
+        - Google BigTable, Yahoo PNuts, Amazon, …

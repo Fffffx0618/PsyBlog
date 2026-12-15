@@ -6,9 +6,9 @@
 
 * **【Definition 1】**A ***graph图*** $G=(V,E)$ consists of $V$, a nonempty set of ***vertices顶点*** and $E$, a set of ***edges 边***. Each edge has either one or two vertices associated with it, called its ***endpoints端点***. An edge is said to connect its endpoints.
     * **Infinite graph无限图**: a graph with an infinite vertex set or an infinite number of edges
-    * **Finite graph有限图**: a graph with an finite vertex set and a finite number of edges
+    * **Finite graph有限图**: a graph with a finite vertex set and a finite number of edges
 * **【Definition 2】**A ***directed graph有向图*** (or ***digraph***) $(V, E)$ consists of a nonempty set of vertices $V$ and a set of **directed edges** (or **arcs**) $E$.  
-  Each directed edge is associated with an ordered pair of vertices. The directed edge associated with the ordered pair $(u,v)$ is said to start at $u$ and end at $v$.
+    Each directed edge is associated with an ordered pair of vertices. The directed edge associated with the ordered pair $(u,v)$ is said to start at $u$ and end at $v$.
 
 #### **Types of Graphs**
 
@@ -46,7 +46,7 @@
 
 * The ***degree度数*** of a vertex in an undirected graph is the number of edges incident with it, except that a loop at a vertex contributes twice to the degree of that vertex     
 
-  Notation: $deg(v)$         
+    Notation: $deg(v)$
 
 * If $deg(v) = 0$, $v$ is called **isolated孤立的**.    
 * If $deg(v) = 1$, $v$ is called **pendant下垂的**.
@@ -65,21 +65,21 @@ Let $(u, v)$ be an edge in $G$. Then $u$ is an **initial vertex起点** and is a
 
 * ***Complete Graphs完全图*** - ==$K_n$==
 
-  exactly **one edge** between **every pair** of distinct vertices
+    exactly **one edge** between **every pair** of distinct vertices
 
-  <img src="images/image-20250603202522549.png" alt="image-20250603202522549" style="zoom:150%;" />
+    <img src="images/image-20250603202522549.png" alt="image-20250603202522549" style="zoom:150%;" />
 
 * ***Cycles环*** - ==$C_n (n>2)$==
 
-  $C_n=(V,E),where \space V=\{v_1,v_2,\dots , v_n\},E=\{(v_1,v_2),(v_2,v_3),\dots , (v_{n-1},v_n),(v_n,v_1)\},n \geq 3$
+    $C_n=(V,E),where \space V=\{v_1,v_2,\dots , v_n\},E=\{(v_1,v_2),(v_2,v_3),\dots , (v_{n-1},v_n),(v_n,v_1)\},n \geq 3$
 
-  <img src="images/image-20250514201741328.png" alt="image-20250514201741328" style="zoom:70%;" />
+    <img src="images/image-20250514201741328.png" alt="image-20250514201741328" style="zoom:70%;" />
 
 * ***Wheels轮*** - ==$W_n(n>2)$==
 
-  Add one additional vertex to the cycle $C_n$ and add an edge from each vertex to the new vertex to produce $W_n$.
+    Add one additional vertex to the cycle $C_n$ and add an edge from each vertex to the new vertex to produce $W_n$.
 
-  <img src="images/image-20250514201803199.png" alt="image-20250514201803199" style="zoom:80%;" />
+    <img src="images/image-20250514201803199.png" alt="image-20250514201803199" style="zoom:80%;" />
 
 * ***n-Cubes*** - ==$Q_n (n>0)$==
 
@@ -95,33 +95,33 @@ Let $(u, v)$ be an edge in $G$. Then $u$ is an **initial vertex起点** and is a
 
     vertices representing bit strings of length n, where $V = \{ v | v = a_1a_2...a_n, a_i = 0, 1, i = 1, 2, ..., n \}$ and $E = \{ (u, v) | u, v \in V \land u \text{ and } v \text{ differ in exactly one bit position }\}.$
 
-  ![image-20250514103428074](images/image-20250514103428074.png)
+    ![image-20250514103428074](images/image-20250514103428074.png)
 
-  > * Construct $Q_{n+1}$ from $Q_n$
-  >
-  >     1. making two copies of $Q_n$ , prefacing the labels on the vertices with a $0$ in one copy and with a $1$ in the other copy  
-  >
-  >     2. adding edges connecting two vertices that have labels differing only in the first bit 
-  >
-  >      ![image-20250514103647388](images/image-20250514103647388.png) 
-  >
-  > * The number of edges: $a_n=2a_{n-1}+2^{n-1}$
+    > * Construct $Q_{n+1}$ from $Q_n$
+    >
+    >     1. making two copies of $Q_n$ , prefacing the labels on the vertices with a $0$ in one copy and with a $1$ in the other copy
+    >
+    >     2. adding edges connecting two vertices that have labels differing only in the first bit
+    >
+    >         ![image-20250514103647388](images/image-20250514103647388.png)
+    >
+    > * The number of edges: $a_n=2a_{n-1}+2^{n-1}$
 
 ### 3. Bipartite Graphs
 
-* A simple graph $ G $ is ***==bipartite二分的==*** if $ V $ can be partitioned into two disjoint subsets $ V_1 $ and $ V_2 $ such that every edge connects a vertex in $ V_1 $ and a vertex in $ V_2 $. 
+* A simple graph $G$ is ***==bipartite二分的==*** if $V$ can be partitioned into two disjoint subsets $V_1$ and $V_2$ such that every edge connects a vertex in $V_1$ and a vertex in $V_2$.
 
-* The pair $ \{V_1, V_2\} $ is called a ***bipartition二分*** of the vertex $ V $ of $ G $.
+* The pair $\{V_1, V_2\}$ is called a ***bipartition二分*** of the vertex $V$ of $G$.
 
-  ![image-20250514104414459](images/image-20250514104414459.png)
+    ![image-20250514104414459](images/image-20250514104414459.png)
 
 * **【Theorem 4】** A simple graph is **bipartite** if and only if it is possible to assign one of **two different colors** to each vertex of the graph so that no two adjacent vertices are assigned the same color. 
 
-* The **complete bipartite graph完全二分图** is the simple graph that has its vertex set partitioned into two subsets $ V_1 $ and $ V_2 $ with $ m $ and $ n $ vertices, respectively, and every vertex in $ V_1 $ is connected to every vertex in $ V_2 $, denoted by ==$ K_{m,n} $==, where $ m = |V_1| $ and $ n = |V_2| $.
+* The **complete bipartite graph完全二分图** is the simple graph that has its vertex set partitioned into two subsets $V_1$ and $V_2$ with $m$ and $n$ vertices, respectively, and every vertex in $V_1$ is connected to every vertex in $V_2$, denoted by ==$K_{m,n}$==, where $m = |V_1|$ and $n = |V_2|$.
 
-  ![image-20250514104353981](images/image-20250514104353981.png)
+    ![image-20250514104353981](images/image-20250514104353981.png)
 
-### 4. Regular graph Regular graph 
+### 4. Regular graph
 
 * A simply graph is called ==**regular**== if every vertex of this graph has the **same degree**. 
 * A regular graph is called **n-regular** if every vertex in this graph has degree $n$
@@ -130,19 +130,19 @@ Let $(u, v)$ be an edge in $G$. Then $u$ is an **initial vertex起点** and is a
 
 #### **Subgraph**  
 
-$ G = (V, E) $, $ H = (W, F) $    
+$G = (V, E)$, $H = (W, F)$
 
-* $ H $ is a **subgraph子图** of $ G $ if $ W\subseteq V$, $F \subseteq E$.     
+* $H$ is a **subgraph子图** of $G$ if $W\subseteq V$, $F \subseteq E$.
 
-* subgraph $ H $ is a **proper subgraph真子图** of $ G $ if $ H \neq G $.    
+* subgraph $H$ is a **proper subgraph真子图** of $G$ if $H \neq G$.
 
-* $ H $ is a **spanning subgraph生成子图** of $G$ if $W = V$, $F \subseteq E$
+* $H$ is a **spanning subgraph生成子图** of $G$ if $W = V$, $F \subseteq E$
 
 * **Subgraph induced点诱导子图** by a subset of $V$
 
-   Let $G=(V,E)$ be a simple graph. The subgraph induced by <u>a subset ***W*** of the vertex set ***V***</u> is the graph $(W,F)$, where the edge set $F$ contains an edge in $E$ iff both endpoints of this edge are in $W$
+    Let $G=(V,E)$ be a simple graph. The subgraph induced by <u>a subset ***W*** of the vertex set ***V***</u> is the graph $(W,F)$, where the edge set $F$ contains an edge in $E$ iff both endpoints of this edge are in $W$
 
-  > 定一个图 $G=(V,E)$，其中 $V$ 是顶点集合，$E$ 是边集合，对于 $V$ 的任意非空子集 $S$，由 $S$ 中的顶点以及 $G$ 中连接这些顶点的**所有边**组成的子图称为**<u>由 S 点诱导的子图</u>**。
+    > 定一个图 $G=(V,E)$，其中 $V$ 是顶点集合，$E$ 是边集合，对于 $V$ 的任意非空子集 $S$，由 $S$ 中的顶点以及 $G$ 中连接这些顶点的**所有边**组成的子图称为**<u>由 S 点诱导的子图</u>**。
 
 **得到新图的方式**
 
@@ -166,25 +166,25 @@ The union of two simple graphs $G1 = ( V1 , E1 )$ and $G2 = ( V2 , E2 )$ is the 
 
 * lists that specify the vertices that are adjacent to each vertex
 
-  <img src="images/image-20250514204913332.png" alt="image-20250514204913332" style="zoom:80%;" />
+    <img src="images/image-20250514204913332.png" alt="image-20250514204913332" style="zoom:80%;" />
 
 ### 2. Adjacency Matrices
 
 * A simple graph $G = (V, E)$ with $n$ vertices $(v_1,v_2,\dots,v_n)$ can  be represented by its ***adjacency matrix邻接矩阵***, $A$, where $a_{ij} = 1$ if $\{v_i, v_j \}$ is an edge of $G$, $a_{ij} = 0$ otherwise.
 
-  ![image-20250514205654541](images/image-20250514205654541.png)
+    ![image-20250514205654541](images/image-20250514205654541.png)
 
 * The adjacency matrix of a **multigraph** or **pseudograph**
 
-  The $(i, j)th$ entry of such a matrix equals the number of edges that  are associated to $\{v_i, v_j\}$.
+    The $(i, j)th$ entry of such a matrix equals the number of edges that  are associated to $\{v_i, v_j\}$.
 
-  ![image-20250514210048087](images/image-20250514210048087.png)
+    ![image-20250514210048087](images/image-20250514210048087.png)
 
 * The adjacency matrix of a **directed graph**
 
-  For directed graph $G = (V, E)$ with $|V| = n$, suppose that the vertices of $G$ are listed in arbitrary order as $v_1, v_2, …, v_n$, the adjacency matrix $A = [a_{ij}]$, where $a_{ij} = 1$ if $(v_i, v_j)$ is an edge of $G$, $a_{ij} = 0$ otherwise.
+    For directed graph $G = (V, E)$ with $|V| = n$, suppose that the vertices of $G$ are listed in arbitrary order as $v_1, v_2, …, v_n$, the adjacency matrix $A = [a_{ij}]$, where $a_{ij} = 1$ if $(v_i, v_j)$ is an edge of $G$, $a_{ij} = 0$ otherwise.
 
-  ![image-20250514210249748](images/image-20250514210249748.png)
+    ![image-20250514210249748](images/image-20250514210249748.png)
 
 ### 3. Incidence matrices 
 
@@ -194,7 +194,7 @@ $G = (V, E)$, $V = \{v_1, v_2, ..., v_n\}$, $E = \{e_1, e_2, ..., e_m\}$. The **
 
 ### 4. Isomorphism Of Graphs
 
-* Two simple graphs $ G_1 = (V_1, E_1) $ and $ G_2 = (V_2, E_2) $ are **isomorphic同构的** if there is a $1-1$ and onto function $ f $ ($ f $ is called an **isomorphism**) from $ V_1 $ to $ V_2 $ such that for all $ a $ and $ b $ in $ V_1 $, $ a $ and $ b $ are adjacent in $ G_1 $ iff $ f(a) $ and $ f(b) $ are adjacent in $ G_2 $. 
+* Two simple graphs $G_1 = (V_1, E_1)$ and $G_2 = (V_2, E_2)$ are **isomorphic同构的** if there is a $1-1$ and onto function $f$ ($f$ is called an **isomorphism**) from $V_1$ to $V_2$ such that for all $a$ and $b$ in $V_1$, $a$ and $b$ are adjacent in $G_1$ iff $f(a)$ and $f(b)$ are adjacent in $G_2$.
 * In other words, when two simple graphs are isomorphic, there is a **one-to-one correspondence** between vertices of the two graphs that preserves the adjacency relationship.
 
 #### How to determine?
@@ -203,14 +203,14 @@ $G = (V, E)$, $V = \{v_1, v_2, ..., v_n\}$, $E = \{e_1, e_2, ..., e_m\}$. The **
 
 * some properties (called **invariants不变量**) in the graphs may be used to show that they are not **isomorphic**
 
-  **Important invariants in isomorphic graphs**: 
+    **Important invariants in isomorphic graphs**:
 
-* the number of vertices 
-* the number of edges 
-* the degrees of corresponding vertices  
-* if one is bipartite, the other must be 
-* if one is complete, the other must be  
-* if one is a wheel, the other must be etc.
+    * the number of vertices
+    * the number of edges
+    * the degrees of corresponding vertices
+    * if one is bipartite, the other must be
+    * if one is complete, the other must be
+    * if one is a wheel, the other must be etc.
 
 ## 10.4 Connectivity
 
@@ -221,9 +221,10 @@ $G = (V, E)$, $V = \{v_1, v_2, ..., v_n\}$, $E = \{e_1, e_2, ..., e_m\}$. The **
 #### Definition of path in undirected graph 
 
 * **Path of length $n$ from $u$ to $v$ in an undirected graph**  
-* a sequence of $n$ edges $e_1, ..., e_n$ for which there exists a sequence $x_0=u, x_1, ..., x_{n-1}, x_n=v$ such that $e_i$ has endpoints $x_{i-1}$ and $ x_{i}$  
+    * a sequence of $n$ edges $e_1, ..., e_n$ for which there exists a sequence $x_0=u, x_1, ..., x_{n-1}, x_n=v$ such that $e_i$ has endpoints $x_{i-1}$ and $x_{i}$
 
-* When the graph is simple, we denote this path by its vertex sequence $x_0, x_1, ..., x_{n-1}, x_n$ 
+    * When the graph is simple, we denote this path by its vertex sequence $x_0, x_1, ..., x_{n-1}, x_n$
+
 * **Circuit** : if the path begins and ends with the same vertex 
 * The path or circuit is said to **pass through** the vertices $x_0, x_1, ..., x_{n-1}, x_n$  or **traverse** the edges $e_1, ..., e_n$ 
 * **Simple path/circuit** : if it does not contain the same edge more than once
@@ -245,7 +246,7 @@ $G = (V, E)$, $V = \{v_1, v_2, ..., v_n\}$, $E = \{e_1, e_2, ..., e_m\}$. The **
 
 **Definition**
 
-* An undirected graph is **connected联通的** : if there is a path between **every pair** of distinct vertices 
+* An undirected graph is **connected连通的** : if there is a path between **every pair** of distinct vertices
 * An undirected graph is **disconnected不连通的** : the graph is not connected 
 * **Disconnect** a graph: remove vertices or edges, or both, to produce a disconnected subgraph. 
 
@@ -277,13 +278,13 @@ $G = (V, E)$, $V = \{v_1, v_2, ..., v_n\}$, $E = \{e_1, e_2, ..., e_m\}$. The **
 
 * $0\leq κ(G) \leq n-1$
 
-* $ κ(G) =0$ iff $G$ is disconnected or $G=K_1$
+* $κ(G) =0$ iff $G$ is disconnected or $G=K_1$
 
-* $ κ(G) =1$ iff $G$ is connected with cut vertices or $G=K_2$
+* $κ(G) =1$ iff $G$ is connected with cut vertices or $G=K_2$
 
-* $ κ(G) =n-1$ iff $G$ is complete
+* $κ(G) =n-1$ iff $G$ is complete
 
-  > $K_n$ denotes a complete graph which has $n$ nodes
+    > $K_n$ denotes a complete graph which has $n$ nodes
 
 A graph is **K-connected** (or k-vertex-connected ), if $κ(G)≥K$
 
@@ -339,7 +340,7 @@ A graph is **K-connected** (or k-vertex-connected ), if $κ(G)≥K$
 
 #### Euler circuits and paths in directed graphs
 
- A directed multigraph having no isolated vertices has an **Euler circuit** if and only if 
+A directed multigraph having no isolated vertices has an **Euler circuit** if and only if
 
 * the graph is **weakly connected** 
 * the <u>in-degree and out-degree</u> of each vertex are **equal**.
@@ -374,7 +375,7 @@ $G=(V,E,W)$ is a weighted graph, where $w(x,y)$ is the weight of edge associated
 
 #### **Dijkstra’s Algorithm**
 
- Let $S_k$ denote the set of vertices after $k$ iterations of **labeling procedure**. 
+Let $S_k$ denote the set of vertices after $k$ iterations of **labeling procedure**.
 
 1.  Initialization. Label $a$ with $0$ and other with $∞$, i.e. $L_0(a)=0$, and $L_0(v)= ∞$ and $S_0=φ$
 2.  Form $S_k$. The set $S_k$ is formed from $S_{k-1}$ by adding a vertex $u$ not in $S_{k-1}$ with the smallest label.  
@@ -414,7 +415,7 @@ Approximation algorithm:
     * Bounded region  
     * Unbounded region 
 
-  Note: There is **one unbounded region** in a planar graph. 
+    Note: There is **one unbounded region** in a planar graph.
 
 * **the boundary of region** 
 
@@ -483,15 +484,15 @@ Terminologies:
     \begin{cases} \chi(C_n) = 2 & \text{if } n \text{ is even} \\ \chi(G) = 3 & \text{if } n \text{ is odd} \end{cases}
     $$
 
-   <img src="images/image-20250531162954522.png" alt="image-20250531162954522"  />
+    <img src="images/image-20250531162954522.png" alt="image-20250531162954522"  />
 
 4. $K_n$
 
-   $χ(K_n)=n$  $χ(K_n-e)=n-1$ <img src="images/image-20250531162921690.png" alt="image-20250531162921690" style="zoom:50%;" />
+    $χ(K_n)=n$  $χ(K_n-e)=n-1$ <img src="images/image-20250531162921690.png" alt="image-20250531162921690" style="zoom:50%;" />
 
 5. $K_{m,n}$
 
-   $χ(K_{m,n})=2$ <img src="images/image-20250531162939223.png" alt="image-20250531162939223" style="zoom:50%;" />
+    $χ(K_{m,n})=2$ <img src="images/image-20250531162939223.png" alt="image-20250531162939223" style="zoom:50%;" />
 
 ### Algorithm for coloring simple graphs
 

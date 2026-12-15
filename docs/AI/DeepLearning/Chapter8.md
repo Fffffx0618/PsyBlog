@@ -47,7 +47,7 @@
        Discriminator learns to assign high scores to real objects and low scores to generated objects
     2. Fix discriminator $D$, and update generator $G$
 
-    <div style="text-align: center"><img src="images/image-98.png" width="75%"></div>
+        <div style="text-align: center"><img src="images/image-98.png" width="75%"></div>
 
         Generator learns to "fool" the discriminator
 
@@ -83,9 +83,9 @@ $$
 
     - **Object function** for $D$:
 
-    $$
-    V(D,G)=E_{y\sim P_{data}}[\log{D(y)}] + E_{y\sim P_G}[\log{(1-D(y))}]
-    $$
+        $$
+        V(D,G)=E_{y\sim P_{data}}[\log{D(y)}] + E_{y\sim P_G}[\log{(1-D(y))}]
+        $$
 
         - 从 $P_{data}$ ​中采样 $y$，并计算 $\log D(y)$，然后**取平均值**
         - 从生成数据分布 $P_{G}$ ​ 中采样 $y$，并计算 $\log (1-D(y))$，然后**取平均值**
@@ -208,7 +208,7 @@ Quality of image:
 <div style="text-align: center"><img src="images/image-104.png" width="80%"></div>
 
 - 看**单张图**时，希望分类结果**越集中越好**
-- 看**一批图**时，希望平均后的类别分布**越分散越好
+- 看**一批图**时，希望平均后的类别分布**越分散越好**
 
 **Fréchet Inception Distance (FID)**
 

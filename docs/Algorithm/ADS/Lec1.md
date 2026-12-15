@@ -11,7 +11,7 @@
 [Definition]
 
 - 空的二叉树是**height balanced** ($\text{height}= -1$)
-- 如果树 $T$ 有左右子树 $T_L$ 和 $T_R$，那么满足下列条件的树 $T$ 才是**height balanced：
+- 如果树 $T$ 有左右子树 $T_L$ 和 $T_R$，那么满足下列条件的树 $T$ 才是**height balanced**：
     - $T_L$ 和 $T_R$ 是**height balanced**
     - $|h_L - h_R| \le 1$，其中 $h_L$ 和 $h_R$ 分别是 $T_L$ 和 $T_R$ 的高度
 
@@ -288,6 +288,7 @@ Algorithm {
 
 
 Credits
+
 - $\text{credits}$ for `Push`：$+1$，`Pop`：$-1$，`MultiPop`：$\min(\text{sizeof}(S), k)$
 
 因此

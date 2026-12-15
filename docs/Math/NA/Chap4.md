@@ -7,7 +7,7 @@
 - Forward 前向：$f'(x_0) \approx \dfrac{f(x_0 + h) - f(x_0)}{h}$
 - Backward 后向：$f'(x_0) \approx \dfrac{f(x_0) - f(x_0 - h)}{h}$
 
-<div style="text-align: center"><img src="images/image-23.png" width=80%/></div>
+<div style="text-align: center"><img src="images/image-23.png" width="80%"></div>
 
 用 $f(x)$ 的带有插值点 $x_0, x_0 + h$ 的拉格朗日多项式来近似表示 $f(x)$：
 
@@ -248,21 +248,19 @@ $$
 
     对于使用 $n+1$ 个点的牛顿-科茨公式，$\exists \xi \in (a, b)$，使得：
 
+    - 如果 $n$ 为**偶数**，那么 $f \in C^{n+2}[a, b]$ ，精度为 $n+1$：
 
-    $$
-    \int_a^b f(x) dx = \sum\limits_{k=0}^n A_k f(x_k) + \dfrac{h^{n+3}f^{(n+2)}(\xi)}{(n+2)!} \int_0^n t^2(t - 1) \dots (t - n) dt
-    $$
+        $$
+        \int_a^b f(x) dx = \sum\limits_{k=0}^n A_k f(x_k) + \dfrac{h^{n+3}f^{(n+2)}(\xi)}{(n+2)!} \int_0^n t^2(t - 1) \dots (t - n) dt
+        $$
 
-    - 如果 $n$ 为**偶数**，那么 $f \in C^{n+2}[a, b]$ ，精度为 $n+1$ 且
-
+    - 如果 $n$ 为**奇数**，那么  $f \in C^{n+1}[a, b]$，精度为 $n$：
 
         $$
         \int_a^b f(x) dx = \sum\limits_{k=0}^n A_k f(x_k) + \dfrac{h^{n+2}f^{(n+1)}(\xi)}{(n+1)!} \int_0^n t(t - 1) \dots (t - n) dt
         $$
 
-    - 如果 $n$ 为**奇数**，那么  $f \in C^{n+1}[a, b]$，精度为 $n$
-
-## 4.4 Compotsite Numerical Integration
+## 4.4 Composite Numerical Integration
 
 由于高阶多项式容易发生振荡，所以采用**分段**(piecewise)插值的方式来近似 $f(x)$。这里用到了低阶的牛顿-科茨公式。
 
@@ -313,24 +311,24 @@ $$
 
 !!! question
 
-使用 $n=8$ 梯形法则和辛普森法则来近似 $\pi = \int_0^1 \dfrac{4}{1+x^2} dx$。
+    使用 $n=8$ 梯形法则和辛普森法则来近似 $\pi = \int_0^1 \dfrac{4}{1+x^2} dx$。
 
-> $$
-> \begin{align}
-> T_8 & = \dfrac{1}{16}[f(0) + 2\sum\limits_{k=1}^7 f(x_k) + f(1)] \quad \text{where } x_k = \dfrac{k}{8} \notag \\
-> & = \textcolor{green}{3.1}\textcolor{red}{383988494} \notag
-> \end{align}
-> $$
->
-> $$
-> \begin{align}
-> S_4 & = \dfrac{1}{24}\Big[f(0) + 4\sum\limits_{odd}f(x_k)+ 2\sum\limits_{even}f(x_k) + f(1)\Big] \quad \text{where } x_k = \dfrac{k}{8} \notag \\
-> & = \textcolor{green}{3.141592}\textcolor{red}{502} \notag
-> \end{align}
-> $$
->
-> 在编程的时候，我们通常会将一个子区间划分为两个均等宽度的更小的子区间。也就是说，令 $n = 2^k\ (k = 0, 1, \dots)$
-> 当 $k=9$ 时，$T_{512} = \textcolor{green}{3.141592}\textcolor{red}{02}$， $\dfrac{4}{3}T_8 - \dfrac{1}{3}T_4 = \textcolor{green}{3.141592}\textcolor{red}{502} = S_4$
+    $$
+    \begin{align}
+    T_8 & = \dfrac{1}{16}[f(0) + 2\sum\limits_{k=1}^7 f(x_k) + f(1)] \quad \text{where } x_k = \dfrac{k}{8} \notag \\
+    & = \textcolor{green}{3.1}\textcolor{red}{383988494} \notag
+    \end{align}
+    $$
+
+    $$
+    \begin{align}
+    S_4 & = \dfrac{1}{24}\Big[f(0) + 4\sum\limits_{odd}f(x_k)+ 2\sum\limits_{even}f(x_k) + f(1)\Big] \quad \text{where } x_k = \dfrac{k}{8} \notag \\
+    & = \textcolor{green}{3.141592}\textcolor{red}{502} \notag
+    \end{align}
+    $$
+
+    在编程的时候，我们通常会将一个子区间划分为两个均等宽度的更小的子区间。也就是说，令 $n = 2^k\ (k = 0, 1, \dots)$
+    当 $k=9$ 时，$T_{512} = \textcolor{green}{3.141592}\textcolor{red}{02}$， $\dfrac{4}{3}T_8 - \dfrac{1}{3}T_4 = \textcolor{green}{3.141592}\textcolor{red}{502} = S_4$
 
 ---
 
@@ -340,19 +338,17 @@ $$
 
     考虑在 $[a, b]$ 上有 $n$ 个子区间的辛普森法则。假设 $f(x_i)$ 由 $f^*(x_i)$ 近似，满足 $f(x_i) = f^*(x_i) + \varepsilon_i\ (i = 0, \dots, n)$，那么累积误差为：
 
-
     $$
     e(h) = \Big|\dfrac{h}{3}[\varepsilon_0 + 4 \sum\limits_{odd\ k} \varepsilon_k + 2 \sum\limits_{even\ k} \varepsilon_k + \varepsilon_n]\Big|
     $$
 
     若 $|\varepsilon_i| < \varepsilon\ (i = 0, \dots, n)$，那么：
 
-
     $$
     e(h) < \dfrac{h}{3} [\varepsilon + 4(n/2)\varepsilon + 2(n/2-1)\varepsilon + \varepsilon] = nh\varepsilon = (b-a)\varepsilon
     $$
 
-可以看到，误差界与 $h$ 和 $n$ 无关。这说明即使将一个区间分成更多子区间，也不会增加舍入误差。
+    可以看到，误差界与 $h$ 和 $n$ 无关。这说明即使将一个区间分成更多子区间，也不会增加舍入误差。
 
 ---
 
@@ -360,12 +356,12 @@ $$
 
 !!! info
 
-| 符号                                                          | 含义             | 精度（误差阶） | 对应数值方法 |
-| ------------------------------------------------------------- | ---------------- | -------------- | ------------ |
-| $T_n$|梯形法则（Trapezoidal）|$O(h^2)$                    | 基础近似         |                |              |
-| $S_n$|Simpson 法则（Simpson's Rule）|$O(h^4)$             | 第一次外推结果   |                |              |
-| $C_n$|Cotes 法则（Newton-Cotes 高阶）|$O(h^6)$            | 第二次外推       |                |              |
-| $R_n$|Romberg 积分（Romberg Integration）|$O(h^8)$ 或更高 | 第三次及以后外推 |                |              |
+    | 符号 | 含义 | 精度（误差阶） | 对应数值方法 |
+    | --- | --- | --- | --- |
+    | $T_n$ | 梯形法则（Trapezoidal） | $O(h^2)$ | 基础近似 |
+    | $S_n$ | Simpson 法则（Simpson's Rule） | $O(h^4)$ | 第一次外推结果 |
+    | $C_n$ | Cotes 法则（Newton-Cotes 高阶） | $O(h^6)$ | 第二次外推 |
+    | $R_n$ | Romberg 积分（Romberg Integration） | $O(h^8)$ 或更高 | 第三次及以后外推 |
 
 对于梯形法则，有
 
@@ -402,7 +398,7 @@ $$
 **Romberg 法**如下所示：
 
 <div style="text-align: center">
-    <img src="images/image-24.png" width=100%/>
+    <img src="images/image-24.png" width="100%">
 </div>
 
 可以看到，Romberg 法通过不断将积分区间对分，在这些子区间上作用（复合）梯形法则，从而提高积分精度。
@@ -432,7 +428,21 @@ $$
     - 输入：端点 $a, b$；整数 $n$
     - 输出：数组 $R$（按行计算 $R$；只保留2行（节省空间））
 
-    ``c     Step 1  Set h = b - a;     	R[1][1] = h / 2 * (f(a) + f(b));     Step 2  Output(R[1][1]);     Step 3  for i = 2, ..., n do steps 4-8:     // approximation from Trapezoidal method     Step 4  Set R[2][1] = 1/2 * [R[1][1] + h * sum(k=1, pow(2, i-2), f(a + (k - 0.5) * h))];     Step 5  for j = 2, ..., i:     // extrapolation     set R[2][j] = R[2][j-1] + (R[2][j-1] - R[1][j-1]) / (pow(4, j-1) - 1);     Step 6  Output(R[2][j] for j = 1, 2, ..., i);     Step 7  Set h /= 2;     Step 8  for j = 1, 2, ..., i set R[1][j] = R[2][j];    // update row 1 of R     Step 9  STOP.     ``
+    ```c
+    Step 1  Set h = b - a;
+            R[1][1] = h / 2 * (f(a) + f(b));
+    Step 2  Output(R[1][1]);
+    Step 3  for i = 2, ..., n do steps 4-8:
+            // approximation from Trapezoidal method
+            Step 4  Set R[2][1] = 1/2 * [R[1][1] + h * sum(k=1, pow(2, i-2), f(a + (k - 0.5) * h))];
+            Step 5  for j = 2, ..., i:
+                    // extrapolation
+                    set R[2][j] = R[2][j-1] + (R[2][j-1] - R[1][j-1]) / (pow(4, j-1) - 1);
+            Step 6  Output(R[2][j] for j = 1, 2, ..., i);
+            Step 7  Set h /= 2;
+            Step 8  for j = 1, 2, ..., i set R[1][j] = R[2][j];    // update row 1 of R
+    Step 9  STOP.
+    ```
 
 ## 4.2 Richardson's Extrapolation
 
@@ -539,7 +549,6 @@ $$
 
     A: 公式必须在 $f(x) = 1, x, x^2, x^3$ 上精确表示，假设 $\int_0^1 \sqrt{x} f(x) dx \approx A_0 f(x_0) + A_1 f(x_1)$，则
 
-
     $$
     \begin{cases}\int_0^1 \sqrt{x}  dx = A_0 + A_1 \\ \int_0^1 \sqrt{x} x dx = A_0 x_0 + A_1 x_1 \\ \int_0^1 \sqrt{x} x^2 dx = A_0 x_0^2 + A_1 x_1^2 \\ \int_0^1 \sqrt{x} x^3 dx = A_0x_0^3 + A_1 x_1^3\end{cases}\text{  ，解得}\begin{cases}x_0 \approx 0.8212 \\ x_1 \approx 0.2899 \\ A_0 \approx 0.3891 \\ A_1 \approx 0.2776\end{cases}
     $$
@@ -551,21 +560,19 @@ $$
 !!! note "proof"
 
     - 若 $x_0, \dots, x_n$ 是高斯点，
-    则公式 $\int_a^b w(x) f(x) dx \approx \sum\limits_{k=0}^nA_kf(x_k)$ 的精度至少为 $2n+1$。那么对于任意多项式 $P_m(x)\ (m \le n)$，$P_m(x) W(x)$ 的阶数不超过 $2n+1$。因此上述公式对于 $P_m(x) W(x)$ 而言是精确的，也就是说：
+        则公式 $\int_a^b w(x) f(x) dx \approx \sum\limits_{k=0}^nA_kf(x_k)$ 的精度至少为 $2n+1$。那么对于任意多项式 $P_m(x)\ (m \le n)$，$P_m(x) W(x)$ 的阶数不超过 $2n+1$。因此上述公式对于 $P_m(x) W(x)$ 而言是精确的，也就是说：
 
-
-    $$
-    \int_a^b w(x) P_m(x) W(x) dx = \sum\limits_{k=0}^n A_k P_m(x_k) W(x_k) = 0
-    $$
+        $$
+        \int_a^b w(x) P_m(x) W(x) dx = \sum\limits_{k=0}^n A_k P_m(x_k) W(x_k) = 0
+        $$
 
     - 要证明 $x_0, \dots, x_n$ 是高斯点，
-    我们需要证明公式对任意多项式 $P_m(x)\ (m \le 2n + 1)$ 是精确的。
-    令 $P_m(x) = W(x) q(x) + r(x)$，那么
+        我们需要证明公式对任意多项式 $P_m(x)\ (m \le 2n + 1)$ 是精确的。
+        令 $P_m(x) = W(x) q(x) + r(x)$，那么
 
-
-    $$
-    \begin{align}\int_a^n w(x) P_m(x) dx & = \int_a^n w(x) W(x) q(x) dx + \int_a^n w(x) r(x) dx = \sum\limits_{k=0}^n A_k r(x_k) \notag \\& = \sum\limits_{k=0}^n A_k P_m(x_k) \notag\end{align}
-    $$
+        $$
+        \begin{align}\int_a^n w(x) P_m(x) dx & = \int_a^n w(x) W(x) q(x) dx + \int_a^n w(x) r(x) dx = \sum\limits_{k=0}^n A_k r(x_k) \notag \\& = \sum\limits_{k=0}^n A_k P_m(x_k) \notag\end{align}
+        $$
 
     正交多项式的集合 $\{\varphi_0, \varphi_1, \dots, \varphi_n, \dots\}$ 是线性独立的，且 $\varphi_{n+1}$ 和任何多项式 $P_m(x)\ (m \le n)$ 正交。所以，如果我们拿 $\varphi_{n+1}$ 作为 $W(x)$，那么 **$\varphi_{n+1}$ 的根**就是高斯点了。
 
@@ -575,17 +582,18 @@ $$
     A: 假设 $\int_0^1 \sqrt{x} f(x) dx \approx A_0 f(x_0) + A_1 f(x_1)$。
 
     1. 构造正交多项式 $\varphi_2$
-    令 $\varphi_0(x) = 1, \varphi_1(x) = x + a, \varphi_2(x) = x^2 + bx + c$
-    $(\varphi_0, \varphi_1) = 0 \Rightarrow \int_0^1 \sqrt{x} (x + a) dx = 0 \Rightarrow a = - \dfrac{3}{5}$
-    $(\varphi_0, \varphi_2) = 0 \Rightarrow \int_0^1 \sqrt{x} (x^2 + bx + c) dx = 0 \Rightarrow b = - \dfrac{10}{9}$
-    $(\varphi_1, \varphi_2) = 0 \Rightarrow \int_0^1 \sqrt{x} (x - \dfrac{3}{5})(x + bx + c) dx = 0 \Rightarrow c = \dfrac{5}{21}$
-    $\therefore \varphi_2(x) = x^2 - \dfrac{10}{9}x + \dfrac{5}{21}$
+
+        令 $\varphi_0(x) = 1, \varphi_1(x) = x + a, \varphi_2(x) = x^2 + bx + c$
+        $(\varphi_0, \varphi_1) = 0 \Rightarrow \int_0^1 \sqrt{x} (x + a) dx = 0 \Rightarrow a = - \dfrac{3}{5}$
+        $(\varphi_0, \varphi_2) = 0 \Rightarrow \int_0^1 \sqrt{x} (x^2 + bx + c) dx = 0 \Rightarrow b = - \dfrac{10}{9}$
+        $(\varphi_1, \varphi_2) = 0 \Rightarrow \int_0^1 \sqrt{x} (x - \dfrac{3}{5})(x + bx + c) dx = 0 \Rightarrow c = \dfrac{5}{21}$
+        $\therefore \varphi_2(x) = x^2 - \dfrac{10}{9}x + \dfrac{5}{21}$
+
     2. 找到 $\varphi_2$ 的两个根，作为高斯点 $x_0, x_1$：$x_{0;1} = \dfrac{\frac{10}{9} \pm \sqrt{(\frac{10}{9})^2 - \frac{20}{21}}}{2}$
     3. 因为这个公式必须在 $f(x) = 1, x$ 上是精确的，所以我们能比较容易地求解 $A_0, A_1$ 的线性方程组（待定系数）
     4. 最终结果为：$x_0 \approx 0.8212, x_1 \approx 0.2899, A_0 \approx 0.3891, A_1 \approx 0.2776$
 
     现在使用上述结果来近似计算 $\int_0^1 \sqrt{x} e^x dx$
-
 
     $$
     \int_0^1 \sqrt{x} e^x dx \approx A_0 e^{x_0} + A_1 e^{x_1} = 0.3891 \times e^{0.8212} + 0.2776 \times e^{0.2899} \approx 1.2555

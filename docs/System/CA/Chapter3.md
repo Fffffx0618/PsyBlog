@@ -79,6 +79,7 @@ $$
     - 假设此时有一条整数加法指令和一条浮点除法指令同时进入 EX 阶段
     - 整数加法去最上面的 Integer unit，1 个周期就做完走了
     - 浮点除法去最下面的 Divider，它在那里慢慢算，可能还要待很久
+
 3. **汇聚写回**：指令执行完后会汇聚到一起，进入 MEM 和 WB 阶段，将结果写回寄存器
 
 !!! info "EX is not pipelined"
@@ -208,9 +209,11 @@ Longer latency of operations: more frequent stalls for ==read after write (RAW) 
 1. Check for **structural hazards** 
     - **硬件资源冲突**：wait until the required functional unit is not busy (*only for divides*);
     - **写回端口冲突**：make sure the register write port is available when it will be needed
+
 2. Check for **RAW data hazards** 
     - wait until source registers are available when needed --- when they are not pending destinations of issued instructions   
     - 在ID阶段，处理器会检查当前指令需要的源寄存器。它会通过查表（通常叫保留站或状态表）查看这些寄存器是否被之前的指令“预定”，但还没写完
+
 3. Check for **WAW data hazards** 
     - determine if any instruction in A1-A4, D, M1-M7 has the <u>same register</u> destination as this instruction; 
     - if so, stall the issue of the instr in ID（**This is a simplified version;**）
@@ -246,10 +249,13 @@ fsub.d f12,f12,f14
 
     1. Ignore the problem
         - Absolutely wrong
+
     2. <u>Buffer the results of an operation until all the operations issued earlier complete</u>
         - **重排序缓冲区**（Reorder Buffer, ROB）技术：指令可以乱序执行，计算结果先暂存在缓冲区里。当该指令前面的所有指令都顺利执行完毕后，这条指令的结果才会被正式提交；如果前面的指令出错了，缓冲区里的后续结果直接丢弃。
+
     3. Track what operations were in the pipeline and their PCs for trap-handling
         - 硬件记录下哪些指令乱序，以及它们对应的地址（PC）。当异常发生时，硬件需要非常复杂的逻辑去判断需要进行哪些操作。
+
     4. Issue an instruction only if it is certain that all previous instructions will complete without exception
         - 把乱序执行退化成了**顺序执行**（In-Order Execution）
 
@@ -273,16 +279,19 @@ Superpipelining：采用 8 级流水线
         - Initiation of I-Cache Access：向指令缓存发送请求，开始读取指令
     - **IS (Instruction Fetch - 后半部分)**：完成取指
         - Completion of I-Cache Access：等待缓存返回数据，正式拿到指令
+
 2. **Decode & Register Fetch**
     - **RF (Register Fetch)**：准备工作
         - Instruction Decode：翻译指令，看懂要做什么
         - Register Fetch：从寄存器堆中读取源操作数
         - Hazard Checking：检测冒险，决定是否需要暂停流水线
         - I-Cache Hit Detection：检查 IF/IS 阶段取指令时，缓存是否命中（没命中就去内存拿）
+
 3. **Execution**
     - ALU Operation：进行加减乘除或逻辑运算。
     - Effective Address Calculation：如果是 Load/Store 指令，计算内存地址
     - Branch Target & Condition：计算跳转地址，并判断跳转条件是否满足（决定是否跳转）
+
 4. **Data Access**
    这是 R4000 最独特的地方，为了处理数据缓存（D-Cache）的延迟，将原本 5 级流水线中的 MEM 阶段拆分成了 **DF, DS, TC** 三个阶段
     - **DF (Data Fetch - 前半部分)**：启动访问
@@ -292,6 +301,7 @@ Superpipelining：采用 8 级流水线
     - **TC (Tag Check)**：确认数据有效性
         - Completion of D-Cache Access：完成数据缓存的物理读取。
         - Determine whether D-Cache hit：检查标签（Tag），确认刚才访问的数据在缓存中是否存在（命中）
+
 5. **Write Back**
     - For Loads：将从内存读到的数据写入寄存器
     - For Reg-Reg Ops：将 ALU 计算的结果写入寄存器
@@ -561,9 +571,11 @@ Loop: fld    f0, 0(x1)    # highest-address element of x[i]
 1. **Unrolled Trace**
     - 对于**循环体**构成的 Trace，编译器会做**循环展开**
     - 通过展开，编译器可以在更大的范围内移动指令，从而填平流水线中的 bubble
+
 2. **Trace Exit**, where control flow jumps off the frequent path
     - 这是预测失败的地方
     - 此时编译器需要生成修复代码（Fix-up code）来处理这个意外情况
+
 3. **Trace Entrance**, where control flow returns to the trace
     - 这是重新加入优化的地方
     - 如果之前的循环预测失败（走向 Trace exit），或者循环刚开始，程序需要跳回到这条优化过的主路径上继续执行
@@ -593,8 +605,10 @@ Loop: fld    f0, 0(x1)    # highest-address element of x[i]
     - 左侧：优化前的原始代码
         - 这是一个基本块，指令按顺序执行：A → B → C → D → E
     - 右侧：优化后的复杂局面与 Fixup Code
+
         - **针对侧向跳出的修补**：<u>A' -> B' -> C'</u>
           Y 后续代码可能依赖 A、B、C 的结果，因此先执行这些指令再跳出
+
         - **针对侧向进入的修补**：<u>B'' -> D'' -> E'' -> C</u>
           B 后续代码可能依赖 D，为保证逻辑正确，需要补上在 B 之后执行的指令
 
@@ -633,8 +647,10 @@ Loop: fld    f0, 0(x1)    # highest-address element of x[i]
 2. **Predicted-untaken**: simply treat every branch as untaken;
     - 如果不跳转，则没有 penalty
     - 假设要跳转，需要把刚才取进来的那条指令变成“空指令”并重新取指
+
 3. **Predicted-taken**: simply treat every branch as taken;
     - 硬性要求：CPU 必须在知道“是否跳转”之前，先知道“跳去哪里”
+
 4. **Delayed branch**: delay the branch execution after the next instruction;
     - 使用<u>Branch delay slot（分支延迟槽）</u>
     - 该槽内的指令**无论分支是否跳转，都会被执行**
@@ -782,8 +798,10 @@ Also called **Hybrid Predictor**，使用多种预测器，并采取表现最好
 1. 当一条分支指令进来时，全局预测器和局部预测器同时给出各自的预测结果
     - Branch history（全局历史）对应上文的 correlating predictor
     - Branch address 定位该指令的局部历史，对应 local predictor
+
 2. 选择决策：**选择器内部维护着一张表（通常为一组 2-bit 计数器）**
    它会根据 PC 值查找：对于这一条特定的指令，过去是全局预测器更准，还是局部预测器更准
+
 3. 多路选择 (Mux)：选择器控制 mux 选择最终的预测结果
 
 ### 3.9.5 Tagged Hybrid Predictors（TAGE）
@@ -795,12 +813,15 @@ TAGE = **多个带标签的全局历史表 + 几何级数的 history 长度 + �
 1. **Multiple History Lengths**
    TAGE predictor 采用了一系列并行的全局预测表，每张表带各自的 Tag
     - **几何级数增长**：这些表使用的分支历史长度（History Length）构成一个**几何级数**（例如：2, 4, 8, 16, 32... 个比特）
+
 2. **Tagged Entries**
    普通的预测表（如 BHT）通过哈希索引找到 2-bit 计数器，这容易产生**冲突（Aliasing）**，即两个不相关的分支映射到了同一个项。
     - **哈希索引**：对每个表使用 PC 和全局历史共同哈希计算得出索引
     - 检查表中对应项的 tag 是否匹配
+
 3. **Choose the longest history**
    当 CPU 需要进行分支预测时，它会查询所有的表：
+
     - **多表匹配**：可能会有多个表（历史长短不一）同时产生了标签匹配
     - **最长优先**：系统会选择**匹配标签且历史最长**的那个预测器作为最终结果 
 
@@ -830,12 +851,15 @@ TAGE = **多个带标签的全局历史表 + 几何级数的 history 长度 + �
 
     1. Issue from IF: in order
         - 指令从取指阶段出来时，严格按照程序原本写的顺序进入流水线
+
     2. Read operands to EX: out of order
         - 当指令进入执行阶段（EX）准备读取操作数时，如果满足两个条件，就可以“插队”先执行：
+
         1. **Sufficient resources**：所需的硬件资源（如加法器、乘法器）是空闲的
         2. **No data dependences**：所需的数据已经准备好了，不依赖前面还没算完的结果
     3. Scheduling policy: 遇到停顿就跳过
         - 当遇到一条指令卡住了（stalling，通常是因为缺数据或资源冲突），调度器会去检查后面的指令。如果后面的指令不依赖这条卡住的指令，也不依赖其他正在运行但还没完的指令，那就把后面的指令提上来先执行。
+
     4. How to schedule: use a centralized Hazard Detection and Resolution Unit
 
 ### 3.10.1 Scoreboarding
@@ -850,10 +874,13 @@ TAGE = **多个带标签的全局历史表 + 几何级数的 history 长度 + �
 
     1. **Instruction status（指令状态表）**
         - 记录每一条正在流水线中执行的指令当前处于哪个阶段
+
     2. **Functional unit status（功能单元状态表）**
         - 记录所有的硬件资源（如浮点加法器、浮点乘法器、整数单元）是忙还是闲。
           如果忙，是被哪条指令占用的？操作数准备好了吗？
+
         - **作用**：防止资源冲突
+
     3. **Register result status（寄存器结果状态表）**
         - 记录每一个寄存器将来会被哪条指令写入结果。
         - **作用**：解决数据冒险（Data Hazard）
@@ -893,6 +920,7 @@ TAGE = **多个带标签的全局历史表 + 几何级数的 history 长度 + �
     5. **Qj, Qk**（生产源数据的单元）：这是最关键的两个字段，用来解决数据依赖
         - 如果为空（Null），说明数据已经准备好了（可能在寄存器堆里）
         - 如果存的是“加法器 1”，说明要等“加法器 1”算完，才能拿到数据
+
     6. **Rj, Rk**（就绪标志）：操作数是否就绪
 
 #### Register result status
@@ -913,6 +941,7 @@ Tomasula 相较于 Scoreboard 的优势：
 1. **分布式硬件逻辑**：
     - Scoreboard 采用集中的硬件单元记录指令状态，结构过于复杂；
     - Tomasula 把冒险检测逻辑分布在 load/store buffer 和 reservation station 中，硬件更容易拓展
+
 2. 消除**假相关**（Register Renaming）：
     - 通过寄存器重命名消除 WAW 和 WAR 冒险导致的停顿
 
@@ -968,9 +997,11 @@ Scoreboard 使用显式（explicit）的寄存器重命名，即真正为其分�
     3. **读操作数**：
         - 源操作数已经算好 $\rightarrow$ 直接把值（$V_j$ / $V_k$）从寄存器拷进保留站
         - 源操作数还没算完 $\rightarrow$ 记录"谁在生产这个数"（$Q_j$ / $Q_k$）
+
     4. **记录目标**：
         - 把**目标寄存器**在寄存器状态表中指向"这条指令的保留站编号"
     这一步实现了*寄存器重命名*，消除了寄存器内的 **WAR 和 WAW 冒险**
+
 2. **Execute**：
     1. 保留站**持续监听 CDB**：检查 $Q_j$ / $Q_k$ 标签是否匹配到广播的结果
     2. **操作数就绪**：把 $Q$ 清零、把值填入 $V$，准备执行
@@ -979,8 +1010,10 @@ Scoreboard 使用显式（explicit）的寄存器重命名，即真正为其分�
         - **Load/Store 的两步执行**：
             1. 基寄存器可用时，计算有效地址（基寄存器 + 偏移）
             2. 将有效地址放到 Load/Store Buffer 等待内存单元
-            - Load → 内存单元空闲就立刻执行；Store $\rightarrow$ 等到数据和内存单元都到位了再执行
+                - Load → 内存单元空闲就立刻执行；Store $\rightarrow$ 等到数据和内存单元都到位了再执行
+
     这一步解决了**RAW 冒险**：数据没到就等，到了立刻执行
+
 3. **Write Result**：
     1. 功能单元把计算结果放到 **CDB（公共数据总线）** 上
     2. CDB 是**广播机制**：一次广播，所有监听者同时看到
@@ -988,6 +1021,7 @@ Scoreboard 使用显式（explicit）的寄存器重命名，即真正为其分�
         - 寄存器堆 $\rightarrow$ 把结果写回对应寄存器
         - 所有保留站 $\rightarrow$ 如果自己的 $Q_j$ / $Q_k$ 匹配了广播的标签 $\rightarrow$ 立即把值填进去
         - Store Buffer $\rightarrow$ 接收要存的数据
+
     4. 对于 Store 操作：等值和地址都到位后，才真正写入内存
 
 !!! info "Reservation Station Status"
@@ -1015,7 +1049,8 @@ Scoreboard 使用显式（explicit）的寄存器重命名，即真正为其分�
 
 - **out-of-order execution & in-order commit**
 - **指令提交（Instruction Commit）**
-  只有当 CPU 确认之前的猜测全部正确（比如分支预测正确，且前面没有发生除零错误等异常），指令变成“非推测性”时，才能修改寄存器或内存。这个过程就叫==“提交(commit)”==。
+  只有当 CPU 确认之前的猜测全部正确（比如分支预测正确，且前面没有发生除零错误等异常），指令变成“非推测性”时，才能修改寄存器或内存。这个过程就叫<mark>“提交(commit)”</mark>。
+
 - **重排序缓冲区（ReOrder Buffer, ROB)**
     1. **暂存结果**：指令算出结果后，它不能直接写回寄存器，而是先把结果存在 ROB
     2. **维护顺序**：ROB 记录了所有正在执行中的指令的原始顺序
@@ -1045,6 +1080,7 @@ Scoreboard 使用显式（explicit）的寄存器重命名，即真正为其分�
     2. 当某个操作的所有操作数都可用时，执行该操作
 3. **写入结果（Write Result）**：
     - 当结果可用时，将**结果以及 ROB 标签**写入 CDB，CDB 会广播到 ROB 以及保留站内
+
 4. **提交(commit)**：有以下三种情况
     1. **正常提交**（当指令到达 ROB 头，且对应值在缓冲区）：更新寄存器，并移除 ROB 内的指令
     2. **提交存储指令**：和前一种情况类似，只是更新的东西变成了内存

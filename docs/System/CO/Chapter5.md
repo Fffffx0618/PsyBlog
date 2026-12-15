@@ -107,9 +107,9 @@ $$
 
 - tag 位宽由总的地址位宽减掉其他位决定
 
-$$
-\text{tag bits}= \text{address bits}-(\text{index bits}+\text{block offset bits}+\text{byte offset bits})
-$$
+    $$
+    \text{tag bits}= \text{address bits}-(\text{index bits}+\text{block offset bits}+\text{byte offset bits})
+    $$
 
     - Index 位宽由 cache size / num of blocks  决定
         - 如果缓存共有 $2^n$ 行 (对应 $2^n$ 个 block) $\rightarrow$ Index 需要 $n$ 位

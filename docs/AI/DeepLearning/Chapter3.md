@@ -347,9 +347,9 @@ $\tilde{x}$ 代表归一化的特征，$\tilde{x}$ 通过 $W^1$ 得到 $\boldsym
 
 - 在做批量归一化的时候，往往还会做如下操作
 
-$$
-\hat{z}^i = \gamma \odot \tilde{z}^i + \beta
-$$
+    $$
+    \hat{z}^i = \gamma \odot \tilde{z}^i + \beta
+    $$
 
     其中，$\odot$ 代表逐元素的相乘；$\beta,\gamma$ 为网络的参数，需要另外学习
 
@@ -358,9 +358,9 @@ $$
 - 测试时不能依赖当前 batch 的统计量
 - 利用训练中每一个 batch 的 $\mu,\sigma$，更新**移动平均值**（moving average）
 
-$$
-\bar{\mu} \leftarrow p \bar{\mu}+(1-p)\mu^t
-$$
+    $$
+    \bar{\mu} \leftarrow p \bar{\mu}+(1-p)\mu^t
+    $$
 
     其中 $\bar{\mu}$ 是当前累积的移动平均均值，$\mu^t$ 是第 $t$ 个 batch 的均值
 

@@ -249,11 +249,11 @@ strlen(a)=8;
 
 2. 以下代码段的输出为
 
-```c
+    ```c
     char a[] = "abc";
     char b[] = {'a', 'b', 'c'};
-    rintf("%d#%d#", sizeof(a), sizeof(b));
-    ``
+    printf("%d#%d#", sizeof(a), sizeof(b));
+    ```
 
     "abc" 可以当作 {'a', 'b', 'c', '\0'}，所以 `sizeof(a) = 4，sizeof(b) = 3`
 
@@ -264,7 +264,7 @@ strlen(a)=8;
     char b[] = "hello";
     a[0] = 'H';
     b[0] = 'H';
-```
+    ```
 
     - 这里我们要区分的是 a 和 b
 

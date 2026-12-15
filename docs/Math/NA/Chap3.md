@@ -57,29 +57,29 @@ $$
 
     如果 $\varphi(x)$ 足够平滑，且 $\varphi(x_0) = \varphi(x_1) = 0$，那么 $\exists \xi \in (x_0, x_1)$，使得 $\varphi'(\xi) = 0$。
 
-      一般来说，如果 $\varphi(x_0) = \varphi(x_1) = \varphi(x_2) = 0$，那么 $\exists \xi_0 \in (x_0, x_1), \xi_1 \in (x_1, x_2)$，使得 $\varphi'(\xi_0) = \varphi'(\xi_1) = 0$，那么 $\exists \xi \in (\xi_0, \xi_1)$，使得 $\varphi''(\xi) = 0$
+    一般来说，如果 $\varphi(x_0) = \varphi(x_1) = \varphi(x_2) = 0$，那么 $\exists \xi_0 \in (x_0, x_1), \xi_1 \in (x_1, x_2)$，使得 $\varphi'(\xi_0) = \varphi'(\xi_1) = 0$，那么 $\exists \xi \in (\xi_0, \xi_1)$，使得 $\varphi''(\xi) = 0$
 
-      同理，$\varphi(x_0) = \dots = \varphi(x_n) = 0 \Rightarrow \exists \xi \in (a, b)$，使得 $\xi^{(n)}(\xi) = 0$
+    同理，$\varphi(x_0) = \dots = \varphi(x_n) = 0 \Rightarrow \exists \xi \in (a, b)$，使得 $\varphi^{(n)}(\xi) = 0$
 
 $R_n(x)$ 至少有 $n + 1$ 个根 $\Rightarrow R_n(x) = K(x) \prod\limits_{i=0}^n (x - x_i)$
-接下来计算 $K (x$):
+接下来计算 $K(x)$:
 
 1. 对任意一个 $x \ne x_i\ (i = 0, \dots, n)$，引入修正函数为 $g(t)$, $t \in [a, b]$：
 
-$$
-g(t) = R_n(t) - K(x) \prod\limits_{i=0}^n (t - x_i)
-$$
+    $$
+    g(t) = R_n(t) - K(x) \prod\limits_{i=0}^n (t - x_i)
+    $$
 
 2. $g(x)$ 有 $n + 2$ 个不同的根 $x_0, \dots, x_n, x\ \Rightarrow g^{(n+1)}(\xi_x) = 0, \xi_x \in (a, b)$
 
-$$
-\begin{align}
-& f^{(n+1)}(\xi_x) - \cancel{P_n^{(n+1)}(\xi_x)} - K(x)(n+1)! = R_n^{(n+1)}(\xi_x) - K(x)(n+1)! \notag \\
-& \Rightarrow K(x) = \dfrac{f^{(n+1)}(\xi_x)}{(n+1)!} \notag
-\end{align}
-$$
+    $$
+    \begin{align}
+    & f^{(n+1)}(\xi_x) - \cancel{P_n^{(n+1)}(\xi_x)} - K(x)(n+1)! = R_n^{(n+1)}(\xi_x) - K(x)(n+1)! \notag \\
+    & \Rightarrow K(x) = \dfrac{f^{(n+1)}(\xi_x)}{(n+1)!} \notag
+    \end{align}
+    $$
 
-因此 $R(x) = \dfrac{f^{(n+1)}(\xi_x)}{(n+1)!} \prod\limits_{i=0}^n (x - x_i)$
+    因此 $R(x) = \dfrac{f^{(n+1)}(\xi_x)}{(n+1)!} \prod\limits_{i=0}^n (x - x_i)$
 
 !!! note "注"
 
@@ -94,12 +94,11 @@ $$
 
 !!! note "定义"
 
-     $f$ 是关于 $x_0, x_1, \dots, x_n$ 的函数，并假设 $m_1, \dots, m_k$ 是 $k$ 个不同的整数且满足 $\forall i, 0 \le m_i \le n$。拉格朗日多项式在 $k$ 个点 $x_{m_1}, \dots, x_{m_k}$ 上与 $f(x)$ 具有相同值时，记作 $P_{m_1, \dots, m_k}(x)$
+    $f$ 是关于 $x_0, x_1, \dots, x_n$ 的函数，并假设 $m_1, \dots, m_k$ 是 $k$ 个不同的整数且满足 $\forall i, 0 \le m_i \le n$。拉格朗日多项式在 $k$ 个点 $x_{m_1}, \dots, x_{m_k}$ 上与 $f(x)$ 具有相同值时，记作 $P_{m_1, \dots, m_k}(x)$
 
 !!! note "定理"
 
     令 $f$ 是关于 $x_0, x_1, \dots, x_k$ 的函数，并令 $x_i, x_j$ 为其中两个不相等的数，那么：
-
 
     $$
     P(x) = \dfrac{(x - x_j)P_{0, 1, \dots, j-1, j+1, \dots, k}(x) - (x - x_i)P_{0, 1, \dots, i-1, i+1, \dots, k}(x)}{x_i - x_j}
@@ -155,7 +154,13 @@ $$
         - 分别作为 $Q$ 的第1列 $Q_{0, 0}, Q_{1, 0}, \dots, Q_{n, 0}$ 上的值
     - 输出：表 $Q$，其中 $P(x) = Q_{n, n}$
 
-        ``c         Step 1  for i = 1, 2, ..., n:                     for j = 1, 2, ..., i:                       set Q[i][j] = ((x - x[i-j]) * Q[i][j-1] - (x - x[i]) * Q[i-1][j-1]) / (x[i] - x[i-j]);         Step 2  Output(Q);                 STOP;         ``
+    ```c
+    Step 1  for i = 1, 2, ..., n:
+                for j = 1, 2, ..., i:
+                    set Q[i][j] = ((x - x[i-j]) * Q[i][j-1] - (x - x[i]) * Q[i-1][j-1]) / (x[i] - x[i-j]);
+    Step 2  Output(Q);
+            STOP;
+    ```
 
 ---
 
@@ -217,13 +222,18 @@ $$
     - 输入：数 $x_0, x_1, \dots, x_n$；值 $f(x_0), f(x_1), \dots, f(x_n)$，分别记作 $F_{0, 0}, F_{1, 0}, \dots, F_{n,0}$。
     - 输出：数 $F_{0, 0}, F_{1, 1}, F_{n, n}$，其中 $P(x) = \sum\limits_{i=0}^n F_{i, i} \prod_{j=0}^{i-1} (x - x_j)$
 
-        ``c         Step 1  for i = 1, 2, ..., n:                   for j = 1, 2, ..., i:                       set F[i][j] = (F[i][j-1] - F[i-1][j-1]) / (x[i] - x[i-j]);          Step 2  Output(F[0][0], F[1][1], ..., F[n][n]);  // F[i][i] is f[x[0], x[1], ..., x[i]]                 STOP;         ``
+    ```c
+    Step 1  for i = 1, 2, ..., n:
+                for j = 1, 2, ..., i:
+                    set F[i][j] = (F[i][j-1] - F[i-1][j-1]) / (x[i] - x[i-j]);
+    Step 2  Output(F[0][0], F[1][1], ..., F[n][n]);  // F[i][i] is f[x[0], x[1], ..., x[i]]
+            STOP;
+    ```
 
 !!! note "注"
 
     - 因为第 n 个插值多项式是唯一的，所以 $N_n(x) \equiv P_n(x)$
     - 它们必须有相同的截断误差，即：
-
 
         $$
         \begin{align}
@@ -233,7 +243,6 @@ $$
         $$
 
     - 牛顿插值法的求解过程和 Neville 法类似：
-
 
         $$
         \begin{matrix}
@@ -257,7 +266,7 @@ $$
     \begin{align}\Delta f_i &= f_{i+1} - f_i\\  \Delta^2f_i&=\Delta f_{i+1}-\Delta f_i \\ &\dots \\ \Delta^k f_i  &= \Delta^{k-1} f_{i+1} - \Delta^{k-1} f_i\end{align}
     $$
 
-    **后向差分**(backward difference):
+- **后向差分**(backward difference):
 
     $$
     \begin{align}\nabla f_i &= f_{i} - f_{i-1}\\  \nabla^2f_i&=\nabla f_{i}-\nabla f_{i-1} \\ &\dots \\ \nabla^k f_i  &= \nabla^{k-1} f_{i} - \nabla^{k-1} f_{i-1}\end{align}
@@ -279,8 +288,8 @@ $$
 
 - 如果 $f(x)$ 是一个 $m$ 阶多项式，那么 $\Delta^k f(x)\ (0 \le k \le m)$ 是一个 $m - k$ 阶多项式且 $\Delta^k f(x) = 0\ (k > m)$
 - 差值还能从以下函数中得到：
-  - $\Delta^n f_k = \sum\limits_{j=0}^n (-1)^j \left( \begin{array}{cccc}n \\ j\end{array}\right) f_{n+k-j}$
-  - $\nabla^n f_k = \sum\limits_{j=0}^n (-1)^{n-j} \left( \begin{array}{cccc}n \\ j\end{array}\right) f_{k+j-n}$
+    - $\Delta^n f_k = \sum\limits_{j=0}^n (-1)^j \left( \begin{array}{cccc}n \\ j\end{array}\right) f_{n+k-j}$
+    - $\nabla^n f_k = \sum\limits_{j=0}^n (-1)^{n-j} \left( \begin{array}{cccc}n \\ j\end{array}\right) f_{k+j-n}$
 - 反之亦然：$f_{n+k} = \sum\limits_{j=0}^n \left( \begin{array}{cccc}n \\ j\end{array}\right) \Delta^j f_k$
 - $f[x_0, \dots, x_k] = \dfrac{\Delta^k f_0}{k! h^k}, f[x_n, x_{n-1}, \dots, x_{n-k}] = \dfrac{\nabla^k f_n}{k!h^k}$。从 $R_n$ 可以得到：$f^{(k)}(\xi) = \dfrac{\Delta^k f_0}{h^k}$
 
@@ -289,14 +298,14 @@ $$
 - 令 $x_t = x_0 + th$，那么容易得出 $f[x_0, \dots, x_k] = \dfrac{\Delta^k f_0}{k! h^k}$，
 - 因此可以计算 $P_n$：
 
-$$
-\begin{align}
-P_n(x_t)  &= P_n(x_0 + th) \\&=f[x_0]+f[x_0,x_1]th+\dots f[x_0,x_1,\dots,x_n]t(t-1)\dots(t-n+1)h^n\\
-&=\sum\limits_{k=0}^n\left( \begin{array}{cccc}t \\ k\end{array}\right)k!h^kf[x_0,x_1,\dots,x_k]
-\\&= \sum\limits_{k=0}^n \left( \begin{array}{cccc}t \\ k\end{array}\right) \Delta^k f(x_0), \notag  \notag \\
-R_n(x_t) & = \dfrac{f^{(n+1)} (\xi)}{(n+1)!} t(t-1) \dots (t-n)h^{n+1}, \xi \in (x_0, x_n) \notag
-\end{align}
-$$
+    $$
+    \begin{align}
+    P_n(x_t)  &= P_n(x_0 + th) \\&=f[x_0]+f[x_0,x_1]th+\dots f[x_0,x_1,\dots,x_n]t(t-1)\dots(t-n+1)h^n\\
+    &=\sum\limits_{k=0}^n\left( \begin{array}{cccc}t \\ k\end{array}\right)k!h^kf[x_0,x_1,\dots,x_k]
+    \\&= \sum\limits_{k=0}^n \left( \begin{array}{cccc}t \\ k\end{array}\right) \Delta^k f(x_0), \notag  \notag \\
+    R_n(x_t) & = \dfrac{f^{(n+1)} (\xi)}{(n+1)!} t(t-1) \dots (t-n)h^{n+1}, \xi \in (x_0, x_n) \notag
+    \end{align}
+    $$
 
 **牛顿后向差公式**(Newton backward-difference formula)：
 
@@ -321,7 +330,6 @@ $$
 
     令 $x_0, x_1, \dots, x_n$ 为在 $[a, b]$ 上的 $n+1$ 个不同的数，$m_0,m_1,\dots,m_n$ 是 $n+1$ 个非负整数，假设 $f \in C^m[a, b]$，其中 $m = \max\limits_{0 \le i \le n}m_i$，那么逼近 $f$ 的**密切多项式**(osculating polynomial) $P_n(x)$ 为满足以下条件的阶数最小的多项式 ：
 
-
     $$
     \dfrac{d^k }{dx^k} P_n(x_i)= \dfrac{d^k }{dx^k}f(x_i),\ \text{for each } i = 0, \dots, n \text{ and } k = 0, \dots, m
     $$
@@ -334,7 +342,6 @@ $$
 
     - 给定 $N$ 个条件（即有 $N$ 个方程），$N - 1$ 阶多项式就能确定下来
     - 与 $f$ 以及所有在**一个点** $x_0$ 上的 $\le m_0$ 阶的导数吻合的密切多项式是**泰勒多项式**：
-
 
         $$
         P(x) = f(x_0) + f'(x_0)(x - x_0) + \dots + \dfrac{f^{(m_0)}(x_0)}{m_0!}(x - x_0)^{m_0}
@@ -366,7 +373,6 @@ $$
 
     - 首先，其次数为3次，猜想其形式为
 
-
         $$
         P(x)=\sum\limits_{i=0}^2f(x_i)h_i(x)+f'(x_1)\hat{h}_1(x)
         $$
@@ -377,38 +383,33 @@ $$
 
     - 首先，可以用拉格朗日同样的方法构造出三次多项式 $h_i(x)$，使得 $h_i(x_j)=\delta_i(x_j)$，$h'_i(x_1)=0$，$i=0,1,2$。
 
-      对于 $h_0(x)$，有根 $x_1,x_2$，且因为 $h'_0(x_1)=0$ 所以 $x_1$ 是 $h_0(x)$ 的二重根，所以其形式为
+        对于 $h_0(x)$，有根 $x_1,x_2$，且因为 $h'_0(x_1)=0$ 所以 $x_1$ 是 $h_0(x)$ 的二重根，所以其形式为
 
+        $$
+        h_0(x)=C_0(x-x_1)^2(x-x_2)
+        $$
 
-    $$
-    h_0(x)=C_0(x-x_1)^2(x-x_2)
-    $$
+        又因为 $h'_0(x_0)=1$，所以
 
-      又因为 $h'_0(x_0)=1$，所以
-
-
-    $$
-    h_0(x)=\frac{(x-x_1)^2(x-x_2)}{(x_0-x_1)^2(x_0-x_2)}
-    $$
+        $$
+        h_0(x)=\frac{(x-x_1)^2(x-x_2)}{(x_0-x_1)^2(x_0-x_2)}
+        $$
 
     - 类似地，可以得到
-
 
         $$
         h_2(x)=\frac{(x-x_0)(x-x_1)^2}{(x_2-x_0)(x_2-x_1)^2}
         $$
 
-    对于$h_1(x)$，有根$x_0,x_2$，都是单根。所以其形式为
+    - 对于$h_1(x)$，有根$x_0,x_2$，都是单根。所以其形式为
 
+        $$
+        h_1(x)=(Ax+B)(x-x_0)(x-x_2)
+        $$
 
-    $$
-    h_1(x)=(Ax+B)(x-x_0)(x-x_2)
-    $$
-
-    通过计算 $h_1(x_1)=1$，$h'_1(x_1)=0$，可以得到 $A$ 和 $B$ 的值。此处略。
+        通过计算 $h_1(x_1)=1$，$h'_1(x_1)=0$，可以得到 $A$ 和 $B$ 的值。此处略。
 
     - 然后构造 $\hat{h}_1(x)$，使得 $\hat{h}_1(x_i)=0$，$\hat{h}'_1(x_1)=1$。对于 $\hat{h}_1(x)$，有根 $x_0,x_1,x_2$，所以
-
 
         $$
         \hat{h}_1(x)=C(x-x_0)(x-x_1)(x-x_2)
@@ -424,8 +425,7 @@ $$
 
     考虑关于函数 $f(x) = \dfrac{1}{1 + x^2}$ 在点 $x_i = -5 + \dfrac{10}{n}i \in [-5, 5] \ (i = 0, \dots, n)$ 的拉格朗日多项式 $P_n(x)$
 
-    
-
+    <div style="text-align: center"><img src="images/image-13.png" alt="龙格现象" width="60%"></div>
 
     无法用多项式（这些彩色曲线）准确地近似函数（黑色曲线）。增加多项式的阶数不一定能保证更好的近似结果，因为高阶多项式更容易发生**振荡**(oscillation)，反而会加大误差（即**龙格现象(Runge's phenomenon)**）。
 
@@ -434,20 +434,22 @@ $$
     **按段线性插值**(piecewise linear interpolation)
     思路：在每个子区间 $[x_i, x_{i+1}]$ 上，通过线性多项式近似表示 $f(x)$，即：
 
-
     $$
     f(x) \approx P_1(x) = \dfrac{x - x_{i+1}}{x_i - x_{i+1}}y_i + \dfrac{x - x_i}{x_{i+1} - x_i} y_{i+1} \text{ for } x \in [x_i, x_{i+1}]
     $$
 
-
     令 $h = \max |x_{i+1} - x_i|$，那么 $P_1^h(x) \xrightarrow{\text{uniform}} f(x), h \rightarrow 0$
 
-    !!! bug "缺点：不够平滑"
+    !!! bug "缺点"
+
+        不够平滑
 
     **埃尔米特按段多项式**(Hermite Piecewise Polynomials)
     思路：给定 $x_0, \dots, x_n;\ y_0, \dots, y_n;\ y_0', \dots, y_n'$，在区间 $[x_i, x_{i+1}]$ 的两个端点上构造一个关于 $y, y'$ 的3阶埃尔米特多项式
 
-    !!! bug "缺点：计算导数不太容易"
+    !!! bug "缺点"
+
+        计算导数不太容易
 
 这里采用==三次样条插值(cubic spline interpolation)==
 
@@ -455,8 +457,7 @@ $$
 
     给定一个定义在 $[a, b]$ 上的函数 $f$，以及一组节点 $a = x_0 < x_1 \dots < x_n = b$，关于 $f$ 的**三次样条插值器**(cubic spline interpolant) $S$ 是一个满足下面条件的函数：
 
-    
-
+    <div style="text-align: center"><img src="images/image-14.png" alt="三次样条插值" width="90%"></div>
 
     $S(x)$ 是一个分段函数，满足以下条件：
 
@@ -477,11 +478,11 @@ $$
 令 $h_j = x_j - x_{j-1}$ 且在 $x \in [x_{j-1}, x_j]$ 上, $S(x) = S_j(x),S'(x)=S_j '(x),S''(x)=S_j ''(x)$
 
 - 由于 $S(x)$ 是一个三次多项式，那么 $S_j''(x)$ 是一个一阶多项式，并能由 $f$ 上的2个节点值确定
-  假设 $S_j''(x_{j-1}) = M_{j-1}, S_j''(x_j) = M_j$，那么 $\forall x \in [x_{j-1}, x_j]$，有
+    假设 $S_j''(x_{j-1}) = M_{j-1}, S_j''(x_j) = M_j$，那么 $\forall x \in [x_{j-1}, x_j]$，有
 
-$$
-S_j''(x) = M_{j-1} \dfrac{x_j - x}{h_j} + M_j \dfrac{x - x_{j-1}}{h_j}
-$$
+    $$
+    S_j''(x) = M_{j-1} \dfrac{x_j - x}{h_j} + M_j \dfrac{x - x_{j-1}}{h_j}
+    $$
 
 对 $S_j''$ 做两次积分，可以得到：
 
@@ -505,26 +506,28 @@ $$
 \mu_j M_{j-1} + 2M_j + \lambda_j M_{j+1} = g_j\ (1 \le j \le n - 1)
 $$
 
- 下图就是这个递推式的矩阵表示（一个三对角矩阵）
+下图就是这个递推式的矩阵表示（一个三对角矩阵）
 
 <div style="text-align: center">
-    <img src="images/image-15.png" width=60%/>
+    <img src="images/image-15.png" width="60%">
 </div>
 
 也就是说，我们有 $n+1$ 个未知数，但只有 $n-1$ 个方程，所以还需要 2 个额外的边界条件。
 
 - **固定边界**(clamped boundary)：$S'(a) = y_0', S'(b) = y_n'$
 
-  - $[a, x_1]$: $S_1'(x) = -M_0 \dfrac{(x_1 - x)^2}{2h_1} + M_1 \dfrac{(x - a)^2}{2h_1} + f[x_0, x_1] - \dfrac{M_1 - M_0}{6}h_1$
-  - 在 $[x_{n-1}, b]$ 上 $S_n'$ 也是类似的：$\begin{cases}2M_0 + M_1 = \dfrac{6}{h_1} (f[x_0, x_1] - y_0') = g_0 \\ M_{n-1} + 2M_n = \dfrac{6}{h_n} (y_n' - f[x_{n-1}, x_n]) = g_n\end{cases}$
+    - $[a, x_1]$: $S_1'(x) = -M_0 \dfrac{(x_1 - x)^2}{2h_1} + M_1 \dfrac{(x - a)^2}{2h_1} + f[x_0, x_1] - \dfrac{M_1 - M_0}{6}h_1$
+    - 在 $[x_{n-1}, b]$ 上 $S_n'$ 也是类似的：$\begin{cases}2M_0 + M_1 = \dfrac{6}{h_1} (f[x_0, x_1] - y_0') = g_0 \\ M_{n-1} + 2M_n = \dfrac{6}{h_n} (y_n' - f[x_{n-1}, x_n]) = g_n\end{cases}$
+
 - **自由边界**(free boundary)：$S''(a) = y_0'' = M_0, S''(b) = y_n'' = M_n$，且 $M_0 = M_n = 0$ 时
 
-  - 那么 $\lambda_0 = 0, g_0 = 2y_0'';\ \mu_n = 0, g_n = 2y_n''$
-  - 此时的样条称为**自然样条**(natural spline)
+    - 那么 $\lambda_0 = 0, g_0 = 2y_0'';\ \mu_n = 0, g_n = 2y_n''$
+    - 此时的样条称为**自然样条**(natural spline)
+
 - **周期边界**(periodic boundary)：如果 $f$ 是周期函数，即 $y_n = y_0$ 且 $S'(a^+) = S'(b^-) \Rightarrow M_0 = M_n$
 
-  <div style="text-align: center">
-        <img src="images/image-16.png" width=50%/>
+    <div style="text-align: center">
+        <img src="images/image-16.png" width="50%">
     </div>
 
 !!! note "注"

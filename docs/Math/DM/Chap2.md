@@ -120,7 +120,7 @@ The principle of Inclusion - exclusion **容斥原理**：$|A \cup B| = |A| + |B
 | $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$        | Distributive laws   |
 | $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$       |                     |
 | $\overline{A \cup B} = \overline{A} \cap \overline{B}$ | De Morgan’s laws    |
-| $\overline{A \cap B} = \overline{A} \cup \overline{B} $ |                     |
+| $\overline{A \cap B} = \overline{A} \cup \overline{B}$ |                     |
 
 ## 2.3 Functions
 
@@ -128,7 +128,7 @@ The principle of Inclusion - exclusion **容斥原理**：$|A \cup B| = |A| + |B
 
 **[Definition]** : Let A and B be nonempty sets. A function $f$ from $A$ to $B$ is an assignment of each element of $A$ to exactly one element of $B$.
 
-**Denode**: $f:A\rightarrow B$   or   $ \forall a(a\in A\rightarrow \exists !b(b\in B\land f(a)=b))$
+**Denode**: $f:A\rightarrow B$   or   $\forall a(a\in A\rightarrow \exists !b(b\in B\land f(a)=b))$
 
 * We write $f(a) = b$ if b is the unique element of B assigned by the  function f to the element a of A.  Functions are sometimes called **mappings（映射）** or **transformations（变换）**.
 
@@ -214,7 +214,7 @@ An **等差数列(arithmetic progression)** is a sequence of the form $a, a+d, a
 
 When an infinite set is countable (countably infinite) , its cardinality is **$ℵ_{0}$** (where $ℵ$ is aleph, the 1st letter of the Hebrew alphabet). We write *$|S| = ℵ_{0}$* and say that S has cardinality ***"aleph null 阿列夫零"***
 
-An infinite set is **countable** if and only if it is possible to **list the elements of the set in a sequence** (indexed by the positive integers, be expressed in terms of a sequence $a_{1},a_{2},\dots, a_{n} ,\dots $where $a_{1}=f(1),a_{2}=f(2),\dots, a_{n} =f(n),\dots$
+An infinite set is **countable** if and only if it is possible to **list the elements of the set in a sequence** (indexed by the positive integers, be expressed in terms of a sequence $a_{1},a_{2},\dots, a_{n} ,\dots$where $a_{1}=f(1),a_{2}=f(2),\dots, a_{n} =f(n),\dots$
 
 * 正有理数集$Q_{+}$是可数的
 * 0 到 1 之间的实数集不可数
@@ -239,13 +239,13 @@ An infinite set is **countable** if and only if it is possible to **list the ele
 
 ### 3. Results about cardinality
 
-1) No infinite set has a smaller cardinality than a countable set.
+1. No infinite set has a smaller cardinality than a countable set.
 
-2) If A and B are countable, $A\cup B$ is countable.
+2. If A and B are countable, $A\cup B$ is countable.
 
-3) The union of finite number of countable sets is countable.
+3. The union of finite number of countable sets is countable.
 
-4) The union of a countable number of countable sets is countable
+4. The union of a countable number of countable sets is countable
 
 ### 4. Uncomputable Function
 
