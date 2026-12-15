@@ -112,6 +112,7 @@ plugins:
 extra_javascript:
   - javascripts/comments.js
   - javascripts/lazy-renderers.js
+  - javascripts/reading.js
 
 extra_css:
   - https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css
